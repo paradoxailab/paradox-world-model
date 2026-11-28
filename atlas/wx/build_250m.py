@@ -1,6 +1,7 @@
 """Build the pre-registered 250M candidate (PREREG_WX addendum of 24 Nov 2026) and check it before any GPU time is spent.
 
   WX_DATA=<packed data, real or synthetic> python build_250m.py [--init <trained 10M checkpoint>]
+  ... --grow 3,5,5 --target 185252968 --name 185m      (the 185.3M candidate, PREREG_WX addendum of 29 Nov 2026)
 
 1. Builds the 10M model exactly as Stage 1 does (or loads the trained one with --init).
 2. Grows it with --grow 3,7,7 (width x3, 7 + 7 blocks) and checks the parameter count, 251,879,368.
@@ -46,7 +47,9 @@ def main(a):
         out["init"] = "untrained 10M (build check only)"
     out["params_10m"] = small.n_params()
     t = time.time()
-    big = grow(small, f=3, enc_depth=7, dyn_depth=7, noise=0.05, seed=600)
+    f, e, d = (int(x) for x in a.grow.split(","))
+    big = grow(small, f=f, enc_depth=e, dyn_depth=d, noise=0.05, seed=600)
+    TARGET = a.target
     out["grow_seconds"] = round(time.time() - t, 1)
     P = sum(p.numel() for p in big.parameters())
     out.update(params_250m=P, width=big.cfg["d"], heads=big.cfg["heads"], enc_depth=big.cfg["enc_depth"],
@@ -91,10 +94,12 @@ def main(a):
             fit = int((gpu * 0.9 - state_gb) / (per_win / 2))
             out[f"a100_{gpu}gb_windows_per_pass_est"] = fit
             print(f"A100 {gpu} GB: about {fit} windows per pass (batch 256 = {max(1, -(-256 // max(fit, 1)))} part(s) with --micro)")
-    f = os.path.join(os.environ.get("ATLAS_OUT", W.RAW), "build_250m.json")
+    f = os.path.join(os.environ.get("ATLAS_OUT", W.RAW), f"build_{a.name}.json")
     json.dump(out, open(f, "w"), indent=1, default=float); print("written", f)
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--init", default="")
+    ap.add_argument("--grow", default="3,7,7"); ap.add_argument("--target", type=int, default=TARGET)
+    ap.add_argument("--name", default="250m")
     main(ap.parse_args())

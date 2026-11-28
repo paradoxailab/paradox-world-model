@@ -1,7 +1,7 @@
 #!/bin/bash
 # Atlas-WX Stage 1 on a rented GPU machine (Linux + NVIDIA GPU + PyTorch), with no Google Drive needed.
 # Fetches the frozen 8,791-station GHCNh data itself (public, ~2 h, checked against the pre-registered SHA-256),
-# then trains 10M -> 28.5M -> 97.6M -> 251.9M (atlas/PREREG_WX.md section 3 and addenda). Resumable: run it again
+# then trains 10M -> 28.5M -> 97.6M -> 185.3M -> 251.9M (atlas/PREREG_WX.md section 3 and addenda). Resumable: run it again
 # after any interruption. Everything goes under $WORK (default /workspace/atlas-wx); progress in $WORK/pipeline.log.
 #
 #   bash cloud_stage1.sh                 # inside tmux, so it survives a closed terminal
@@ -64,5 +64,6 @@ run wx_s1_30m --init "$RUNS/wx_s1_10m_s600.pt" --grow 1,7,7 --lr 3e-4
 export WX_DATA_CPU=1
 run wx_s1_100m --init "$RUNS/wx_s1_10m_s600.pt" --grow 2,6,6 --lr 3e-4
 GPU_GB=$(python -c "import torch;print(int(torch.cuda.get_device_properties(0).total_memory/1e9))")
+MICRO_START=$([ "$GPU_GB" -ge 70 ] && echo 2 || echo 4) run wx_s1_185m --init "$RUNS/wx_s1_10m_s600.pt" --grow 3,5,5 --lr 2e-4 --max-params 190000000   # addendum 29 Nov
 MICRO_START=$([ "$GPU_GB" -ge 70 ] && echo 2 || echo 4) run wx_s1_250m --init "$RUNS/wx_s1_10m_s600.pt" --grow 3,7,7 --lr 2e-4 --max-params 260000000   # build_250m.py: ~1 GB per window (fp32)
-say "Stage 1 complete: all four candidates trained"
+say "Stage 1 complete: all five candidates trained"

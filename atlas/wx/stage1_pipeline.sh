@@ -33,10 +33,10 @@ fi
 export WX_DATA=$LOCAL ATLAS_OUT=$RUNS
 if python -c "import torch_tpu" 2>/dev/null; then
   export ATLAS_DEVICE=tpu TORCH_TPU_DEFER_AND_FUSE=0; DEVNAME=TPU      # tpu_smoke.sh, 24 Nov 2026: float32, strict eager
-  M10=1; M30=2; M100=4; M250=16                                       # v5e-1 (16 GB): 10M fits whole, 97.6M in 4 parts
+  M10=1; M30=2; M100=4; M185=8; M250=16                               # v5e-1 (16 GB): 10M fits whole, 97.6M in 4 parts
 elif python -c "import torch,sys; sys.exit(0 if torch.cuda.is_available() else 1)"; then
   DEVNAME=GPU; GB=$(python -c "import torch;print(int(torch.cuda.get_device_properties(0).total_memory/1e9))")
-  M10=1; M30=1; M100=1; M250=$([ "$GB" -ge 70 ] && echo 2 || echo 4)  # build_250m.py
+  M10=1; M30=1; M100=1; M185=$([ "$GB" -ge 70 ] && echo 2 || echo 4); M250=$M185  # build_250m.py
 else
   say "no GPU or TPU on this runtime: data are ready; switch the runtime to A100 or TPU and run the cell again to train"; exit 0
 fi
@@ -58,5 +58,6 @@ run wx_s1_10m $M10 --size 10000000
 run wx_s1_30m $M30 --init "$RUNS/wx_s1_10m_s600.pt" --grow 1,7,7 --lr 3e-4
 export WX_DATA_CPU=1                                   # 97.6M and 251.9M: data in CPU memory, GPU for the model
 run wx_s1_100m $M100 --init "$RUNS/wx_s1_10m_s600.pt" --grow 2,6,6 --lr 3e-4
+run wx_s1_185m $M185 --init "$RUNS/wx_s1_10m_s600.pt" --grow 3,5,5 --lr 2e-4 --max-params 190000000   # addendum 29 Nov
 run wx_s1_250m $M250 --init "$RUNS/wx_s1_10m_s600.pt" --grow 3,7,7 --lr 2e-4 --max-params 260000000
-say "Stage 1 complete: all four candidates trained"
+say "Stage 1 complete: all five candidates trained"

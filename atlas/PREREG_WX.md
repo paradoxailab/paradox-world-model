@@ -180,6 +180,18 @@ live test**. "Worldwide" for a variable and lead band needs that in all five reg
   device (`gpu`) and the batch split (`micro`). Data, model, schedule, selection rule and test are unchanged; a model's
   device is not a criterion, so no deviation is recorded for it. The 250M candidate needs about 70 TPU-hours at
   this speed (more than the lab's Colab units), so it waits for an A100 as planned.
+- **29 Nov 2026, 04:10 IST — a fifth size, 185.3M (Adi's request), before any candidate above 10M is trained.**
+  "185M" = the trained Stage 1 10M grown function-preservingly with `--grow 3,5,5`: width 2,040 (as 251.9M), 5 + 5
+  blocks, **185,252,968 parameters**; checked with `build_250m.py --grow 3,5,5` (untrained 10M, synthetic data: count
+  matches, G0 maximum difference 0; about 1 GB per window in float32, so batch 256 in 2 parts on an 80 GB A100 and 3 on a
+  40 GB one, under the `--micro` rule of 24 Nov). Trained exactly as 251.9M (learning rate 2e-4, `--max-params
+  190000000`, same schedule, selection and tests), in the order 10M, 28.5M, 97.6M, 185.3M, 251.9M. Stated plainly: the
+  10M had begun training on 26 Nov and its validation E at steps 2,000 and 4,000 (0.3564, 0.3454) had been seen; no other
+  candidate has been trained or evaluated. The selection rule is unchanged (lowest validation E; within 0.5% → the
+  smaller), now over five sizes. W1 now reads "28.5M, 97.6M, 185.3M or 251.9M" (P unchanged, 0.70); W11 (251.9M
+  selected) is unchanged at 0.25. Added predictions: **W12** 185.3M's validation E is lower than 97.6M's (P = 0.60);
+  **W13** 251.9M's validation E is lower than 185.3M's by more than 0.5% (P = 0.40). Expected cost of the 185.3M run:
+  about 23–27 A100-hours or about 60 TPU-hours (scaled from measured speeds, ±30%).
 
 ## Deviations
 

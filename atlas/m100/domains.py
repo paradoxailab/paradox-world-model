@@ -32,12 +32,61 @@ def pinball(q, y, w):
 
 
 # ===================================================================================================== weather
+class GHCNhHistory:
+    """Extra weather training windows for Atlas-100M v1.2 (atlas/m100/PREREG.md, addendum V): the hourly GHCNh data of
+    the frozen 8,791 stations (atlas/PREREG_WX.md; packed by atlas/wx/fetch_ghcnh_all.py), years 1995-2021 ONLY, so
+    WEATHER-5K's validation year (2022) and test year (2023) are never loaded. Same five variables, units and scaler as
+    WEATHER-5K (run_atlas_5k.MEAN / STD). Values stay in CPU memory (about 21 GB as float16); each batch is gathered on
+    the host and moved to the GPU."""
+    Y0, Y1 = 1995, 2021
+
+    def __init__(self, path, k=32, quick=False):
+        import json
+        import run_atlas_5k as R5
+        self.R = R5
+        st = json.load(open(os.path.join(path, "stations.json")))
+        n = 40 if quick else len(st)
+        lat = np.array([x["lat"] for x in st[:n]], np.float32); lon = np.array([x["lon"] for x in st[:n]], np.float32)
+        elev = np.array([x["elev"] for x in st[:n]], np.float32)
+        hours = [int((np.datetime64(f"{y + 1}-01-01T00") - np.datetime64(f"{y}-01-01T00")) / np.timedelta64(1, "h"))
+                 for y in range(self.Y0, self.Y1 + 1)]
+        self.Z = torch.empty((n, sum(hours), 5), dtype=torch.float16)
+        t = 0
+        for y, h in zip(range(self.Y0, self.Y1 + 1), hours):
+            v = np.load(os.path.join(path, f"wx_{y}.npz"))["values"][:n, :, :5]
+            assert v.shape[1] == h, (y, v.shape, h)
+            self.Z[:, t:t + h] = torch.from_numpy(((v.astype(np.float32) - R5.MEAN) / R5.STD).astype(np.float16))
+            t += h; del v
+        nb = R5.neighbours(lat, lon, k)
+        self.nb = torch.from_numpy(nb); self.geo = torch.from_numpy(R5.geometry(lat, lon, nb))
+        self.st = torch.from_numpy(R5.static_feats(lat, lon, elev))
+        self.N, self.L, self.H = n, R5.L, 24
+        self.tmax = self.Z.shape[1] - (self.L + self.H)            # last first-input hour: the window ends by 2021-12-31
+        self.k = k
+
+    def batch(self, bs):
+        """Same keys and shapes as run_atlas_5k.Batcher; hour 0 = 1995-01-01T00 (time features keep hour of day and
+        day of year, as for WEATHER-5K whose hour 0 is 2014-01-01T00)."""
+        s = torch.randint(0, self.N, (bs,)); t0 = torch.randint(0, self.tmax + 1, (bs,))
+        ids = self.nb[s]
+        tt = t0[:, None] + torch.arange(self.L + self.H)[None]
+        w = self.Z[ids[:, :, None], tt[:, None, :]].float().to(DEV, non_blocking=True)
+        m = torch.isfinite(w).float(); w = torch.nan_to_num(w)
+        tf = self.R.time_feats(t0.to(DEV), self.L + self.H)[:, None].expand(-1, ids.shape[1], -1, -1)
+        L = self.L
+        return dict(yc=w[:, :, :L], mc=m[:, :, :L], uc=tf[:, :, :L], uf=tf[:, :, L:], geo=self.geo[s].to(DEV),
+                    static=self.st[ids].to(DEV), y=w[:, :, L:], my=m[:, :, L:])
+
+
 class Weather:
     name = "weather"
 
-    def __init__(self, k=32, bs=256, quick=False, seed=700):
+    def __init__(self, k=32, bs=256, quick=False, seed=700, gh=None, gh_share=0.0):
         import run_atlas_5k as R5
         self.R = R5
+        self.gh = GHCNhHistory(gh, k=k, quick=quick) if gh else None      # v1.2 only (addendum V)
+        self.gh_share = gh_share if gh else 0.0
+        self.n_gh = 0                                                    # batches drawn from GHCNh (reported in the summary)
         self.Z, lat, lon, elev, _ = R5.load(quick)
         self.N = self.Z.shape[0]
         nb = R5.neighbours(lat, lon, k)
@@ -55,10 +104,13 @@ class Weather:
 
     def loss(self, view, rng):
         bs = self.bs
-        s = torch.randint(0, self.N, (bs,), device=DEV)
-        t = (self.kd[torch.randint(0, len(self.kd), (bs,), device=DEV)] * 24
-             + torch.randint(0, 24, (bs,), device=DEV)).clamp(self.ta, self.tmax)
-        b = self.bt(s, t)
+        if self.gh is not None and rng.random() < self.gh_share:  # v1.2: a GHCNh 1995-2021 batch instead
+            b = self.gh.batch(bs); self.n_gh += 1
+        else:
+            s = torch.randint(0, self.N, (bs,), device=DEV)
+            t = (self.kd[torch.randint(0, len(self.kd), (bs,), device=DEV)] * 24
+                 + torch.randint(0, 24, (bs,), device=DEV)).clamp(self.ta, self.tmax)
+            b = self.bt(s, t)
         hide = (torch.rand_like(b["mc"]) < 0.15).float() * b["mc"]
         mc = b["mc"] - hide
         q, rec, _ = view(b["yc"] * mc, mc, b["uc"], b["uf"], b["geo"], None, b["static"])

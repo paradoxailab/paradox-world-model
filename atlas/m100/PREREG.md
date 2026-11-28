@@ -242,6 +242,52 @@ Maldives; listed by id, latitude and longitude). Atlas-100M was trained on WEATH
 0.25°–1.5°) over the whole globe; Atlas forecasts at stations from station data, so it cannot be scored there without
 a different model, and no claim is made about them.
 
+## Addendum V: Atlas-100M v1.2, longer training with more weather data (written 2026-11-28, before any v1.2 training)
+
+- **Why.** v1.0's selected checkpoint was its last step (100,000; `results/atlas100m_summary.json`), so it was still
+  improving when the schedule ended, and only half of its steps were weather. v1.0 equalled the 24.1M model on weather
+  (section "Against our own 24.1M model" of RESULTS.md); in our threshold study (atlas/THRESHOLD_FUNCTIONS.md) larger
+  models beat smaller ones only with more data. v1.2 tests both: more steps, and about 3× more weather data.
+- **Start.** The released v1.0 weights, `atlas100m_best.pt` from Hugging Face `PARADOXAIlabs/atlas-100m`, checked
+  against the repository's `SHA256SUMS`. **Check G1:** at step 0 each domain's validation metric must reproduce v1.0's
+  recorded `best_val` within 0.2% (weather 0.27083, air quality 9.1509, traffic 0.72101); otherwise the run stops and a
+  deviation is recorded before anything else is done. No parameters are added: v1.2 has v1.0's 98,599,994.
+- **Data.** The three domains, their harnesses, splits and validation windows are v1.0's, unchanged. Added for weather
+  only: the GHCNh hourly data of the frozen 8,791 stations (atlas/PREREG_WX.md; station list SHA-256 `dd1da8fc…7123ab1`),
+  **years 1995–2021 only**, so WEATHER-5K's validation year (2022) and test year (2023) are never loaded (enforced by
+  `domains.GHCNhHistory`, which reads only `wx_1995.npz` … `wx_2021.npz`). Same five variables, units and scaler as
+  WEATHER-5K, 48 h in and 24 h out, neighbourhoods of 32 built from the GHCNh stations. Both sources come from NOAA's
+  station network, so for most WEATHER-5K stations 2014–2021 appears in both; this adds no test-period data.
+- **Training** (`atlas/m100/v12.py` → `train.py`): each step draws a domain with v1.0's probabilities (weather 0.5,
+  air quality 0.25, traffic 0.25); within weather steps, 75% of batches come from GHCNh and 25% from WEATHER-5K.
+  AdamW, weight decay 1e-4, learning rate 1e-4 for every weight, 3% warm-up then v1.0's cosine shape, at most 100,000
+  steps, gradient clip 1.0, bf16 autocast, seed 712. Validation every 2,500 steps; selection by v1.0's rule (lowest S =
+  sum of log validation metrics), patience 8. Training may pause at a time cap and resume from its last checkpoint.
+  On any GPU; the device and the number of GHCNh batches are written into the summary.
+- **Evaluation.** v1.0's weather evaluation unchanged: (a) full 2023 test, (b) head-to-head with the same ten opponents
+  on the 2023 test and live period, (c) validation. Added: **v1.2 against v1.0 and against Atlas-5K 24.1M, paired on
+  the same windows** (2023 test and live, five variables each; `paired_w5k.py`). Air quality and traffic are scored by
+  v1.0's scripts when v1.0's saved opponent forecasts are reachable. Tests, Holm families (one per period per
+  comparison set) and the WIN rule are section 6's.
+- **What may be claimed.** "v1.2 improves on v1.0" only per variable and period where v1.2 WINs against v1.0. v1.2
+  becomes the recommended Atlas-100M only if its weather E on the full 2023 test is lower than v1.0's and it has no LOSS
+  against v1.0 in either period; otherwise v1.0 stays the recommended release and v1.2 is published as a negative result.
+  v1.0 and all its results stay published unchanged in every case.
+- **Predictions** (scored HELD or FAILED in the report):
+
+| # | Prediction | P |
+|---|---|---|
+| V1 | Full 2023 test: v1.2's weather E (mean of MAE / benchmark scale) lower than v1.0's 0.27268 (MAE 1.396 / 1.466 / 53.23 / 1.172 / 1.474) | 0.75 |
+| V2 | v1.2 WIN against v1.0 on at least 3 of 5 variables, 2023 test | 0.45 |
+| V3 | v1.2 WIN against Atlas-5K 24.1M on at least 1 variable, 2023 test (v1.0: 1, wind direction) | 0.60 |
+| V4 | No LOSS against v1.0 on any variable in the live period (v1.0 lost pressure to the 24.1M there) | 0.55 |
+| V5 | Selected checkpoint's air-quality validation MAE ≤ v1.0's 9.1509 µg/m³ | 0.55 |
+| V6 | Selected checkpoint's traffic validation ≤ v1.0's 0.72101 | 0.50 |
+| V7 | Training ends by patience before step 100,000 | 0.30 |
+
+- **Budget.** About 6–9 A100-hours (v1.0: 100,000 steps in 317.6 min on one A100 80 GB, plus GHCNh loading). If the
+  run cannot finish on the available compute it stays paused, and no result is reported until it finishes.
+
 ## Deviations
 
 1. **2026-11-20, air quality: two opponents failed on the first pass and are re-run.** Sundial and Time-MoE 200M

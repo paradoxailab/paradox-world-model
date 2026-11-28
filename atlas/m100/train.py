@@ -1,6 +1,7 @@
 """Train Atlas-100M on three domains at once (rules: atlas/m100/PREREG.md, fixed before this ran).
 
   python -u atlas/m100/train.py --init models/series/59_atlas-5k-25m_weather5k_adopted.pt --out $ATLAS_OUT
+v1.2 (PREREG addendum V): --from-multi atlas100m_best.pt (v1.0) --gh <GHCNh folder> --gh-share 0.75 --tag atlas100m_v12
 Re-running the same command resumes from {out}/{tag}_last.pt (model, optimiser, schedule, step, best, random state).
 
 Every step draws one domain (weather 0.5, AQ 0.25, traffic 0.25) and takes one batch of that domain's own harness,
@@ -42,7 +43,7 @@ def main(a):
     t = time.time()
     doms = {}
     if "weather" in names:
-        doms["weather"] = Dm.Weather(k=a.k, bs=a.bs_weather, quick=a.quick)
+        doms["weather"] = Dm.Weather(k=a.k, bs=a.bs_weather, quick=a.quick, gh=a.gh or None, gh_share=a.gh_share)
     if "aq" in names:
         doms["aq"] = Dm.AQ(quick=a.quick)
     if "traffic" in names:
@@ -52,6 +53,8 @@ def main(a):
     resumed = os.path.exists(f_last)
     if resumed:
         model, ck = MultiAtlas.load(f_last)
+    elif a.from_multi:                                       # v1.2: continue from the released v1.0 weights
+        model, _ = MultiAtlas.load(a.from_multi)
     else:
         model = build_from_24m(a.init, doms["aq"].view_kw if "aq" in doms else None,
                                doms["traffic"].view_kw if "traffic" in doms else None, f=2, noise=a.grow_noise, seed=a.seed)
@@ -91,7 +94,13 @@ def main(a):
     if not resumed:
         v0, S0 = validate(0)
         rec = dict(step=0, val=v0, S=S0, note="as initialised")
-        if "weather" in doms and a.check_24m:                # G0: the grown model must forecast exactly as the 24.1M
+        if a.from_multi and a.expect_val:                    # G1: the loaded weights reproduce v1.0's recorded validation
+            want = json.loads(a.expect_val)
+            rel = {d: abs(v0[d] - want[d]) / abs(want[d]) for d in want if d in v0}
+            rec["v10_recorded"] = want
+            log("G1 start check: " + " ".join(f"{d} {v0[d]:.5f} vs v1.0 {want[d]:.5f}" for d in rel))
+            assert all(r < 2e-3 for r in rel.values()), "v1.0 weights do not reproduce v1.0's validation here: stop"
+        if "weather" in doms and a.check_24m and not a.from_multi:                # G0: the grown model must forecast exactly as the 24.1M
             small = load_any(a.init).to(DEV)
             e24 = doms["weather"].val(small); del small
             rec["weather_24m"] = e24
@@ -146,6 +155,8 @@ def main(a):
         summ = dict(params=bd, best_step=bck["step"], best_val=bck["val"], best_S=bck["S"], steps_run=step,
                     minutes_total=round((time.time() - T0) / 60, 1), gpu=torch.cuda.get_device_name(0) if DEV == "cuda" else "cpu",
                     probs=probs, args=vars(a))
+        if "weather" in doms and doms["weather"].gh is not None:
+            summ["weather_batches_from_ghcnh_this_session"] = doms["weather"].n_gh
         json.dump(summ, open(os.path.join(a.out, f"{a.tag}_summary.json"), "w"), indent=1, default=float)
         log("TRAINING FINISHED " + json.dumps(summ, default=float))
 
@@ -172,4 +183,8 @@ if __name__ == "__main__":
     ap.add_argument("--cap", type=float, default=690, help="minutes, then pause (resume by re-running)")
     ap.add_argument("--check-24m", type=int, default=1)
     ap.add_argument("--quick", action="store_true")
+    ap.add_argument("--from-multi", dest="from_multi", default="", help="v1.2: start from this MultiAtlas checkpoint")
+    ap.add_argument("--expect-val", dest="expect_val", default="", help="v1.2: JSON of v1.0's recorded best_val (check G1)")
+    ap.add_argument("--gh", default="", help="v1.2: GHCNh packed-data folder (wx_<year>.npz, stations.json)")
+    ap.add_argument("--gh-share", dest="gh_share", type=float, default=0.0, help="v1.2: share of weather batches from GHCNh")
     main(ap.parse_args())

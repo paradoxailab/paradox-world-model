@@ -4,7 +4,7 @@
 # which is lost when the runtime ends (mount Drive for long runs).
 #   1. fetch GHCNh to the local disk (skipped if the packed data are already on Drive; resumable)
 #   2. copy the packed data to Drive (PWM-WX/isd) so later runtimes do not fetch again
-#   3. train 10M, then 28.5M (--grow 1,7,7), 97.6M (--grow 2,6,6) and 251.9M (--grow 3,7,7) from the trained 10M
+#   3. train 10M, then 28.5M (--grow 1,7,7), 97.6M (--grow 2,6,6), 185.3M (--grow 3,5,5) and 251.9M (--grow 3,7,7) from the trained 10M
 # Every step is resumable: if the runtime ends, run the notebook cell again and it continues where it stopped.
 # Progress: PWM-WX/runs/pipeline.log on Drive.
 set -u

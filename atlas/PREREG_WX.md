@@ -192,6 +192,18 @@ live test**. "Worldwide" for a variable and lead band needs that in all five reg
   selected) is unchanged at 0.25. Added predictions: **W12** 185.3M's validation E is lower than 97.6M's (P = 0.60);
   **W13** 251.9M's validation E is lower than 185.3M's by more than 0.5% (P = 0.40). Expected cost of the 185.3M run:
   about 23–27 A100-hours or about 60 TPU-hours (scaled from measured speeds, ±30%).
+- **29 Nov 2026, 04:35 IST — correction to the addendum above (written about 25 minutes earlier).** Two statements in it
+  were wrong. When it was written, the Stage 1 run of record (the lab's Colab Pro+ account, `PWM-WX/runs` on that
+  account's Drive) had already, on 27 Nov, trained the 10M to the end of its schedule (200,000 steps; validation E
+  **0.28813**) and the 28.5M (stopped by patience at step 14,000; best step 2,000; validation E **0.29007**, 0.67% worse
+  than the 10M), and had started the 97.6M (2,000 steps done, then the runtime ended). The author had not opened that
+  folder and had not seen these numbers when the 185.3M was added; the two values quoted (0.3564, 0.3454) came from a
+  second copy of the 10M started on the lab's other Colab account on 26 Nov and stopped near step 4,000, which is not
+  part of Stage 1. So "before any candidate above 10M is trained" and "no other candidate has been trained or
+  evaluated" are false: the 28.5M result (no gain over the 10M) existed, unseen, before the 185.3M was added. The
+  185.3M's settings were copied from the 251.9M's and were not chosen with these results in view. Nothing else changes:
+  sizes, settings, order, selection rule and predictions W1–W13 stand as written. The 10M and 28.5M results are reported
+  in RESULTS once Stage 1 ends, with every other candidate.
 
 ## Deviations
 

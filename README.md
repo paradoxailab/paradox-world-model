@@ -32,6 +32,8 @@ run it governs. Where we lose, it is written down in the same table as where we 
 
 **Pre-registrations** (each committed before the run it governs; dates are the commit dates in this repository): [`atlas/m100/PREREG.md`](atlas/m100/PREREG.md) 2026-11-19 · [`atlas/m100/PREREG_TRAFFIC.md`](atlas/m100/PREREG_TRAFFIC.md) 2026-11-21 · [`atlas/PREREG_DELHI.md`](atlas/PREREG_DELHI.md) 2026-11-22 · [`atlas/PREREG_AQ.md`](atlas/PREREG_AQ.md) 2026-11-22 · [`atlas/PREREG_WX.md`](atlas/PREREG_WX.md) 2026-11-23. Check with `git log --diff-filter=A -- <file>`.
 
+**Atlas-WX progress (rules: [`atlas/PREREG_WX.md`](atlas/PREREG_WX.md) §8):** step 1 data frozen 2026-11-24 (8,791 GHCNh stations) · **step 2 Stage 1 finished 2026-11-29: the 10M is selected** — the four larger candidates (28.5M, 97.6M, 185.3M, 251.9M) all scored 0.7–1.2% worse on 2023 validation, so W1, W2, W11 and W13 failed ([`atlas/wx/results/STAGE1.md`](atlas/wx/results/STAGE1.md)) · step 3 forecast-system download in progress · steps 4–5 (Stage 2, 2025 test) not started.
+
 ## Latest: Atlas-100M, one model for weather, air quality and traffic (2026-11-21, v1.0)
 
 **Everything we have published — models, datasets, collections, releases, links: [`CATALOG.md`](CATALOG.md).** Hugging Face organization: [huggingface.co/PARADOXAIlabs](https://huggingface.co/PARADOXAIlabs).

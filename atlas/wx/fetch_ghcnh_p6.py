@@ -53,6 +53,8 @@ def p6_year(path, y):
     n = int((np.datetime64(f"{y + 1}-01-01T00") - np.datetime64(f"{y}-01-01T00")) / np.timedelta64(1, "h"))
     keep = (h >= 0) & (h < n) & (off <= 30)
     h, off, x = h[keep], off[keep], x[keep]
+    if len(h) == 0:
+        return np.zeros(0, np.int64), np.zeros(0, np.float32), c
     order = np.lexsort((off, h))                                    # per hour: the report nearest the top of the hour
     h, x = h[order], x[order]
     first = np.r_[True, h[1:] != h[:-1]]
@@ -77,7 +79,10 @@ def main(a):
             p = G.fetch(a.raw, ids[i], y)
             if p is None:
                 return i, None, Counter({"no_file": 1})
-            h, x, c = p6_year(p, y)
+            try:
+                h, x, c = p6_year(p, y)
+            except Exception as e:                                  # an unreadable file counts, it does not stop the run
+                return i, None, Counter({"error:" + type(e).__name__: 1})
             return i, (h, x), c
 
         with ThreadPoolExecutor(a.workers) as ex:

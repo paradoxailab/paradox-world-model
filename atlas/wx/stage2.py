@@ -266,6 +266,7 @@ def train(a):
     D = Data(Z, lat, lon, elev, nwps)
     model = (widen(load_any(a.core)) if not a.resume else load_any(a.resume)).to(DEV)
     val_st = np.arange(0, N, 4); tr_st = np.setdiff1d(np.arange(N), val_st)
+    vsel = val_st[::max(1, len(val_st) // a.val_stations)] if a.val_stations else val_st   # evenly spread over the list
     ta, te = SPLIT["train"]
     val_starts = list(range(ta + 23, te - BLOCKS * BH, 12 * 7))                # 00/12 UTC starts, every 3.5 days
     os.makedirs(a.out, exist_ok=True)
@@ -273,7 +274,7 @@ def train(a):
     res = dict(core=os.path.basename(a.core), params=model.n_params(), systems=SYSTEMS, seed=a.seed, lr=a.lr, steps=a.steps)
     best, best_step, bad = float("inf"), 0, 0
     if not os.path.exists(os.path.join(a.out, f"{a.tag}_s{a.seed}_last.pt")):    # step 0 counts for selection
-        v = evaluate(model, D, val_st[:a.val_stations] if a.val_stations else val_st, val_starts)
+        v = evaluate(model, D, vsel, val_starts)
         best = v["E2"]
         torch.save(dict(sd=model.state_dict(), cfg=model.cfg), f_best)
         print(f"step 0 (core widened) val E2 {best:.4f} {json.dumps(v['MAE'])}", flush=True)
@@ -304,7 +305,7 @@ def train(a):
         opt.zero_grad(set_to_none=True); loss.backward()
         nn.utils.clip_grad_norm_(model.parameters(), 1.0); opt.step(); sched.step()
         if step % a.every == 0 or step == a.steps:
-            v = evaluate(model, D, val_st[:a.val_stations] if a.val_stations else val_st, val_starts)
+            v = evaluate(model, D, vsel, val_starts)
             if v["E2"] < best:
                 best, best_step, bad = v["E2"], step, 0
                 torch.save(dict(sd=model.state_dict(), cfg=model.cfg), f_best)

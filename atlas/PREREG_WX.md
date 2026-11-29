@@ -204,7 +204,70 @@ live test**. "Worldwide" for a variable and lead band needs that in all five reg
   185.3M's settings were copied from the 251.9M's and were not chosen with these results in view. Nothing else changes:
   sizes, settings, order, selection rule and predictions W1–W13 stand as written. The 10M and 28.5M results are reported
   in RESULTS once Stage 1 ends, with every other candidate.
+- **30 Nov 2026, 02:30 IST, before any Stage 2 training — Stage 2, the opponents and the test, fixed in full.**
+  Stage 1 selected the 10M (`atlas/wx/results/STAGE1.md`). Code: `atlas/wx/stage2.py`, `atlas/wx/score_wx.py`,
+  `atlas/wx/nwp_check.py`, run in this order by `atlas/wx/stage2_pipeline.sh`; checked on synthetic data only.
+  - *Forecast systems (frozen):* **ECMWF IFS 0.25°, NOAA GFS 0.25°, ECMWF AIFS 0.25°**, as issued, from the public AWS
+    run archives (addendum of 24 Nov, 15:55 and 22:10), runs 00 and 12 UTC, 2024-02 → 2025-12, all 23 months of each on
+    Drive (29 Nov). No other system is fetched, so the Open-Meteo systems of §1 and §4.1–4.2 (ICON, GEM, JMA, UKMO,
+    Météo-France, CMA, AIGFS, `best_match`) are **not** tested; WeatherNext 2 access was not requested (§1, §4.4); the
+    RealBench models are cited, not scored (§4.5). These are recorded as deviations 1–2 below. `nwp_check.py` writes the
+    archive's coverage (runs present per month, share of finite values per variable and lead band) before training;
+    gaps stay missing and are never filled.
+  - *Which run:* for a forecast starting at hour s (the last observed hour), the freshest run issued at least **6 h**
+    before s, for the hybrid's inputs and for every opponent alike. Starts at 00 and 12 UTC therefore use the run of
+    12 h earlier; its leads stop at 168 h, so valid hours 157–168 h after the start have no forecast input (flag 0) and
+    no opponent forecast; pairs are scored only where both forecasts exist (deviation-8 rule). Values are linear in time
+    between the archive's steps (3-hourly to 144 h, 6-hourly after; AIFS 6-hourly), wind direction from the nearest
+    step; P6 = the run's accumulation at the valid hour minus that 6 h earlier (lead ≥ 6 h).
+  - *P6 (observed):* the sum of the six hourly GHCNh `precipitation` values ending at the valid hour when all six exist,
+    otherwise GHCNh's reported `precipitation_6_hour` total at that hour (fetched for 2023–2025 by
+    `atlas/wx/fetch_ghcnh_p6.py` with the Stage 1 quality rules: nearest report within 30 min, codes empty/0/1/4/5,
+    0–500 mm). Standardised as P6 / 2.5 mm.
+  - *Model:* the 10M (`wx_s1_10m_s600.pt`) widened function-preservingly: P6 added as a sixth variable (input and
+    output), and 25 forcing channels — per system T, Td, WD, WS, SLP (the benchmark scaler), P6, run age at the valid
+    hour / 168 and an availability flag, plus a block channel. The 7-day horizon is seven 24 h blocks of the same model:
+    block b forecasts valid hours s+24b+1 … s+24b+24 with that block's time features and forecasts. Only the centre
+    station receives the systems' forecasts (neighbours and past hours: zeros, flag 0). Every new weight starts at zero,
+    so before training block 0 reproduces the 10M's forecasts exactly (checked: maximum difference 0) and P6's median is
+    its last observed value. Outputs scored: 1–48 h hourly, 51–168 h three-hourly; quantiles 10/50/90%; P6 quantiles
+    clipped at 0.
+  - *Training:* 2024-02-01 → 2024-12-31 (January 2024 has no forecast runs in the archive; deviation 3), stations not in
+    the validation set (every 4th station, by position in `stations.json`, is validation), random start hour, random
+    block, valid hours inside 2024. AdamW (weight decay 10⁻⁴), learning rate 10⁻⁴ for all weights, one-cycle schedule
+    with 3% warm-up, batch 256, cap 100,000 steps, float32; loss = pinball on the three quantiles (centre station, all 24
+    hours of the block) + 0.2 × reconstruction of 15% hidden inputs (as Stage 1). Seed 700.
+  - *Early stopping and selection:* every 2,000 steps on 314 validation stations (every 7th of the validation list:
+    every 28th station), forecast starts 00/12 UTC every 3.5 days of 2024-02 → 2024-12, registered leads; criterion
+    **E2 = mean over T, Td, WS, SLP and P6 of MAE / scale** (the benchmark's scales; 2.5 mm for P6; WD is an input only,
+    §1). Patience 8 checks. The kept checkpoint is the lowest E2 **including step 0** (the widened 10M). (Narrower than
+    "every 4th station" in §2: deviation 4.)
+  - *Test:* every frozen station, starts 00 and 12 UTC from 2025-01-01T00 to 2025-12-31T12, scored once after training.
+  - *Opponents (§4):* each system **raw** and **bias-corrected** (minus its mean error at that station, variable and
+    lead over the 30 days before the start, using only starts whose valid hour is at or before the start; no correction
+    until one past error exists); **MOS**: per station × variable × lead, least squares (ridge 10⁻³ × rows, intercept
+    free) on the three systems' forecasts (a missing system replaced by the mean of those present) plus the last
+    observation, fitted on the 2024-02 → 2024-12 starts; a station-lead with fewer than 120 complete starts (60 days)
+    uses bias-corrected IFS; P6 clipped at 0. **Persistence**: the observation at valid − 24 × ⌈lead / 24⌉ h.
+    **Climatology**: station × day-of-year × hour mean of 1995–2023, ±7 days.
+  - *Statistics (§5):* losses MAE per station-hour; P6 also CRPS (Atlas-WX: 2 × the mean quantile score of its 10/50/90%
+    forecasts; opponents: absolute error). Per family and opponent: pairs on common station-hours; daily mean of the
+    loss difference by start day → Diebold–Mariano with Newey–West lag ⌊n^(1/3)⌋; station-block bootstrap (10,000
+    resamples of stations) of the pooled mean difference; Holm over the family's opponents; WIN / TIE / LOSS as §5.
+    Regions by the FIPS country code that begins each GHCNh ID: India IN; North America US, CA, MX; East Asia CH, JA,
+    KS, KN, TW, MG, HK, MC; Europe the codes listed in `score_wx.py` (EU, EFTA, UK, Balkans, Ukraine, Belarus, Moldova,
+    Iceland, Faroes, Isle of Man, Jersey); everything else Rest of world.
+  - Predictions W3–W10 stand as written; nothing in this addendum was chosen after seeing any 2024 or 2025 result of a
+    Stage 2 model (none exists).
 
 ## Deviations
 
-None yet.
+1. **Forecast systems tested: IFS, GFS and AIFS only** (from the AWS run archives), not every Open-Meteo system with a
+   complete archive (§1, §4.1) nor Open-Meteo `best_match` (§4.2). Reason: Open-Meteo's archive could not serve the
+   issued runs at 8,791 stations within its limits (addendum of 24 Nov, 15:55); the AWS archives hold these three.
+   Every claim is therefore "among IFS, GFS, AIFS, MOS, persistence and climatology", never wider.
+2. **WeatherNext 2 not tested** (access was not requested); **RealBench models not scored** (their forecasts are not
+   available at our stations and hours); both cited only.
+3. **Stage 2 training starts 2024-02-01**, not 2024-01-01: the archive has no runs for January 2024.
+4. **Early stopping on 314 of the 2,198 validation stations** (every 28th station), every 3.5 days, to keep each check
+   short; the validation set itself is unchanged and never used for training.

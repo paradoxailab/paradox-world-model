@@ -141,7 +141,7 @@ def climatology(root, out, n=None, years=range(1995, 2024), half=7):
     """Station x day-of-year x hour means [N, 366, 24, 6] of 1995-2023, smoothed over +-half days (circular)."""
     import torch as _t
     st = json.load(open(os.path.join(root, "stations.json"))); n = n or len(st)
-    s = np.zeros((n, 366, 24, 6), np.float64); c = np.zeros((n, 366, 24, 6), np.int64)
+    s = np.zeros((n, 366, 24, 6), np.float32); c = np.zeros((n, 366, 24, 6), np.int32)
     for y in years:
         v = np.load(os.path.join(root, f"wx_{y}.npz"))["values"][:n].astype(np.float32)
         v[..., 5] = S2.p6_from_hourly(v[..., 5])
@@ -149,11 +149,13 @@ def climatology(root, out, n=None, years=range(1995, 2024), half=7):
         if v.shape[1] < 8784:                                                  # non-leap year: skip 29 Feb slot
             doy = np.where(doy >= 59, doy + 1, doy)
         ok = np.isfinite(v)
-        np.add.at(s, (slice(None), doy, hod), np.where(ok, v, 0))
-        np.add.at(c, (slice(None), doy, hod), ok)
+        s[:, doy, hod] += np.where(ok, v, 0)                                   # (day, hour) pairs are unique in a year
+        c[:, doy, hod] += ok
         print("clim", y, flush=True)
     k = np.arange(-half, half + 1)
-    ss = sum(np.roll(s, int(d), 1) for d in k); cc = sum(np.roll(c, int(d), 1) for d in k)
+    ss = np.zeros_like(s); cc = np.zeros_like(c)
+    for d in k:
+        ss += np.roll(s, int(d), 1); cc += np.roll(c, int(d), 1)
     clim = np.where(cc > 0, ss / np.maximum(cc, 1), np.nan).astype(np.float32)
     os.makedirs(out, exist_ok=True)
     np.save(os.path.join(out, "climatology.npy"), clim)

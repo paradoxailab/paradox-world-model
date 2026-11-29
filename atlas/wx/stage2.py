@@ -5,7 +5,8 @@ days ahead, with 6 h precipitation (P6) added as a sixth variable.
 Data
   observations  wx_<YYYY>.npz from fetch_ghcnh_all.py (values [stations, hours, 6]: T, Td, WD, WS, SLP, raw precip),
                 2023 (last weeks, as input history), 2024 (training and validation) and 2025 (the test).
-                P6 at hour v = sum of the six hourly GHCNh `precipitation` values v-5 .. v, only when all six exist.
+                P6 at hour v = sum of the six hourly GHCNh `precipitation` values v-5 .. v when all six exist, otherwise
+                the reported 6 h total ending at v (p6r_<YYYY>.npz from fetch_ghcnh_p6.py).
   forecasts     nwp/<system>/<system>_<YYYYMM>.npz from fetch_nwp_runs.py (values [runs, steps, stations, 6]:
                 T, Td, WS, WD, SLP, P accumulated since the run start; runs at 00 and 12 UTC).
 
@@ -70,9 +71,14 @@ def load_obs(root, years=(2023, 2024, 2025), quick=False):
         v = np.load(os.path.join(root, f"wx_{y}.npz"))["values"][:n].astype(np.float32)
         parts.append(v)
     v = np.concatenate(parts, 1)
+    rep = [os.path.join(root, f"p6r_{y}.npz") for y in years]                # reported 6 h totals (fetch_ghcnh_p6.py)
+    r6 = np.concatenate([np.load(f)["values"][:n].astype(np.float32) for f in rep], 1) if all(map(os.path.exists, rep)) else None
     skip = int((T0 - t) / np.timedelta64(1, "h"))
     v = v[:, skip - 5:]                                    # 5 h earlier so the first P6 can be formed
     v[..., 5] = p6_from_hourly(v[..., 5])
+    if r6 is not None:                                     # hourly sum where all six hours exist, else the 6 h report
+        r6 = r6[:, skip - 5:]
+        v[..., 5] = np.where(np.isfinite(v[..., 5]), v[..., 5], r6)
     v = v[:, 5:]
     v = np.concatenate([v, np.full((v.shape[0], BLOCKS * BH + 24, 6), np.nan, np.float32)], 1)   # room past the last hour
     Z = torch.from_numpy(((v - SC_MU) / SC_SD).astype(np.float16))

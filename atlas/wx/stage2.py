@@ -62,69 +62,105 @@ def p6_from_hourly(p):
     return out
 
 
-def load_obs(root, years=(2023, 2024, 2025), quick=False):
-    """Standardised observations [N, T, 6] float16 on the Stage 2 hour axis (from T0), with P6 derived."""
+def load_obs(root, years=(2023, 2024, 2025), quick=False, chunk=1000):
+    """Standardised observations [N, T, 6] float16 on the Stage 2 hour axis (from T0), with P6 derived.
+    Memory-lean (fits a 12 GB runtime): years are read one at a time as float16, December 2023 only is kept of 2023,
+    and P6 is derived station-chunk by station-chunk."""
     st = json.load(open(os.path.join(root, "stations.json")))
     n = 40 if quick else len(st)
-    parts, t = [], np.datetime64(f"{years[0]}-01-01T00")
-    for y in years:
-        v = np.load(os.path.join(root, f"wx_{y}.npz"))["values"][:n].astype(np.float32)
-        parts.append(v)
-    v = np.concatenate(parts, 1)
-    rep = [os.path.join(root, f"p6r_{y}.npz") for y in years]                # reported 6 h totals (fetch_ghcnh_p6.py)
-    r6 = np.concatenate([np.load(f)["values"][:n].astype(np.float32) for f in rep], 1) if all(map(os.path.exists, rep)) else None
-    skip = int((T0 - t) / np.timedelta64(1, "h"))
-    v = v[:, skip - 5:]                                    # 5 h earlier so the first P6 can be formed
-    v[..., 5] = p6_from_hourly(v[..., 5])
-    if r6 is not None:                                     # hourly sum where all six hours exist, else the 6 h report
-        r6 = r6[:, skip - 5:]
-        v[..., 5] = np.where(np.isfinite(v[..., 5]), v[..., 5], r6)
-    v = v[:, 5:]
-    v = np.concatenate([v, np.full((v.shape[0], BLOCKS * BH + 24, 6), np.nan, np.float32)], 1)   # room past the last hour
-    Z = torch.from_numpy(((v - SC_MU) / SC_SD).astype(np.float16))
+    t = np.datetime64(f"{years[0]}-01-01T00")
+    skip = int((T0 - t) / np.timedelta64(1, "h")) - 5        # 5 h before T0 so the first P6 can be formed
+    lens = [int((np.datetime64(f"{y + 1}-01-01T00") - np.datetime64(f"{y}-01-01T00")) / np.timedelta64(1, "h")) for y in years]
+    T = sum(lens) - skip
+    raw = np.empty((n, T, 6), np.float16); r6 = np.full((n, T), np.nan, np.float16)
+    pos = -skip
+    for y, ln in zip(years, lens):
+        v = np.load(os.path.join(root, f"wx_{y}.npz"))["values"][:n]
+        a = max(0, -pos); raw[:, pos + a:pos + ln] = v[:, a:]
+        f = os.path.join(root, f"p6r_{y}.npz")
+        if os.path.exists(f):
+            r6[:, pos + a:pos + ln] = np.load(f)["values"][:n, a:]
+        del v
+        pos += ln
+    pad = BLOCKS * BH + 24                                    # room past the last hour
+    Z = np.full((n, T - 5 + pad, 6), np.nan, np.float16)
+    for i in range(0, n, chunk):
+        v = raw[i:i + chunk].astype(np.float32)
+        p6 = p6_from_hourly(v[..., 5])
+        v[..., 5] = np.where(np.isfinite(p6), p6, r6[i:i + chunk].astype(np.float32))   # hourly sum, else 6 h report
+        Z[i:i + chunk, :T - 5] = ((v[:, 5:] - SC_MU) / SC_SD).astype(np.float16)
+    del raw, r6
     lat = np.array([x["lat"] for x in st[:n]], np.float32); lon = np.array([x["lon"] for x in st[:n]], np.float32)
     elev = np.array([x["elev"] for x in st[:n]], np.float32)
-    return Z, lat, lon, elev, [x["id"] for x in st[:n]]
+    return torch.from_numpy(Z), lat, lon, elev, [x["id"] for x in st[:n]]
+
+
+CACHE = os.environ.get("ATLAS_NWP_CACHE", "/content/nwp_cache")   # local disk of the runtime (not Drive)
+
+
+def build_cache(root, system, n, out=CACHE):
+    """One system's archive -> <out>/<system>.npy, station-major [N, R, S, 6] float16 (memory-mapped later: a station's
+    run is one contiguous block, so training reads a few pages per sample instead of holding ~4 GB in RAM)."""
+    os.makedirs(out, exist_ok=True)
+    f_v, f_m = os.path.join(out, f"{system}.npy"), os.path.join(out, f"{system}_meta.npz")
+    if os.path.exists(f_m):
+        return
+    files = sorted(glob.glob(os.path.join(root, system, f"{system}_*.npz")))
+    assert files, f"no {system} files in {root}"
+    runs, steps, sizes = [], None, []
+    for f in files:                                           # pass 1: sizes and run times (headers only)
+        z = np.load(f)
+        r = [hr(str(x)[:13]) for x in z["runs"]]; runs += r; sizes.append(len(r)); steps = z["steps"].astype(np.int64)
+    mm = np.lib.format.open_memmap(f_v + ".part", mode="w+", dtype=np.float16, shape=(n, len(runs), len(steps), 6))
+    r0 = 0
+    for f, k in zip(files, sizes):                            # pass 2: values, month by month
+        V = np.load(f)["values"][:, :, :n][..., NWP_ORDER]   # [R, S, N, 6]
+        mm[:, r0:r0 + k] = V.transpose(2, 0, 1, 3)
+        r0 += k; del V
+        print(f"cache {system}: {os.path.basename(f)}", flush=True)
+    mm.flush(); del mm
+    os.replace(f_v + ".part", f_v)
+    np.savez(f_m, runs=np.array(runs), steps=steps)
 
 
 class NWP:
     """Issued forecasts of one system, indexed by run (hours since T0, multiple of 12) and interpolated to hourly leads."""
-    def __init__(self, root, system, n):
-        files = sorted(glob.glob(os.path.join(root, system, f"{system}_*.npz")))
-        assert files, f"no {system} files in {root}"
-        V, runs = [], []
-        for f in files:
-            z = np.load(f)
-            V.append(z["values"][:, :, :n][..., NWP_ORDER]); runs += [hr(str(r)[:13]) for r in z["runs"]]
-            steps = z["steps"].astype(np.int64)
-        self.V = torch.from_numpy(np.concatenate(V, 0))    # [R, S, N, 6] float16, own units
+    def __init__(self, root, system, n, cache=CACHE):
+        build_cache(root, system, n, cache)
+        self.V = np.load(os.path.join(cache, f"{system}.npy"), mmap_mode="r")      # [N, R, S, 6] float16, own units
+        assert self.V.shape[0] >= n
+        m = np.load(os.path.join(cache, f"{system}_meta.npz"))
+        runs, steps = m["runs"].astype(np.int64), m["steps"].astype(np.int64)
         self.steps = steps
         idx = np.full(max(runs) // 12 + 1, -1, np.int64)
         for i, r in enumerate(runs):
             idx[r // 12] = i
-        self.ridx = torch.from_numpy(idx)
+        self.ridx = idx
         maxl = int(steps[-1])                              # hourly lead -> two neighbouring steps and a weight
         i1 = np.searchsorted(steps, np.arange(maxl + 1)).clip(0, len(steps) - 1)
         i0 = np.where(steps[i1] == np.arange(maxl + 1), i1, (i1 - 1).clip(0))
         w = np.where(i1 == i0, 0.0, (np.arange(maxl + 1) - steps[i0]) / np.maximum(steps[i1] - steps[i0], 1))
-        self.i0, self.i1 = torch.from_numpy(i0), torch.from_numpy(i1)
-        self.w = torch.from_numpy(w.astype(np.float32))
+        self.i0, self.i1, self.w = i0, i1, w.astype(np.float32)
         self.maxl = maxl
 
     def at(self, r, lead, st):
         """Values [B, T, 6] (own units, P accumulated) of run r [B] at hourly leads [B, T] for stations st [B]; NaN where absent."""
-        ri = torch.where(r // 12 < len(self.ridx), self.ridx[(r // 12).clamp(0, len(self.ridx) - 1)], torch.tensor(-1))
+        r, lead, st = (np.asarray(x) for x in (r, lead, st))
+        q = r // 12
+        ri = np.where((q >= 0) & (q < len(self.ridx)), self.ridx[q.clip(0, len(self.ridx) - 1)], -1)
         ok = (ri >= 0)[:, None] & (lead >= 0) & (lead <= self.maxl)
-        L = lead.clamp(0, self.maxl); R = ri.clamp(min=0)[:, None].expand_as(L); S = st[:, None].expand_as(L)
-        a = self.V[R, self.i0[L], S].float(); b = self.V[R, self.i1[L], S].float()
+        L = lead.clip(0, self.maxl); R = np.broadcast_to(ri.clip(min=0)[:, None], L.shape)
+        S = np.broadcast_to(st[:, None], L.shape)
+        a = self.V[S, R, self.i0[L]].astype(np.float32); b = self.V[S, R, self.i1[L]].astype(np.float32)
         w = self.w[L][..., None]
         x = a * (1 - w) + b * w
-        x[..., 2] = torch.where(w[..., 0] < 0.5, a[..., 2], b[..., 2])   # direction: nearest step, not averaged
-        x[~ok] = float("nan")
-        return x
+        x[..., 2] = np.where(w[..., 0] < 0.5, a[..., 2], b[..., 2])   # direction: nearest step, not averaged
+        x[~ok] = np.nan
+        return torch.from_numpy(x)
 
     def forcing(self, s, valid, st):
         """The 8 Stage 2 channels [B, T, 8] for starts s [B], valid hours [B, T], stations st [B]; also the raw run hour."""
+        s, valid = torch.as_tensor(s), torch.as_tensor(valid)
         r = ((s - LATENCY) // 12) * 12
         lead = valid - r[:, None]
         x = self.at(r, lead, st)
@@ -325,43 +361,45 @@ def train(a):
 
 
 def predict(a):
-    """Test forecasts: every station, starts 00 and 12 UTC of 2025, registered leads. One file per month:
-    median [stations, starts, leads, 6] and P6 10/90% quantiles, float16, own units."""
+    """Test forecasts: every station, starts 00 and 12 UTC of 2025, registered leads. One file per chunk of stations
+    (the same chunks as score_wx.py opponents): median [stations, starts, leads, 6] and P6 10/90% quantiles, float16,
+    own units."""
     Z, lat, lon, elev, ids = load_obs(a.obs, quick=a.quick)
     N = Z.shape[0]
     D = Data(Z, lat, lon, elev, [NWP(a.nwp, s, N) for s in SYSTEMS])
     model = load_any(a.model).to(DEV).eval()
     blk_of, h_of = lead_index()
     os.makedirs(a.out, exist_ok=True)
-    months = np.arange(np.datetime64("2025-01"), np.datetime64("2026-01"))
-    for mo in months:
-        f = os.path.join(a.out, f"pred_{str(mo).replace('-', '')}.npz")
+    starts = np.arange(hr("2025-01-01T00"), hr("2026-01-01T00"), 12)
+    sd, mu = torch.from_numpy(SC_SD).to(DEV)[:, None], torch.from_numpy(SC_MU).to(DEV)[:, None]
+    for i0 in range(0, N, a.chunk):
+        i1 = min(N, i0 + a.chunk); f = os.path.join(a.out, f"pred_{i0:05d}.npz")
         if os.path.exists(f):
             continue
-        a0, a1 = hr(f"{mo}-01T00"), hr(f"{mo + 1}-01T00")
-        starts = np.arange(a0, a1, 12)
-        med = np.full((N, len(starts), len(LEADS), 6), np.nan, np.float16)
-        q10 = np.full((N, len(starts), len(LEADS)), np.nan, np.float16); q90 = q10.copy()
+        n = i1 - i0
+        med = np.full((n, len(starts), len(LEADS), 6), np.nan, np.float16)
+        q10 = np.full((n, len(starts), len(LEADS)), np.nan, np.float16); q90 = q10.copy()
+        pairs_st = np.repeat(np.arange(i0, i1), len(starts)); pairs_s = np.tile(starts, n)
         with torch.no_grad():
             for b in range(BLOCKS):
                 sel = np.where(blk_of == b)[0]
-                for i0 in range(0, N, a.bs):
-                    st = torch.arange(i0, min(N, i0 + a.bs)).repeat_interleave(len(starts))
-                    s = torch.from_numpy(starts).repeat(min(N, i0 + a.bs) - i0)
+                for j in range(0, len(pairs_s), a.bs):
+                    st = torch.from_numpy(pairs_st[j:j + a.bs]); s = torch.from_numpy(pairs_s[j:j + a.bs])
                     d = D.batch(st, s, torch.full_like(s, b))
                     q, _, _ = model(d["yc"] * d["mc"], d["mc"], d["uc"], d["uf"], d["geo"], None, d["static"])
-                    q = (q[:, 0, h_of[sel]] * torch.from_numpy(SC_SD).to(DEV)[:, None] + torch.from_numpy(SC_MU).to(DEV)[:, None]).cpu()
-                    q[:, :, 5] = q[:, :, 5].clamp(min=0)                       # precipitation is never negative
-                    q = q.reshape(-1, len(starts), len(sel), 6, 3).numpy()
-                    med[i0:i0 + a.bs, :, sel] = q[..., 1]
-                    q10[i0:i0 + a.bs, :, sel] = q[..., 5, 0]; q90[i0:i0 + a.bs, :, sel] = q[..., 5, 2]
-        np.savez_compressed(f, median=med, p6_q10=q10, p6_q90=q90, starts=starts, leads=LEADS, stations=np.array(ids))
+                    q = (q[:, 0, h_of[sel]] * sd + mu)
+                    q[:, :, 5] = q[:, :, 5].clamp(min=0)                     # precipitation is never negative
+                    q = q.cpu().numpy()
+                    si = st.numpy() - i0; ti = (s.numpy() - starts[0]) // 12
+                    med[si[:, None], ti[:, None], sel[None]] = q[..., 1]
+                    q10[si[:, None], ti[:, None], sel[None]] = q[:, :, 5, 0]; q90[si[:, None], ti[:, None], sel[None]] = q[:, :, 5, 2]
+        np.savez_compressed(f, median=med, p6_q10=q10, p6_q90=q90, starts=starts, leads=LEADS, stations=np.array(ids[i0:i1]))
         print("written", f, flush=True)
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["check", "train", "predict"])
+    ap.add_argument("cmd", choices=["check", "train", "predict", "cache"])
     ap.add_argument("--core", default=""); ap.add_argument("--resume", default=""); ap.add_argument("--model", default="")
     ap.add_argument("--obs", default="/content/drive/MyDrive/PWM-WX/isd")
     ap.add_argument("--nwp", default="/content/drive/MyDrive/PWM-WX/nwp")
@@ -370,6 +408,11 @@ if __name__ == "__main__":
     ap.add_argument("--steps", type=int, default=100000); ap.add_argument("--bs", type=int, default=256)
     ap.add_argument("--lr", type=float, default=1e-4); ap.add_argument("--every", type=int, default=2000)
     ap.add_argument("--patience", type=int, default=8); ap.add_argument("--val-stations", type=int, default=0)
-    ap.add_argument("--quick", action="store_true")
+    ap.add_argument("--quick", action="store_true"); ap.add_argument("--chunk", type=int, default=256)
     a = ap.parse_args()
-    {"check": check, "train": train, "predict": predict}[a.cmd](a)
+    if a.cmd == "cache":
+        n = 40 if a.quick else len(json.load(open(os.path.join(a.obs, "stations.json"))))
+        for sy in SYSTEMS:
+            build_cache(a.nwp, sy, n)
+    else:
+        {"check": check, "train": train, "predict": predict}[a.cmd](a)

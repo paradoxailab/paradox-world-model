@@ -137,29 +137,34 @@ def persistence(Z, starts, leads=S2.LEADS):
     return v * S2.SC_SD + S2.SC_MU
 
 
-def climatology(root, out, n=None, years=range(1995, 2024), half=7):
-    """Station x day-of-year x hour means [N, 366, 24, 6] of 1995-2023, smoothed over +-half days (circular)."""
-    import torch as _t
+def climatology(root, out, n=None, years=range(1995, 2024), half=7, chunk=1000):
+    """Station x day-of-year x hour means [N, 366, 24, 6] of 1995-2023, smoothed over +-half days (circular), saved as
+    float16. Memory-lean: one year at a time, smoothing station-chunk by station-chunk (~4 GB peak for 8,791 stations).
+    P6 here is the hourly-derived total (the 6 h reports were fetched for 2023-2025 only)."""
     st = json.load(open(os.path.join(root, "stations.json"))); n = n or len(st)
-    s = np.zeros((n, 366, 24, 6), np.float32); c = np.zeros((n, 366, 24, 6), np.int32)
+    s = np.zeros((n, 366, 24, 6), np.float32); c = np.zeros((n, 366, 24, 6), np.int16)
     for y in years:
-        v = np.load(os.path.join(root, f"wx_{y}.npz"))["values"][:n].astype(np.float32)
-        v[..., 5] = S2.p6_from_hourly(v[..., 5])
-        t = np.arange(v.shape[1]); doy = (t // 24); hod = t % 24
-        if v.shape[1] < 8784:                                                  # non-leap year: skip 29 Feb slot
+        V = np.load(os.path.join(root, f"wx_{y}.npz"))["values"][:n]              # float16
+        t = np.arange(V.shape[1]); doy = (t // 24); hod = t % 24
+        if V.shape[1] < 8784:                                                  # non-leap year: skip 29 Feb slot
             doy = np.where(doy >= 59, doy + 1, doy)
-        ok = np.isfinite(v)
-        s[:, doy, hod] += np.where(ok, v, 0)                                   # (day, hour) pairs are unique in a year
-        c[:, doy, hod] += ok
+        for i in range(0, n, chunk):
+            v = V[i:i + chunk].astype(np.float32)
+            v[..., 5] = S2.p6_from_hourly(v[..., 5])
+            ok = np.isfinite(v)
+            s[i:i + chunk, doy, hod] += np.where(ok, v, 0)                     # (day, hour) pairs are unique in a year
+            c[i:i + chunk, doy, hod] += ok.astype(np.int16)
+        del V
         print("clim", y, flush=True)
-    k = np.arange(-half, half + 1)
-    ss = np.zeros_like(s); cc = np.zeros_like(c)
-    for d in k:
-        ss += np.roll(s, int(d), 1); cc += np.roll(c, int(d), 1)
-    clim = np.where(cc > 0, ss / np.maximum(cc, 1), np.nan).astype(np.float32)
     os.makedirs(out, exist_ok=True)
-    np.save(os.path.join(out, "climatology.npy"), clim)
-    return clim
+    clim = np.lib.format.open_memmap(os.path.join(out, "climatology.npy.part"), mode="w+", dtype=np.float16, shape=s.shape)
+    for i in range(0, n, chunk):
+        ss = np.zeros_like(s[i:i + chunk]); cc = np.zeros(ss.shape, np.int32)
+        for d in range(-half, half + 1):
+            ss += np.roll(s[i:i + chunk], d, 1); cc += np.roll(c[i:i + chunk], d, 1)
+        clim[i:i + chunk] = np.where(cc > 0, ss / np.maximum(cc, 1), np.nan).astype(np.float16)
+    clim.flush(); del clim
+    os.replace(os.path.join(out, "climatology.npy.part"), os.path.join(out, "climatology.npy"))
 
 
 def clim_forecast(clim, starts, leads=S2.LEADS):
@@ -291,34 +296,64 @@ def opponents(a):
 
 
 def score(a):
+    """Scores the 75 families (+ P6 CRPS) from the per-chunk files opp_<i0>.npz and pred_<i0>.npz, accumulating per
+    family and opponent the daily sums (for Diebold-Mariano) and per-station sums (for the station bootstrap)."""
     fs = sorted(glob.glob(os.path.join(a.out, "opp_*.npz")))
     O0 = np.load(fs[0]); starts, leads = O0["starts"], O0["leads"]
     names = [k for k in O0.files if k.startswith(("raw_", "bc_")) or k in ("mos", "persistence", "climatology")]
-    pf = sorted(glob.glob(os.path.join(a.pred, "pred_2025*.npz")))
-    P = [np.load(f) for f in pf]
-    ids = [str(x) for f in fs for x in np.load(f)["stations"]]
-    losses = {}
-    for v in VARS + ["P6_crps"]:
-        c = VI[v[:2] if v.startswith("P6") else v]
-        L = {k: [] for k in ["atlas_wx"] + names}
-        i0 = 0
-        for f in fs:
-            O = np.load(f); n = len(O["stations"])
+    day = (starts - starts[0]) // 24; nd = int(day.max()) + 1
+    REG = ["India", "Europe", "North America", "East Asia", "Rest of world"]
+    acc = {}                                                   # (v, band, region, opp) -> dict of sums
+    for f in fs:
+        O = np.load(f); P = np.load(os.path.join(a.pred, "pred_" + os.path.basename(f)[4:]))
+        ids = [str(x) for x in O["stations"]]
+        assert list(P["stations"]) == list(O["stations"]) and np.array_equal(P["starts"], starts)
+        reg = np.array([region(i) for i in ids])
+        for v in VARS + ["P6_crps"]:
+            c = VI[v[:2] if v.startswith("P6") else v]
             y = O["truth"][..., c].astype(np.float32)
-            med = np.concatenate([p["median"][i0:i0 + n, :, :, c] for p in P], 1).astype(np.float32)
-            if v == "P6_crps":                                              # CRPS ~ 2 x mean quantile score (10/50/90)
-                q10 = np.concatenate([p["p6_q10"][i0:i0 + n] for p in P], 1).astype(np.float32)
-                q90 = np.concatenate([p["p6_q90"][i0:i0 + n] for p in P], 1).astype(np.float32)
-                qs = [(0.1, q10), (0.5, med), (0.9, q90)]
-                L["atlas_wx"].append((2 / 3 * sum(np.maximum(t * (y - q), (t - 1) * (y - q)) for t, q in qs)).astype(np.float16))
+            med = P["median"][..., c].astype(np.float32)
+            if v == "P6_crps":
+                qs = [(0.1, P["p6_q10"].astype(np.float32)), (0.5, med), (0.9, P["p6_q90"].astype(np.float32))]
+                lh = 2 / 3 * sum(np.maximum(t * (y - q), (t - 1) * (y - q)) for t, q in qs)
             else:
-                L["atlas_wx"].append(np.abs(med - y).astype(np.float16))
-            for k in names:
-                L[k].append(np.abs(O[k][..., c].astype(np.float32) - y).astype(np.float16))
-            i0 += n
-        losses[v] = {k: np.concatenate(x, 0).astype(np.float32) for k, x in L.items()}
-        print("losses", v, flush=True)
-    rows = score_families(losses, ids=ids, starts=starts, leads=leads)
+                lh = np.abs(med - y)
+            for opp in names:
+                lo = np.abs(O[opp][..., c].astype(np.float32) - y)
+                both = np.isfinite(lh) & np.isfinite(lo)
+                d = np.where(both, lh - lo, 0.0)
+                for band, (l0, l1) in BANDS.items():
+                    li = (leads >= l0) & (leads <= l1)
+                    db, cb = d[:, :, li].sum(2), both[:, :, li].sum(2)          # [stations, starts]
+                    for rg in REG:
+                        sel = reg == rg
+                        if not sel.any():
+                            continue
+                        k = (v, band, rg, opp)
+                        e = acc.setdefault(k, dict(ds=np.zeros(nd), dc=np.zeros(nd), ss=[], sc=[]))
+                        np.add.at(e["ds"], day, db[sel].sum(0)); np.add.at(e["dc"], day, cb[sel].sum(0))
+                        e["ss"].append(db[sel].sum(1)); e["sc"].append(cb[sel].sum(1))
+        print("scored", os.path.basename(f), flush=True)
+    rows = []
+    for v in VARS + ["P6_crps"]:
+        for band in BANDS:
+            for rg in REG:
+                res = []
+                for opp in names:
+                    e = acc.get((v, band, rg, opp))
+                    if e is None or e["dc"].sum() == 0:
+                        res.append((opp, None)); continue
+                    daily = np.where(e["dc"] > 0, e["ds"] / np.maximum(e["dc"], 1), np.nan)
+                    t, pval = dm_test(daily)
+                    ss, sc = np.concatenate(e["ss"]), np.concatenate(e["sc"])
+                    lo, hi = station_bootstrap(ss, sc)
+                    res.append((opp, dict(mean_diff=float(e["ds"].sum() / e["dc"].sum()), n_pairs=int(e["dc"].sum()),
+                                          dm_t=t, p=pval, ci95=[lo, hi], stations=int((sc > 0).sum()))))
+                ps = [r["p"] if r and np.isfinite(r["p"]) else 1.0 for _, r in res]
+                adj = holm(ps) if res else []
+                for (opp, r), pa in zip(res, adj):
+                    rows.append(dict(variable=v, band=band, region=rg, opponent=opp, verdict=verdict(r, pa),
+                                     p_holm=float(pa), **(r or {})))
     json.dump(rows, open(os.path.join(a.out, "families_2025.json"), "w"), indent=1, default=float)
     tally = {k: sum(r["verdict"] == k for r in rows) for k in ("WIN", "TIE", "LOSS", "n/a")}
     print("families written;", tally, flush=True)

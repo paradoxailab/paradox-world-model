@@ -7,6 +7,7 @@
 #   5. opponents: raw and bias-corrected IFS/GFS/AIFS, MOS, persistence,
 #      climatology (score_wx.py opponents)                                -> score/opp_*.npz
 #   6. the 75 families + P6 CRPS, WIN/TIE/LOSS, scored once (score)      -> score/families_2025.json
+#   7. the write-up (report_wx.py)                                        -> score/report/TEST_2025.md
 # Memory: the forecasts are memory-mapped from local disk and observations are float16, so a 12 GB runtime is enough.
 # Every step writes a .done marker in PWM-WX/stage2; run the cell again after a disconnect and it continues (training
 # resumes from its last checkpoint). Progress: PWM-WX/stage2/pipeline.log.
@@ -38,4 +39,5 @@ step predict   python -u stage2.py predict --model "$S/wx_s2_s700.pt" --obs "$D/
 step clim      python -u score_wx.py clim --obs "$D/isd" --out "$SC" --years ${S2_CLIM_YEARS:-1995-2023} $Q
 step opponents python -u score_wx.py opponents --obs "$D/isd" --nwp "$D/nwp" --out "$SC" --chunk 256 $Q
 step score     python -u score_wx.py score --pred "$S/pred" --out "$SC"
+step report    python -u report_wx.py --families "$SC/families_2025.json" --stage2 "$S/wx_s2_s700.json" --out "$SC/report"
 say "Stage 2 and the 2025 test complete: $SC/families_2025.json"

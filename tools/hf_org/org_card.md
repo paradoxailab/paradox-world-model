@@ -31,6 +31,8 @@ Every study is pre-registered before it runs; deviations are dated and published
 - **[atlas-5k-25m](https://huggingface.co/PARADOXAIlabs/atlas-5k-25m)** — the 24.1M weather model it was grown from
 - **[atlas-india-v1.0](https://huggingface.co/PARADOXAIlabs/atlas-india-v1.0)** — PM2.5 across India
 - **[pwm-dyn](https://huggingface.co/PARADOXAIlabs/pwm-dyn-v0.7-pems08)** — compact traffic dynamics
+- **[atlas-wx](https://huggingface.co/PARADOXAIlabs/atlas-wx)** — Atlas-WX Stage 1: 1–7 day station weather at 8,791 stations; five sizes (10M selected), every loss reported
+- **[Every model in one table](https://github.com/paradoxailab/paradox-world-model/blob/main/MODELS_ALL.md)** — 68 models with version, parameters, data, result and status
 - Datasets: **[atlas-benchmark-results](https://huggingface.co/datasets/PARADOXAIlabs/atlas-benchmark-results)** · **[atlas-station-forecast-archive](https://huggingface.co/datasets/PARADOXAIlabs/atlas-station-forecast-archive)**
 
 ### Links

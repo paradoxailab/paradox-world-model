@@ -35,7 +35,27 @@ Every model, dataset, collection and release, with links. Weights live in the Hu
 | [atlas-100m-v1.0](https://github.com/paradoxailab/paradox-world-model/releases/tag/atlas-100m-v1.0) | Atlas-100M: weather, air quality, traffic |
 | [atlas-100m-v1.0-interim](https://github.com/paradoxailab/paradox-world-model/releases/tag/atlas-100m-v1.0-interim) | interim (superseded) |
 
-## Models (58)
+## Every model in one table
+
+**[`MODELS_ALL.md`](MODELS_ALL.md)** — all 68 models (the 56 series models, the six Atlas-100M variants and the six
+Atlas-WX models) with version, parameters, data, result and status.
+
+### Atlas-WX (station weather, 1–7 days, 8,791 GHCNh stations) — Hugging Face upload prepared
+
+| Model | Parameters | Result | Status |
+|---|---:|---|---|
+| Atlas-WX Stage 1 10M | 9,942,032 | validation E 0.28813 | **selected** for Stage 2 |
+| Atlas-WX Stage 1 28.5M | 28,472,032 | 0.29007 (+0.67%) | not selected |
+| Atlas-WX Stage 1 97.6M | 97,621,300 | 0.29142 (+1.14%) | not selected |
+| Atlas-WX Stage 1 185.3M | 185,252,968 | 0.29129 (+1.10%) | not selected |
+| Atlas-WX Stage 1 251.9M | 251,879,368 | 0.29162 (+1.21%) | not selected |
+| Atlas-WX Stage 2 (hybrid) | — | best validation E2 0.2170 at step 40,000 | training; released after the 2025 test |
+
+Repository: [PARADOXAIlabs/atlas-wx](https://huggingface.co/PARADOXAIlabs/atlas-wx) (live once
+[`atlas/wx/publish_hf_wx.py`](atlas/wx/publish_hf_wx.py) has run). Rules: [`atlas/PREREG_WX.md`](atlas/PREREG_WX.md);
+Stage 1 report: [`atlas/wx/results/STAGE1.md`](atlas/wx/results/STAGE1.md).
+
+## Models on Hugging Face (58)
 
 ### Atlas-100M (multi-domain) (1)
 

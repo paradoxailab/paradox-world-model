@@ -1,0 +1,54 @@
+{
+ "note": "Models outside models/series/SERIES.json. Every number is copied from the result file named in 'source'.",
+ "groups": [
+  {
+   "title": "Atlas-100M (one model for weather, air quality and traffic)",
+   "use": "24 h station forecasts of weather, PM2.5 and road traffic from one shared core with per-domain adapters",
+   "models": [
+    {"name": "Atlas-100M", "version": "v1.0", "parameters": 98599994,
+     "data": "WEATHER-5K stations, CPCB all-India PM2.5, six road networks (PeMS03/04/07/08, METR-LA, PEMS-BAY)",
+     "result": "weather WIN 100/100 vs 10 zero-shot opponents (709 stations); PM2.5 WIN vs 7 of 9 foundation models; traffic LOSS 22/24 vs trained specialists",
+     "status": "released", "hf": "PARADOXAIlabs/atlas-100m", "file": "atlas100m_*.pt", "source": "atlas/m100/STANDINGS.md"},
+    {"name": "Atlas-100M-T", "version": "v1.1", "parameters": 103363450,
+     "data": "six road networks; core frozen", "result": "traffic vs foundation models WIN 14 / TIE 16 / LOSS 0; vs specialists 2 / 8 / 14",
+     "status": "released", "hf": "PARADOXAIlabs/atlas-100m", "file": "traffic/atlas100mT_best.pt", "source": "atlas/m100/STANDINGS.md"},
+    {"name": "Atlas-100M-T1d", "version": "v1.1", "parameters": 104878414,
+     "data": "six road networks, one day of look-back", "result": "traffic vs foundation models 17 / 10 / 3; vs specialists 3 / 10 / 11",
+     "status": "released", "hf": "PARADOXAIlabs/atlas-100m", "file": "traffic/atlas100mT1d_best.pt", "source": "atlas/m100/STANDINGS.md"},
+    {"name": "Atlas-100M-TXL2", "version": "v1.1", "parameters": 118974606,
+     "data": "six road networks, one day of look-back", "result": "traffic vs foundation models WIN 18 / TIE 12 / LOSS 0; vs specialists 4 / 13 / 7",
+     "status": "released (best traffic variant)", "hf": "PARADOXAIlabs/atlas-100m", "file": "traffic/atlas100mTXL2_best.pt", "source": "atlas/m100/STANDINGS.md"},
+    {"name": "Atlas-100M hybrid", "version": "v1.1", "parameters": null,
+     "data": "WEATHER-5K stations + issued ECMWF IFS / AIFS and NOAA GFS forecasts", "result": "superseded by H2 (same inputs, freshest published run)",
+     "status": "released", "hf": "PARADOXAIlabs/atlas-100m", "file": "hybrid/hybrid_best.pt", "source": "atlas/m100/STANDINGS.md"},
+    {"name": "Atlas-100M-H2", "version": "v1.1", "parameters": null,
+     "data": "178 WEATHER-5K stations worldwide + issued IFS / AIFS / GFS forecasts, 2025", "result": "WIN vs raw and bias-corrected IFS and GFS on T, Td, wind (11–34% lower error); LOSS vs bias-corrected IFS on pressure; GraphCast pending",
+     "status": "released", "hf": "PARADOXAIlabs/atlas-100m", "file": "hybrid/hybrid2_best.pt", "source": "atlas/m100/STANDINGS.md"}
+   ]
+  },
+  {
+   "title": "Atlas-WX (station weather, 1–7 days, 8,791 GHCNh stations worldwide)",
+   "use": "1–7 day forecasts of temperature, dew point, wind, sea-level pressure (and 6 h rain in Stage 2) at weather stations",
+   "models": [
+    {"name": "Atlas-WX Stage 1 10M", "version": "wx-s1", "parameters": 9942032,
+     "data": "GHCNh 1995–2022 train, 2023 validation", "result": "validation E 0.28813 — selected for Stage 2",
+     "status": "selected; Hugging Face upload prepared", "hf": "PARADOXAIlabs/atlas-wx", "file": "stage1/wx_s1_10m_s600.pt", "source": "atlas/wx/results/STAGE1.md"},
+    {"name": "Atlas-WX Stage 1 28.5M", "version": "wx-s1", "parameters": 28472032,
+     "data": "grown from the 10M (1,7,7)", "result": "validation E 0.29007 (+0.67% vs 10M); not selected",
+     "status": "not selected; Hugging Face upload prepared", "hf": "PARADOXAIlabs/atlas-wx", "file": "stage1/wx_s1_30m_s600.pt", "source": "atlas/wx/results/STAGE1.md"},
+    {"name": "Atlas-WX Stage 1 97.6M", "version": "wx-s1", "parameters": 97621300,
+     "data": "grown from the 10M (2,6,6)", "result": "validation E 0.29142 (+1.14%); not selected",
+     "status": "not selected; Hugging Face upload prepared", "hf": "PARADOXAIlabs/atlas-wx", "file": "stage1/wx_s1_100m_s600.pt", "source": "atlas/wx/results/STAGE1.md"},
+    {"name": "Atlas-WX Stage 1 185.3M", "version": "wx-s1", "parameters": 185252968,
+     "data": "grown from the 10M (3,5,5)", "result": "validation E 0.29129 (+1.10%); not selected",
+     "status": "not selected; Hugging Face upload prepared", "hf": "PARADOXAIlabs/atlas-wx", "file": "stage1/wx_s1_185m_s600.pt", "source": "atlas/wx/results/STAGE1.md"},
+    {"name": "Atlas-WX Stage 1 251.9M", "version": "wx-s1", "parameters": 251879368,
+     "data": "grown from the 10M (3,7,7)", "result": "validation E 0.29162 (+1.21%); not selected",
+     "status": "not selected; Hugging Face upload prepared", "hf": "PARADOXAIlabs/atlas-wx", "file": "stage1/wx_s1_250m_s600.pt", "source": "atlas/wx/results/STAGE1.md"},
+    {"name": "Atlas-WX Stage 2 (hybrid)", "version": "wx-s2", "parameters": null,
+     "data": "the 10M widened to read issued IFS / GFS / AIFS forecasts; trained on 2024", "result": "training: best validation E2 0.2170 at step 40,000 (of up to 100,000); 2025 test not run yet",
+     "status": "training — released after the 2025 test", "hf": "", "file": "", "source": "PWM-WX/stage2/log_train.txt (Colab Pro+ Drive)"}
+   ]
+  }
+ ]
+}

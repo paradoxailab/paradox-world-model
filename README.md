@@ -32,7 +32,22 @@ run it governs. Where we lose, it is written down in the same table as where we 
 
 **Pre-registrations** (each committed before the run it governs; dates are the commit dates in this repository): [`atlas/m100/PREREG.md`](atlas/m100/PREREG.md) 2026-11-19 · [`atlas/m100/PREREG_TRAFFIC.md`](atlas/m100/PREREG_TRAFFIC.md) 2026-11-21 · [`atlas/PREREG_DELHI.md`](atlas/PREREG_DELHI.md) 2026-11-22 · [`atlas/PREREG_AQ.md`](atlas/PREREG_AQ.md) 2026-11-22 · [`atlas/PREREG_WX.md`](atlas/PREREG_WX.md) 2026-11-23. Check with `git log --diff-filter=A -- <file>`.
 
-**Atlas-WX progress (rules: [`atlas/PREREG_WX.md`](atlas/PREREG_WX.md) §8):** step 1 data frozen 2026-11-24 (8,791 GHCNh stations) · **step 2 Stage 1 finished 2026-11-29: the 10M is selected** — the four larger candidates (28.5M, 97.6M, 185.3M, 251.9M) all scored 0.7–1.2% worse on 2023 validation, so W1, W2, W11 and W13 failed ([`atlas/wx/results/STAGE1.md`](atlas/wx/results/STAGE1.md)) · step 3 forecast download complete 30 Nov (IFS, GFS, AIFS, 2024-02 → 2025-12) · Stage 2 and the test fixed in a pre-registration addendum 30 Nov, before training · steps 4–5 (Stage 2 training, 2025 test) not run yet.
+**Atlas-WX progress (rules: [`atlas/PREREG_WX.md`](atlas/PREREG_WX.md) §8):** step 1 data frozen 2026-11-24 (8,791 GHCNh stations) · **step 2 Stage 1 finished 2026-11-29: the 10M is selected** — the four larger candidates (28.5M, 97.6M, 185.3M, 251.9M) all scored 0.7–1.2% worse on 2023 validation, so W1, W2, W11 and W13 failed ([`atlas/wx/results/STAGE1.md`](atlas/wx/results/STAGE1.md)) · step 3 forecast download complete 30 Nov (IFS, GFS, AIFS, 2024-02 → 2025-12) · Stage 2 and the test fixed in a pre-registration addendum 30 Nov, before training · step 4 (Stage 2 training on 2024) under way — best validation E2 0.2170 at step 40,000 of up to 100,000 (1 Dec); step 5 (the 2025 test) not run yet. Stage 1 weights: [`PARADOXAIlabs/atlas-wx`](https://huggingface.co/PARADOXAIlabs/atlas-wx) (upload prepared, see [`atlas/wx/publish_hf_wx.py`](atlas/wx/publish_hf_wx.py)).
+
+## All models
+
+**68 models in six families** — every one with its version, parameters, data, result (wins and losses) and status in **[`MODELS_ALL.md`](MODELS_ALL.md)**, generated from [`models/series/SERIES.json`](models/series/SERIES.json) and [`tools/models_extra.json`](tools/models_extra.json) by [`tools/make_models_table.py`](tools/make_models_table.py).
+
+<!-- models:start (written by tools/make_models_table.py) -->
+| Family | Models | Parameters | What it is for | Status |
+|---|---:|---|---|---|
+| [PWM-Dyn (traffic and rainfall dynamics)](MODELS_ALL.md#pwm-dyn-traffic-and-rainfall-dynamics) | 18 | 316.9K – 416.0K | next-hour road traffic (PeMS, METR-LA, PEMS-BAY) and next-day gridded rainfall (IMD) | 18 reported |
+| [PWM-W / PWM-X / PWM-F (early Delhi and India weather and air quality)](MODELS_ALL.md#pwm-w--pwm-x--pwm-f-early-delhi-and-india-weather-and-air-quality) | 15 | 884.2K – 10.54M | 24 h Delhi / India PM2.5 and station weather; data-threshold study; 10M India weather encoder | 6 reported, 3 see branch, 3 see paper, 2 not recorded, 1 not adopted |
+| [Atlas-5K (station weather, WEATHER-5K, 24 h)](MODELS_ALL.md#atlas-5k-station-weather-weather-5k-24-h) | 5 | 968.7K – 24.10M | 24 h station weather (T, Td, wind, pressure) on the WEATHER-5K benchmark | 3 adopted, 1 reported, 1 validation only |
+| [Atlas India / Delhi (PM2.5, with and without weather)](MODELS_ALL.md#atlas-india--delhi-pm25-with-and-without-weather) | 18 | 14.0K – 9.95M | 24 h PM2.5 at CPCB stations, Delhi and all-India; weather-aware variants | 6 reported, 6 not adopted, 4 adopted, 2 stage |
+| [Atlas-100M (one model for weather, air quality and traffic)](MODELS_ALL.md#atlas-100m-one-model-for-weather-air-quality-and-traffic) | 6 | 98.60M – 118.97M | 24 h station forecasts of weather, PM2.5 and road traffic from one shared core with per-domain adapters | 6 released |
+| [Atlas-WX (station weather, 1–7 days, 8,791 GHCNh stations worldwide)](MODELS_ALL.md#atlas-wx-station-weather-17-days-8791-ghcnh-stations-worldwide) | 6 | 9.94M – 251.88M | 1–7 day forecasts of temperature, dew point, wind, sea-level pressure (and 6 h rain in Stage 2) at weather stations | 4 not selected, 1 selected, 1 training |
+<!-- models:end -->
 
 ## Latest: Atlas-100M, one model for weather, air quality and traffic (2026-11-21, v1.0)
 

@@ -49,7 +49,7 @@ Atlas-WX models) with version, parameters, data, result and status.
 | Atlas-WX Stage 1 97.6M | 97,621,300 | 0.29142 (+1.14%) | not selected |
 | Atlas-WX Stage 1 185.3M | 185,252,968 | 0.29129 (+1.10%) | not selected |
 | Atlas-WX Stage 1 251.9M | 251,879,368 | 0.29162 (+1.21%) | not selected |
-| Atlas-WX Stage 2 (hybrid) | — | best validation E2 0.2170 at step 40,000 | training; released after the 2025 test |
+| Atlas-WX Stage 2 (hybrid) | 10,932,172 | 2025 test: 739 WIN / 40 TIE / 21 LOSS of 810 ([TEST_2025.md](atlas/wx/results/TEST_2025.md)) | tested; live test pending |
 
 Repository: [PARADOXAIlabs/atlas-wx](https://huggingface.co/PARADOXAIlabs/atlas-wx) (live once
 [`atlas/wx/publish_hf_wx.py`](atlas/wx/publish_hf_wx.py) has run). Rules: [`atlas/PREREG_WX.md`](atlas/PREREG_WX.md);

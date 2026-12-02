@@ -13,7 +13,7 @@ Weights: [huggingface.co/PARADOXAIlabs](https://huggingface.co/PARADOXAIlabs) (o
 | [Atlas-5K (station weather, WEATHER-5K, 24 h)](#atlas-5k-station-weather-weather-5k-24-h) | 5 | 968.7K – 24.10M | 24 h station weather (T, Td, wind, pressure) on the WEATHER-5K benchmark | 3 adopted, 1 reported, 1 validation only |
 | [Atlas India / Delhi (PM2.5, with and without weather)](#atlas-india--delhi-pm25-with-and-without-weather) | 18 | 14.0K – 9.95M | 24 h PM2.5 at CPCB stations, Delhi and all-India; weather-aware variants | 6 reported, 6 not adopted, 4 adopted, 2 stage |
 | [Atlas-100M (one model for weather, air quality and traffic)](#atlas-100m-one-model-for-weather-air-quality-and-traffic) | 6 | 98.60M – 118.97M | 24 h station forecasts of weather, PM2.5 and road traffic from one shared core with per-domain adapters | 6 released |
-| [Atlas-WX (station weather, 1–7 days, 8,791 GHCNh stations worldwide)](#atlas-wx-station-weather-17-days-8791-ghcnh-stations-worldwide) | 6 | 9.94M – 251.88M | 1–7 day forecasts of temperature, dew point, wind, sea-level pressure (and 6 h rain in Stage 2) at weather stations | 4 not selected, 1 selected, 1 training |
+| [Atlas-WX (station weather, 1–7 days, 8,791 GHCNh stations worldwide)](#atlas-wx-station-weather-17-days-8791-ghcnh-stations-worldwide) | 6 | 9.94M – 251.88M | 1–7 day forecasts of temperature, dew point, wind, sea-level pressure (and 6 h rain in Stage 2) at weather stations | 4 not selected, 1 selected, 1 tested |
 
 ## PWM-Dyn (traffic and rainfall dynamics)
 
@@ -123,4 +123,4 @@ Use: 1–7 day forecasts of temperature, dew point, wind, sea-level pressure (an
 | 3 | Atlas-WX Stage 1 97.6M | wx-s1 | 97.62M | grown from the 10M (2,6,6) | validation E 0.29142 (+1.14%); not selected | not selected; Hugging Face upload prepared | Hugging Face upload pending |
 | 4 | Atlas-WX Stage 1 185.3M | wx-s1 | 185.25M | grown from the 10M (3,5,5) | validation E 0.29129 (+1.10%); not selected | not selected; Hugging Face upload prepared | Hugging Face upload pending |
 | 5 | Atlas-WX Stage 1 251.9M | wx-s1 | 251.88M | grown from the 10M (3,7,7) | validation E 0.29162 (+1.21%); not selected | not selected; Hugging Face upload prepared | Hugging Face upload pending |
-| 6 | Atlas-WX Stage 2 (hybrid) | wx-s2 | — | the 10M widened to read issued IFS / GFS / AIFS forecasts; trained on 2024 | training: best validation E2 0.2170 at step 40,000 (of up to 100,000); 2025 test not run yet | training — released after the 2025 test | after the test |
+| 6 | Atlas-WX Stage 2 (hybrid) | wx-s2 | 10.93M | the 10M widened to read issued IFS / GFS / AIFS forecasts; trained on 2024; tested once … | 2025 test, 810 family × opponent cells: 739 WIN, 40 TIE, 21 LOSS, 10 not scorable. Losses: sea-level pressure vs bias-corrected IFS/AIFS and MOS (14), India 6 h rain … | tested (2025); live test pending; Hugging Face upload after review | after the test |

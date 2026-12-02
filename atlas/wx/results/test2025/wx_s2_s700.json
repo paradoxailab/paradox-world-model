@@ -1,0 +1,15 @@
+{
+ "core": "wx_s1_10m_s600.pt",
+ "params": 10932172,
+ "systems": [
+  "ifs",
+  "gfs",
+  "aifs"
+ ],
+ "seed": 700,
+ "lr": 0.0001,
+ "steps": 100000,
+ "val_best": 0.21159342719297497,
+ "best_step": 100000,
+ "minutes": 8.2
+}

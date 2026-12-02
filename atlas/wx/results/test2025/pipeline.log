@@ -1,0 +1,30 @@
+2026-11-30T10:22:00Z running nwp_check
+2026-11-30T10:31:54Z nwp_check finished
+2026-11-30T10:31:54Z running train
+2026-11-30T10:33:25Z train FAILED (see log_train.txt)
+2026-11-30T11:28:47Z nwp_check already done
+2026-11-30T11:28:49Z caching the forecast archive on local disk
+2026-11-30T11:40:19Z running train
+2026-12-01T19:38:03Z nwp_check already done
+2026-12-01T19:38:03Z caching the forecast archive on local disk
+2026-12-01T19:46:57Z running train
+2026-12-01T19:56:15Z train finished
+2026-12-01T19:56:15Z running predict
+2026-12-02T07:07:29Z nwp_check already done
+2026-12-02T07:07:30Z caching the forecast archive on local disk
+2026-12-02T07:19:27Z train already done
+2026-12-02T07:19:27Z running predict
+2026-12-02T11:13:26Z nwp_check already done
+2026-12-02T11:13:26Z caching the forecast archive on local disk
+2026-12-02T11:13:29Z train already done
+2026-12-02T11:13:29Z running predict
+2026-12-02T14:02:50Z predict finished
+2026-12-02T14:02:50Z running clim
+2026-12-02T14:15:01Z clim finished
+2026-12-02T14:15:01Z running opponents
+2026-12-02T15:59:18Z opponents finished
+2026-12-02T15:59:18Z running score
+2026-12-02T16:49:09Z score finished
+2026-12-02T16:49:09Z running report
+2026-12-02T16:49:10Z report finished
+2026-12-02T16:49:10Z Stage 2 and the 2025 test complete: /content/drive/MyDrive/PWM-WX/score/families_2025.json

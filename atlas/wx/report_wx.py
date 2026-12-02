@@ -12,6 +12,7 @@ import argparse, csv, json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 VARS = [("T", "T (MAE, °C)"), ("Td", "Td (MAE, °C)"), ("WS", "WS (MAE, m/s)"), ("SLP", "SLP (MAE, hPa)"),
         ("P6", "P6 (MAE, mm)"), ("P6_crps", "P6 (CRPS, mm)")]
+SHORT = {"T": "T", "Td": "Td", "WS": "WS", "SLP": "SLP", "P6": "P6 MAE", "P6_crps": "P6 CRPS"}
 BANDS = ["day1", "days2-3", "days4-7"]
 BAND_NAME = {"day1": "Day 1", "days2-3": "Days 2–3", "days4-7": "Days 4–7"}
 REGIONS = ["India", "Europe", "North America", "East Asia", "Rest of world"]
@@ -74,9 +75,10 @@ def main(a):
          "station-bootstrap 95% interval excludes 0; **LOSS** the mirror; otherwise **TIE**.", ""]
     if a.stage2 and os.path.exists(a.stage2):
         s2 = json.load(open(a.stage2))
-        L += [f"Stage 2 training: best validation E2 {s2.get('val_best'):.4f} at step {s2.get('best_step')} "
-              f"(step 0, the widened 10M: {s2.get('val_step0', {}).get('E2', float('nan')):.4f}); "
-              f"{s2.get('params', 0):,} parameters.", ""]
+        s0 = (s2.get("val_step0") or {}).get("E2")
+        L += [f"Stage 2 training: best validation E2 {s2.get('val_best'):.4f} at step {s2.get('best_step')} of "
+              f"{s2.get('steps')}" + (f" (step 0, the widened 10M: {s0:.4f})" if s0 is not None else "") +
+              f"; {s2.get('params', 0):,} parameters.", ""]
     L += [f"**All {len(rows)} family × opponent comparisons: {tally['WIN']} WIN, {tally['TIE']} TIE, {tally['LOSS']} "
           f"LOSS, {tally['n/a']} not scorable (no common station-hours).** Every one is in "
           "[`TEST_2025_families.csv`](TEST_2025_families.csv).", ""]
@@ -95,7 +97,7 @@ def main(a):
                 wn, tn, ln = (sum(x == k for x in scored) for k in ("WIN", "TIE", "LOSS"))
                 star = " ★" if wn == len(opps) else ""
                 if star:
-                    cand.append(f"{vname.split(' (')[0]}, {BAND_NAME[b]}, {rg}")
+                    cand.append(f"{SHORT[v]}, {BAND_NAME[b]}, {rg}")
                 cells.append(f"{wn} / {tn} / {ln}{star}")
             L.append(f"| {rg} | " + " | ".join(cells) + " |")
         L += ["", "<details><summary>Against each opponent</summary>", "",
@@ -104,7 +106,20 @@ def main(a):
             for b in BANDS:
                 L.append(f"| {rg} | {BAND_NAME[b]} | " + " | ".join(verdict_of(rows, v, b, rg, o) for o in opps) + " |")
         L += ["", "</details>", ""]
-    L += ["## Claim candidates (2025 test only)", "",
+    UNIT = {"T": "°C", "Td": "°C", "WS": "m/s", "SLP": "hPa", "P6": "mm", "P6_crps": "mm"}
+    L += ["## How large the differences are", "",
+          "Mean error difference, Atlas-WX minus the opponent (negative = Atlas-WX better), shown as the range over the "
+          "five regions. Every value is in the CSV.", "",
+          "| Variable | Band | vs IFS (bias-corr.) | vs AIFS (bias-corr.) | vs MOS | vs raw IFS |", "|---|---|---|---|---|---|"]
+    for v, vname in VARS:
+        for b in BANDS:
+            cells = []
+            for o in ("bc_ifs", "bc_aifs", "mos", "raw_ifs"):
+                ds = [r["mean_diff"] for r in rows if (r["variable"], r["band"], r["opponent"]) == (v, b, o)
+                      and r.get("mean_diff") is not None]
+                cells.append(f"{min(ds):+.3f} to {max(ds):+.3f}" if ds else "n/a")
+            L.append(f"| {SHORT[v]} ({UNIT[v]}) | {BAND_NAME[b]} | " + " | ".join(cells) + " |")
+    L += ["", "## Claim candidates (2025 test only)", "",
           "§6 allows a superlative only where Atlas-WX WINs against every opponent in the 2025 test **and** the live "
           "test. None is claimed yet. Families that win against every opponent in 2025:", ""]
     L += [f"- {c}" for c in cand] or ["- none"]
@@ -113,7 +128,18 @@ def main(a):
     for k, p in P.items():
         o = p.get("note", "not scorable (no common station-hours)") if p["held"] is None else ("held" if p["held"] else "**failed**")
         L.append(f"| {k} | {p['text']} | {p['p']:.2f} | {o} |")
-    L += ["", "W1, W2, W11–W13 (Stage 1) are in [`STAGE1.md`](STAGE1.md).", ""]
+    L += ["", "W1, W2, W11–W13 (Stage 1) are in [`STAGE1.md`](STAGE1.md).", "",
+          "## Notes", "",
+          "- **MOS fallback.** As coded before the test (`score_wx.py`), MOS falls back to bias-corrected IFS at a "
+          "station and lead with fewer than 120 training rows in 2024. Indian 6 h precipitation reports are sparse, so "
+          "there MOS equals bias-corrected IFS (identical rows in the CSV).",
+          "- **Thin cells.** India P6 rests on about 10,000 station-hours at 95 stations; AIFS's archive starts later "
+          "than IFS's and GFS's, so its comparisons cover fewer station-hours (see `n_pairs`). Ten cells have no common "
+          "station-hours and are not scored.",
+          "- **Same inputs for everyone.** Raw, bias-corrected and MOS opponents read the same issued runs as Atlas-WX "
+          "(the freshest 00/12 UTC run issued at least 6 h before each start), through the same interpolation.",
+          "- **Not tested:** WeatherNext 2, GraphCast and other ML weather models (deviation 2). No superlative is "
+          "claimed; §6 also needs the live test.", ""]
     open(os.path.join(out_dir, "TEST_2025.md"), "w").write("\n".join(L))
     json.dump(P, open(os.path.join(out_dir, "TEST_2025_predictions.json"), "w"), indent=1)
     print(json.dumps(dict(tally=tally, candidates=len(cand), predictions={k: p["held"] for k, p in P.items()})))

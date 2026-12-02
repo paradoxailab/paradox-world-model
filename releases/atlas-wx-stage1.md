@@ -1,5 +1,7 @@
 # Release notes: atlas-wx-stage1 (Atlas-WX Stage 1 + every model in one table)
 
+> **Correction (3 Dec 2026):** the Stage 2 status below was stale. Training had in fact reached step 98,000 before the runtime dropped on 30 Nov and finished at the 100,000-step cap (best validation E2 0.2116). The 2025 test is now done — see [`releases/atlas-wx-test2025.md`](atlas-wx-test2025.md).
+
 **ParadoxAI Lab — every model in one table, and Atlas-WX Stage 1.**
 
 ### What is new in this release

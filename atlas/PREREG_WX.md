@@ -271,3 +271,7 @@ live test**. "Worldwide" for a variable and lead band needs that in all five reg
 3. **Stage 2 training starts 2024-02-01**, not 2024-01-01: the archive has no runs for January 2024.
 4. **Early stopping on 314 of the 2,198 validation stations** (every 28th station), every 3.5 days, to keep each check
    short; the validation set itself is unchanged and never used for training.
+
+## Outcome (3 Dec 2026, recorded after the single scoring run)
+
+The 2025 test ran once (scored 2 Dec 2026, 16:49 UTC). Result: [`wx/results/TEST_2025.md`](wx/results/TEST_2025.md) — 739 WIN, 40 TIE, 21 LOSS, 10 not scorable of 810 cells; W3–W8 held. Nothing above was changed after the run.

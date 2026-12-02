@@ -1,0 +1,44 @@
+{
+ "W3": {
+  "text": "Day 1, T: WIN against raw ECMWF IFS in all five regions",
+  "p": 0.85,
+  "held": true
+ },
+ "W4": {
+  "text": "Day 1, T: WIN against bias-corrected IFS in all five regions",
+  "p": 0.65,
+  "held": true
+ },
+ "W5": {
+  "text": "Day 1, T: WIN against the MOS baseline in all five regions",
+  "p": 0.4,
+  "held": true
+ },
+ "W6": {
+  "text": "Day 1, SLP: not a WIN against bias-corrected IFS in Europe",
+  "p": 0.55,
+  "held": true
+ },
+ "W7": {
+  "text": "Days 4\u20137, T: WIN against bias-corrected IFS in all five regions",
+  "p": 0.3,
+  "held": true
+ },
+ "W8": {
+  "text": "Day 1, P6 CRPS: WIN against bias-corrected IFS in India",
+  "p": 0.4,
+  "held": true
+ },
+ "W9": {
+  "text": "Day 1, T: WIN against the WeatherNext 2 ensemble mean, if tested",
+  "p": 0.45,
+  "held": null,
+  "note": "not tested (deviation 2)"
+ },
+ "W10": {
+  "text": "Live test agrees with the 2025 test in >= 80% of the families it covers",
+  "p": 0.7,
+  "held": null,
+  "note": "waits for the live test"
+ }
+}

@@ -157,7 +157,7 @@ class Element:
         a, b = self.split[part]
         L, H = self.cfg["L"], self.cfg["H"]
         if part == "train":
-            lo, hi = 0, a - L - H + 1                                       # targets before the validation start
+            lo, hi = 0, b - L - H + 1                                       # targets before the validation start
         else:
             lo, hi = max(0, a - L), b - L - H + 1                           # targets wholly inside the part
         if hi <= lo:

@@ -232,7 +232,7 @@ def run(a):
     if a.obs == "iem":                                                     # real-time METAR (the live addendum)
         import live_obs_iem as IE
         w1 = now_h + 1; w0 = (now_h - 3) // 12 * 12 - 24 - 72               # room for two steps back and 72 h of history
-        V, R6, matched, obs_info = IE.fetch_obs_iem(st, w0, w1, S2.T0, workers=a.iem_workers)
+        V, R6, matched, obs_info = IE.fetch_obs_iem(st, w0, w1, S2.T0, )
         V = qc(V)
         s, cov = pick_start_rt(V, w0, now_h, matched)
         obs_info["matched_with_T_in_48h"] = int((np.isfinite(V[:, s - 47 - w0:s + 1 - w0, 0]).any(1) & matched).sum())

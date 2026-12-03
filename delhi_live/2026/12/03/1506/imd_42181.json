@@ -1,0 +1,62 @@
+{
+ "station": "42181",
+ "name": "New Delhi-Palam",
+ "url": "https://city.imd.gov.in/citywx/citywxnew.php?id=42181",
+ "sha256": "527c3c2ae90510b019a67ac5b4702a89ab77c9094532dccfa76d8fcac2739c34",
+ "dated": "Dec 03, 2026",
+ "forecast": [
+  {
+   "date": "03-Dec",
+   "tmin": 11.0,
+   "tmax": 22.0,
+   "weather": "Partly cloudy sky"
+  },
+  {
+   "date": "04-Dec",
+   "tmin": 11.0,
+   "tmax": 22.0,
+   "weather": "Moderate Fog"
+  },
+  {
+   "date": "05-Dec",
+   "tmin": 12.0,
+   "tmax": 23.0,
+   "weather": "Moderate Fog"
+  },
+  {
+   "date": "06-Dec",
+   "tmin": 12.0,
+   "tmax": 23.0,
+   "weather": "Moderate Fog"
+  },
+  {
+   "date": "07-Dec",
+   "tmin": 12.0,
+   "tmax": 22.0,
+   "weather": "Shallow Fog"
+  },
+  {
+   "date": "08-Dec",
+   "tmin": 11.0,
+   "tmax": 22.0,
+   "weather": "Shallow Fog"
+  },
+  {
+   "date": "09-Dec",
+   "tmin": 11.0,
+   "tmax": 22.0,
+   "weather": "Shallow Fog"
+  }
+ ],
+ "observed": {
+  "max_temp": "22.1",
+  "max_recorded_on": "03/12/26",
+  "min_temp": "11.2",
+  "min_recorded_on": "03/12/26",
+  "rain_24h": "NIL",
+  "rh_0830": "93",
+  "rh_1730": "66"
+ },
+ "parsed_ok": true,
+ "text": "Weather Report\nLocal Weather Report and Forecast For:\nNew Delhi-Palam\nDated :Dec 03, 2026\nPast 24 Hours Weather Data |\nMaximum Temp( o C) (Recorded. on 03/12/26)\n|\n22.1\n|\nDeparture from Normal( o C)\n|\n-3.2\n|\nMinimum Temp ( o C) (Recorded. on 03/12/26)\n|\n11.2\n|\nDeparture from Normal( o C)\n|\n0.8\n|\n24 Hours Rainfall (mm) (Recorded from 0830 hrs IST\nof yesterday to 0830 hrs IST of today)\n|\nNIL\n|\nR.H. at 0830 hrs (%)\n|\n93\n|\nR.H. at 1730 hrs (%) (Recorded. on 03/12/26)\n|\n66\n|\nTodays Sunset (IST)\n|\n17:24\n|\nTommorows Sunrise (IST)\n|\n06:58\n|\nMoonset (IST)\n|\n13:38\n|\nMoonrise (IST)\n|\n01:37\n|\n|\n7 Day's Forecast |\nDate |\nMin Temp |\nMax Temp |\nWeather |\n03-Dec |\n11.0 |\n22.0 |\n|\nPartly cloudy sky |\n04-Dec |\n11.0 |\n22.0 |\n|\nModerate Fog |\n05-Dec |\n12.0 |\n23.0 |\n|\nModerate Fog |\n06-Dec |\n12.0 |\n23.0 |\n|\nModerate Fog |\n07-Dec |\n12.0 |\n22.0 |\n|\nShallow Fog |\n08-Dec |\n11.0 |\n22.0 |\n|\nShallow Fog |\n09-Dec |\n11.0 |\n22.0 |\n|\nShallow Fog |\n|\nClimatological & Extreme Weather Information"
+}

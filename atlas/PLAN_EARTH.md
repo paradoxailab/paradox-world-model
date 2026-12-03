@@ -9,6 +9,8 @@ its model stays frozen for its 90 days.
 
 Two speeds, one model family:
 
+Weather (temperature, dew point, wind, pressure, rain at the 8,791 Atlas-WX stations) is the first element; the rest:
+
 | Element | What is forecast | Truth (free, real observations) | Strongest public opponent we can score at the same places and hours |
 |---|---|---|---|
 | **Ocean waves and sea temperature** | significant wave height, dominant period, sea-surface temperature at buoys; 1–5 days | NOAA NDBC buoys (real-time feed and archive) | NOAA GFS-Wave (AWS archive), ECMWF WAM (IFS open data, wave stream), Open-Meteo marine archive |
@@ -37,14 +39,30 @@ quality; OISST bucket; CO-OPS water levels and tide predictions; UHSLC; USGS leg
 AirNow files; USCRN and SURFRAD directories; GFS index with DSWRF; NOAA GML CO₂ (daily and global monthly); Niño 3.4
 (PSL), ONI (CPC); IRI plume page; GISTEMP; NOAA GlobalTemp; Rutgers snow; SIPN; USGS earthquakes; Smithsonian volcanoes.
 
+Second probe (`earth/probe_earth2.py`): GFS-Wave archive answers back to at least Sep 2024 (HTSGW, PERPW, DIRPW, WVHGT);
+NDBC's historical stdmet archive lists years from 1987; the National Water Model bucket starts at 2025-01-01; the STOFS
+bucket has archive and hindcast folders; OpenAQ's archive holds one file per location per day; AirNow files go back to
+2016; Open-Meteo answered 2025 dates for marine (ECMWF WAM), flood (GloFAS) and air quality (CAMS); USCRN 2025 hourly
+files, the UHSLC hourly list and the CO-OPS water-level station list all answered. Still not found: the IRI plume
+archive and the Met Office CO₂ forecast page (moved), and the NSIDC daily file (the folder listed nothing).
+
 To re-check: IFS open data (wave stream and the ssrd index both answered 503 that minute); NDBC historical archive path
 (404 for the URL tried); NSIDC Sea Ice Index file name (404). Unreachable: India-WRIS (timed out). Need an account the
 lab owner signs up for himself: Copernicus ADS (CAMS archived runs), CEMS EWDS (GloFAS archived forecasts), NASA Earthdata
 (SMAP, GRACE), BSRN, ISMN, GRDC, CPCB.
 
-## 3. Model
+## 3. Model: Atlas-Earth, the lab's flagship
 
-**Atlas-Earth**: one shared core with a small encoder and head per element (the Atlas-100M design), trained from scratch on
+**Atlas-Earth is the lab's flagship model** (decided 4 Dec 2026): one general model of every Earth element above, weather
+included, in the way one language model covers every topic. Weather comes in as a full element (the Atlas-WX stations
+and data); the Atlas-WX model in the live test stays frozen, and Atlas-Earth is tested separately.
+
+The aim is a general model whose skill grows with size and data, and the test of that is a **scaling study**,
+pre-registered: the same design at about 25M, 100M and 400M parameters (1B if compute allows), trained on the same data,
+with each element's test error plotted against size. Whether error keeps falling with size is the finding, reported
+either way; it is never described as "the GPT-3 of Earth" or any such comparison in public material — the numbers speak.
+
+Design: one shared core with a small encoder and head per element (the Atlas-100M design), trained from scratch on
 these observations only. Each element's forecast also reads the strongest opponent's issued forecast for that place
 (the H2 "hybrid" form that won for Atlas-WX), and, where weather drives the element (waves, surge, rivers, sunlight,
 soil, air), the frozen Atlas-WX forecast. Slow elements are monthly series with few samples (Niño 3.4 since 1950 is
@@ -59,6 +77,13 @@ IRI plume or the Met Office to be small and says so in the predictions.
   same months; then live monthly forecasts committed in advance.
 - Every opponent raw and bias-corrected (30-day trailing mean error per site × lead); persistence and climatology always.
 - WIN / TIE / LOSS by paired tests with family-wise correction, as `PREREG_WX.md` §5.
+
+## 4b. AI weather models as opponents (added 4 Dec 2026)
+
+Google DeepMind FGN2 (WeatherNext 2; archive 2022–present after the data request form, which the lab owner submits),
+NVIDIA FourCastNet v2 (open weights; run by us daily from the same start data) and Microsoft Aurora 1.0 (open weights,
+MIT; run by us on a GPU) are scored for the weather element, and for Atlas-WX's live test by an addendum written before
+any live score. IMD publishes these three only as chart images with no archive, so IMD's pages are not used to score.
 
 ## 5. Order of work
 

@@ -40,7 +40,7 @@ Every model, dataset, collection and release, with links. Weights live in the Hu
 **[`MODELS_ALL.md`](MODELS_ALL.md)** — all 68 models (the 56 series models, the six Atlas-100M variants and the six
 Atlas-WX models) with version, parameters, data, result and status.
 
-### Atlas-WX (station weather, 1–7 days, 8,791 GHCNh stations) — Hugging Face upload prepared
+### Atlas-WX (station weather, 1–7 days, 8,791 GHCNh stations) — on Hugging Face
 
 | Model | Parameters | Result | Status |
 |---|---:|---|---|
@@ -51,16 +51,17 @@ Atlas-WX models) with version, parameters, data, result and status.
 | Atlas-WX Stage 1 251.9M | 251,879,368 | 0.29162 (+1.21%) | not selected |
 | Atlas-WX Stage 2 (hybrid) | 10,932,172 | 2025 test: 739 WIN / 40 TIE / 21 LOSS of 810 ([TEST_2025.md](atlas/wx/results/TEST_2025.md)) | tested; live test pending |
 
-Repository: [PARADOXAIlabs/atlas-wx](https://huggingface.co/PARADOXAIlabs/atlas-wx) (live once
-[`atlas/wx/publish_hf_wx.py`](atlas/wx/publish_hf_wx.py) has run). Rules: [`atlas/PREREG_WX.md`](atlas/PREREG_WX.md);
+Repository: [PARADOXAIlabs/atlas-wx](https://huggingface.co/PARADOXAIlabs/atlas-wx) (published 3 Dec 2026 by
+[`atlas/wx/publish_hf_wx.py`](atlas/wx/publish_hf_wx.py); every checkpoint SHA-256 verified). Rules: [`atlas/PREREG_WX.md`](atlas/PREREG_WX.md);
 Stage 1 report: [`atlas/wx/results/STAGE1.md`](atlas/wx/results/STAGE1.md).
 
-## Models on Hugging Face (58)
+## Models on Hugging Face (59 repositories)
 
 ### Atlas-100M (multi-domain) (1)
 
 | Model | Summary |
 |---|---|
+| [atlas-wx](https://huggingface.co/PARADOXAIlabs/atlas-wx) | ParadoxAI Lab · Atlas-WX: five Stage 1 sizes (10M selected) and Stage 2 (10.9M) with the 2025 test — 739 WIN / 40 TIE / 21 LOSS of 810 cells. |
 | [atlas-100m](https://huggingface.co/PARADOXAIlabs/atlas-100m) |  |
 
 ### Atlas-5K / Atlas-W weather growth series (11)

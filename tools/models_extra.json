@@ -83,7 +83,7 @@
      "parameters": 9942032,
      "data": "GHCNh 1995–2022 train, 2023 validation",
      "result": "validation E 0.28813 — selected for Stage 2",
-     "status": "selected; Hugging Face upload prepared",
+     "status": "selected; on Hugging Face",
      "hf": "PARADOXAIlabs/atlas-wx",
      "file": "stage1/wx_s1_10m_s600.pt",
      "source": "atlas/wx/results/STAGE1.md"
@@ -94,7 +94,7 @@
      "parameters": 28472032,
      "data": "grown from the 10M (1,7,7)",
      "result": "validation E 0.29007 (+0.67% vs 10M); not selected",
-     "status": "not selected; Hugging Face upload prepared",
+     "status": "not selected; on Hugging Face",
      "hf": "PARADOXAIlabs/atlas-wx",
      "file": "stage1/wx_s1_30m_s600.pt",
      "source": "atlas/wx/results/STAGE1.md"
@@ -105,7 +105,7 @@
      "parameters": 97621300,
      "data": "grown from the 10M (2,6,6)",
      "result": "validation E 0.29142 (+1.14%); not selected",
-     "status": "not selected; Hugging Face upload prepared",
+     "status": "not selected; on Hugging Face",
      "hf": "PARADOXAIlabs/atlas-wx",
      "file": "stage1/wx_s1_100m_s600.pt",
      "source": "atlas/wx/results/STAGE1.md"
@@ -116,7 +116,7 @@
      "parameters": 185252968,
      "data": "grown from the 10M (3,5,5)",
      "result": "validation E 0.29129 (+1.10%); not selected",
-     "status": "not selected; Hugging Face upload prepared",
+     "status": "not selected; on Hugging Face",
      "hf": "PARADOXAIlabs/atlas-wx",
      "file": "stage1/wx_s1_185m_s600.pt",
      "source": "atlas/wx/results/STAGE1.md"
@@ -127,7 +127,7 @@
      "parameters": 251879368,
      "data": "grown from the 10M (3,7,7)",
      "result": "validation E 0.29162 (+1.21%); not selected",
-     "status": "not selected; Hugging Face upload prepared",
+     "status": "not selected; on Hugging Face",
      "hf": "PARADOXAIlabs/atlas-wx",
      "file": "stage1/wx_s1_250m_s600.pt",
      "source": "atlas/wx/results/STAGE1.md"
@@ -138,9 +138,9 @@
      "parameters": 10932172,
      "data": "the 10M widened to read issued IFS / GFS / AIFS forecasts; trained on 2024; tested once on 2025 at 8,791 stations",
      "result": "2025 test, 810 family × opponent cells: 739 WIN, 40 TIE, 21 LOSS, 10 not scorable. Losses: sea-level pressure vs bias-corrected IFS/AIFS and MOS (14), India 6 h rain MAE vs raw IFS/GFS/AIFS (6), Td days 2–3 rest of world vs bias-corrected AIFS (1). Best validation E2 0.2116 at step 100,000",
-     "status": "tested (2025); live test pending; Hugging Face upload after review",
-     "hf": "",
-     "file": "",
+     "status": "tested (2025); live test pending; on Hugging Face",
+     "hf": "PARADOXAIlabs/atlas-wx",
+     "file": "stage2/wx_s2_s700.pt",
      "source": "atlas/wx/results/TEST_2025.md"
     }
    ]

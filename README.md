@@ -1,7 +1,7 @@
 # Paradox World Model (PWM)
 
 [![Apache 2.0](https://img.shields.io/badge/licence-Apache--2.0-0b7285.svg)](LICENSE)
-[![Models](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-58%20models-f6c700)](https://huggingface.co/PARADOXAIlabs)
+[![Models](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-59%20repositories-f6c700)](https://huggingface.co/PARADOXAIlabs)
 [![Atlas-100M](https://img.shields.io/badge/Atlas--100M-weather%20100%2F100-2f9e44)](https://huggingface.co/PARADOXAIlabs/atlas-100m)
 [![Papers](https://img.shields.io/badge/papers-Zenodo-1864ab)](https://zenodo.org/records/24370660)
 [![Try Atlas](https://img.shields.io/badge/try-Atlas%20live-111111)](https://atlaswebapp.paradoxailab.com)
@@ -25,14 +25,14 @@ result file in this repository.
 | **Air quality** | WIN against 7 of 9 foundation models on trained stations; mostly ties on never-trained ones |
 | **Traffic** | A clear loss at 100M (22 of 24 against trained specialists). The TXL2 follow-up closes it against foundation models, not against specialists |
 | **Known weaknesses** | Sea-level pressure; transfer to Maharashtra and Karnataka; one seed per model; GraphCast pending |
-| **Everything open** | [58 models](https://huggingface.co/PARADOXAIlabs) · [papers](https://zenodo.org/records/24370660) · [benchmark](PWM-Dyn_ParadoxBench.md) · [live app](https://atlaswebapp.paradoxailab.com) |
+| **Everything open** | [59 Hugging Face repositories](https://huggingface.co/PARADOXAIlabs) · [papers](https://zenodo.org/records/24370660) · [benchmark](PWM-Dyn_ParadoxBench.md) · [live app](https://atlaswebapp.paradoxailab.com) |
 
 Every claim here is copied from a result file in this repository, and every pre-registration was committed before the
 run it governs. Where we lose, it is written down in the same table as where we win.
 
 **Pre-registrations** (each committed before the run it governs; dates are the commit dates in this repository): [`atlas/m100/PREREG.md`](atlas/m100/PREREG.md) 2026-11-19 · [`atlas/m100/PREREG_TRAFFIC.md`](atlas/m100/PREREG_TRAFFIC.md) 2026-11-21 · [`atlas/PREREG_DELHI.md`](atlas/PREREG_DELHI.md) 2026-11-22 · [`atlas/PREREG_AQ.md`](atlas/PREREG_AQ.md) 2026-11-22 · [`atlas/PREREG_WX.md`](atlas/PREREG_WX.md) 2026-11-23. Check with `git log --diff-filter=A -- <file>`.
 
-**Atlas-WX progress (rules: [`atlas/PREREG_WX.md`](atlas/PREREG_WX.md) §8):** step 1 data frozen 2026-11-24 (8,791 GHCNh stations) · **step 2 Stage 1 finished 2026-11-29: the 10M is selected** — the four larger candidates (28.5M, 97.6M, 185.3M, 251.9M) all scored 0.7–1.2% worse on 2023 validation, so W1, W2, W11 and W13 failed ([`atlas/wx/results/STAGE1.md`](atlas/wx/results/STAGE1.md)) · step 3 forecast download complete 30 Nov (IFS, GFS, AIFS, 2024-02 → 2025-12) · Stage 2 and the test fixed in a pre-registration addendum 30 Nov, before training · step 4 (Stage 2, trained on 2024: best validation E2 0.2116 at the 100,000-step cap) and **step 5, the 2025 test, are done (2 Dec 2026)**: across 8,791 stations and 810 family × opponent cells, **739 WIN, 40 TIE, 21 LOSS** (10 not scorable) against raw and bias-corrected ECMWF IFS, NOAA GFS and ECMWF AIFS, MOS, persistence and climatology. Losses: sea-level pressure against bias-corrected IFS/AIFS and MOS (14), India 6 h rain against raw IFS/GFS/AIFS (6), one dew-point cell. Predictions W3–W8 held. Full result: [`atlas/wx/results/TEST_2025.md`](atlas/wx/results/TEST_2025.md). No superlative is claimed until the 90-day live test. Stage 1 weights: [`PARADOXAIlabs/atlas-wx`](https://huggingface.co/PARADOXAIlabs/atlas-wx) (upload prepared, see [`atlas/wx/publish_hf_wx.py`](atlas/wx/publish_hf_wx.py)).
+**Atlas-WX progress (rules: [`atlas/PREREG_WX.md`](atlas/PREREG_WX.md) §8):** step 1 data frozen 2026-11-24 (8,791 GHCNh stations) · **step 2 Stage 1 finished 2026-11-29: the 10M is selected** — the four larger candidates (28.5M, 97.6M, 185.3M, 251.9M) all scored 0.7–1.2% worse on 2023 validation, so W1, W2, W11 and W13 failed ([`atlas/wx/results/STAGE1.md`](atlas/wx/results/STAGE1.md)) · step 3 forecast download complete 30 Nov (IFS, GFS, AIFS, 2024-02 → 2025-12) · Stage 2 and the test fixed in a pre-registration addendum 30 Nov, before training · step 4 (Stage 2, trained on 2024: best validation E2 0.2116 at the 100,000-step cap) and **step 5, the 2025 test, are done (2 Dec 2026)**: across 8,791 stations and 810 family × opponent cells, **739 WIN, 40 TIE, 21 LOSS** (10 not scorable) against raw and bias-corrected ECMWF IFS, NOAA GFS and ECMWF AIFS, MOS, persistence and climatology. Losses: sea-level pressure against bias-corrected IFS/AIFS and MOS (14), India 6 h rain against raw IFS/GFS/AIFS (6), one dew-point cell. Predictions W3–W8 held. Full result: [`atlas/wx/results/TEST_2025.md`](atlas/wx/results/TEST_2025.md). No superlative is claimed until the 90-day live test. Weights (Stage 1 and Stage 2, SHA-256 verified) and the 2025 results: [`PARADOXAIlabs/atlas-wx`](https://huggingface.co/PARADOXAIlabs/atlas-wx).
 
 ## All models
 

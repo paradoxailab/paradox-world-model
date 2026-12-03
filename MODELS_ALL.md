@@ -118,9 +118,9 @@ Use: 1–7 day forecasts of temperature, dew point, wind, sea-level pressure (an
 
 | # | Model | Version | Parameters | Data | Result (copied from the source) | Status | Weights |
 |---|---|---|---:|---|---|---|---|
-| 1 | Atlas-WX Stage 1 10M | wx-s1 | 9.94M | GHCNh 1995–2022 train, 2023 validation | validation E 0.28813 — selected for Stage 2 | selected; Hugging Face upload prepared | Hugging Face upload pending |
-| 2 | Atlas-WX Stage 1 28.5M | wx-s1 | 28.47M | grown from the 10M (1,7,7) | validation E 0.29007 (+0.67% vs 10M); not selected | not selected; Hugging Face upload prepared | Hugging Face upload pending |
-| 3 | Atlas-WX Stage 1 97.6M | wx-s1 | 97.62M | grown from the 10M (2,6,6) | validation E 0.29142 (+1.14%); not selected | not selected; Hugging Face upload prepared | Hugging Face upload pending |
-| 4 | Atlas-WX Stage 1 185.3M | wx-s1 | 185.25M | grown from the 10M (3,5,5) | validation E 0.29129 (+1.10%); not selected | not selected; Hugging Face upload prepared | Hugging Face upload pending |
-| 5 | Atlas-WX Stage 1 251.9M | wx-s1 | 251.88M | grown from the 10M (3,7,7) | validation E 0.29162 (+1.21%); not selected | not selected; Hugging Face upload prepared | Hugging Face upload pending |
-| 6 | Atlas-WX Stage 2 (hybrid) | wx-s2 | 10.93M | the 10M widened to read issued IFS / GFS / AIFS forecasts; trained on 2024; tested once … | 2025 test, 810 family × opponent cells: 739 WIN, 40 TIE, 21 LOSS, 10 not scorable. Losses: sea-level pressure vs bias-corrected IFS/AIFS and MOS (14), India 6 h rain … | tested (2025); live test pending; Hugging Face upload after review | after the test |
+| 1 | Atlas-WX Stage 1 10M | wx-s1 | 9.94M | GHCNh 1995–2022 train, 2023 validation | validation E 0.28813 — selected for Stage 2 | selected; on Hugging Face | [HF](https://huggingface.co/PARADOXAIlabs/atlas-wx) |
+| 2 | Atlas-WX Stage 1 28.5M | wx-s1 | 28.47M | grown from the 10M (1,7,7) | validation E 0.29007 (+0.67% vs 10M); not selected | not selected; on Hugging Face | [HF](https://huggingface.co/PARADOXAIlabs/atlas-wx) |
+| 3 | Atlas-WX Stage 1 97.6M | wx-s1 | 97.62M | grown from the 10M (2,6,6) | validation E 0.29142 (+1.14%); not selected | not selected; on Hugging Face | [HF](https://huggingface.co/PARADOXAIlabs/atlas-wx) |
+| 4 | Atlas-WX Stage 1 185.3M | wx-s1 | 185.25M | grown from the 10M (3,5,5) | validation E 0.29129 (+1.10%); not selected | not selected; on Hugging Face | [HF](https://huggingface.co/PARADOXAIlabs/atlas-wx) |
+| 5 | Atlas-WX Stage 1 251.9M | wx-s1 | 251.88M | grown from the 10M (3,7,7) | validation E 0.29162 (+1.21%); not selected | not selected; on Hugging Face | [HF](https://huggingface.co/PARADOXAIlabs/atlas-wx) |
+| 6 | Atlas-WX Stage 2 (hybrid) | wx-s2 | 10.93M | the 10M widened to read issued IFS / GFS / AIFS forecasts; trained on 2024; tested once … | 2025 test, 810 family × opponent cells: 739 WIN, 40 TIE, 21 LOSS, 10 not scorable. Losses: sea-level pressure vs bias-corrected IFS/AIFS and MOS (14), India 6 h rain … | tested (2025); live test pending; on Hugging Face | [HF](https://huggingface.co/PARADOXAIlabs/atlas-wx) |

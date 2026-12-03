@@ -42,10 +42,29 @@ ended and got worse as it trained further. Four of the five Stage 1 predictions 
 Full report: [`STAGE1.md`](https://github.com/paradoxailab/paradox-world-model/blob/main/atlas/wx/results/STAGE1.md).
 Each `stage1/*.json` file holds that run's results; `stage1/log_*.txt` the training logs; `SHA256SUMS` every file's hash.
 
-**Stage 2 — the 10M reading issued IFS, GFS and AIFS forecasts (training).** Trained on 2024 only, then scored
-**once** on 2025 at every station against raw and bias-corrected ECMWF IFS, NOAA GFS and ECMWF AIFS, MOS, persistence
-and climatology (75 families, Diebold–Mariano with Newey–West, station bootstrap, Holm). Its weights and the full
-2025 result will be added here after the test — wins and losses together.
+**Stage 2 — the 10M reading issued IFS, GFS and AIFS forecasts (`stage2/wx_s2_s700.pt`, 10,932,172 parameters).**
+The selected 10M, widened function-preservingly to read the forecasts ECMWF IFS, NOAA GFS and ECMWF AIFS actually
+issued (the freshest 00/12 UTC run issued at least 6 h before each start) and to forecast 6 h precipitation. Trained
+on 2024 only; best validation E2 0.2116 at the 100,000-step cap. Then scored **once** on every 2025 forecast at all
+8,791 stations, against raw and bias-corrected IFS, GFS and AIFS, MOS, persistence and climatology (Diebold–Mariano
+with Newey–West, station bootstrap, Holm):
+
+| 810 family × opponent cells | WIN | TIE | LOSS | not scorable |
+|---|---:|---:|---:|---:|
+| 2025 test | **739** | 40 | **21** | 10 |
+
+| Variable | Day 1, vs bias-corrected IFS (range over 5 regions) | Day 1, vs MOS |
+|---|---|---|
+| T (°C) | −0.293 to −0.149 | −0.157 to −0.056 |
+| Td (°C) | −0.229 to −0.120 | −0.166 to −0.001 |
+| WS (m/s) | −0.221 to −0.152 | −0.075 to −0.021 |
+| SLP (hPa) | −0.053 to +0.043 | +0.006 to +0.080 |
+| P6 MAE (mm) | −0.657 to −0.202 | −0.657 to −0.043 |
+
+(Mean error difference, Atlas-WX minus the opponent; negative = Atlas-WX better.) **Losses** (all 21 are in
+`results/TEST_2025_families.csv`): sea-level pressure against bias-corrected IFS/AIFS and MOS (14 cells), India 6 h
+rain MAE against raw IFS/GFS/AIFS (6, thin data), one dew-point cell. Pre-registered predictions W3–W8 held. Full
+report: `results/TEST_2025.md`.
 
 ## Load a checkpoint
 
@@ -64,7 +83,9 @@ variables (standardised with the benchmark scaler in `run_atlas_wx.py`). See `at
 ## Limits
 
 - Station point forecasts, not a global gridded model (WeatherBench 2 is a different task).
-- One seed per size. Stage 1 validation only; no test result is claimed for these files.
+- One seed per size. The Stage 1 files have validation results only; the 2025 test is Stage 2's.
+- Stage 2 needs the issued IFS/GFS/AIFS forecasts at the station as input; ML weather models (GraphCast, WeatherNext 2)
+  were not among the opponents.
 - "Best" is never claimed here. The lab's rule (§6 of the pre-registration) allows it only after a WIN against every
   opponent in the 2025 test **and** a 90-day live test.
 

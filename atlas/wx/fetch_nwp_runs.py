@@ -29,7 +29,7 @@ GFS = {"TMP:2 m above ground": "t2", "DPT:2 m above ground": "d2", "UGRD:10 m ab
        "VGRD:10 m above ground": "v10", "PRMSL:mean sea level": "msl", "APCP:surface": "tp"}
 
 
-def http(url, rng=None, tries=8):
+def http(url, rng=None, tries=4):
     """GET with exponential back-off; S3 answers 503 "SlowDown" when requests come too fast."""
     for k in range(tries):
         try:
@@ -52,10 +52,14 @@ def urls(system, run, step):
     if system == "gfs":
         u = f"https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.{d}/{hh}/atmos/gfs.t{hh}z.pgrb2.0p25.f{step:03d}"
         return [(u, u + ".idx")]
-    base = f"https://ecmwf-forecasts.s3.amazonaws.com/{d}/{hh}z"
     f = f"{d}{hh}0000-{step}h-oper-fc"
     dirs = ["ifs/0p25/oper"] if system == "ifs" else ["aifs-single/0p25/oper", "aifs/0p25/oper"]
-    return [(f"{base}/{x}/{f}.grib2", f"{base}/{x}/{f}.index") for x in dirs]
+    # the same ECMWF open-data files on four hosts, tried in turn (AWS answered 503 to GitHub runners on 3 Dec 2026)
+    return [(f"{h}/{d}/{hh}z/{x}/{f}.grib2", f"{h}/{d}/{hh}z/{x}/{f}.index") for x in dirs for h in ECMWF_HOSTS]
+
+
+ECMWF_HOSTS = ["https://ecmwf-forecasts.s3.amazonaws.com", "https://storage.googleapis.com/ecmwf-open-data",
+               "https://ai4edataeuwest.blob.core.windows.net/ecmwf", "https://data.ecmwf.int/forecasts"]
 
 
 def ranges(system, idx_bytes):

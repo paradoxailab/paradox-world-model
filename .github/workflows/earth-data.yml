@@ -83,6 +83,13 @@ jobs:
           pattern: earth-*
           path: all
           merge-multiple: true
+      - name: Keep the summaries of elements not fetched in this run
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p all old
+          gh release download earth-data-v1 -p '*.json' -D old -R ${{ github.repository }} || true
+          for f in old/*.json; do [ -e "$f" ] && [ ! -e "all/$(basename "$f")" ] && cp "$f" all/ || true; done
       - name: Summary
         run: |
           ls -la all

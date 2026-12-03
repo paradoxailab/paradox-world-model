@@ -7,6 +7,9 @@ on:
       script:
         description: "script to run, relative to the repository root"
         default: "atlas/wx/live/probe_sources.py"
+      python:
+        description: "Python version"
+        default: "3.11"
 permissions:
   contents: read
 jobs:
@@ -17,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: ${{ inputs.python }}
       - run: pip install --quiet numpy pandas pyarrow
       - run: python -u ${{ inputs.script }}
       - uses: actions/upload-artifact@v4

@@ -8,6 +8,12 @@ on:
   schedule:
     - cron: "41 4 * * *"     # 10:11 IST
     - cron: "41 16 * * *"    # 22:11 IST
+    # backups: GitHub sometimes drops a scheduled run (the first 22:11 IST run, 3 Dec 2026, never started). A backup run
+    # that finds its start already committed on wx-live-log publishes nothing (step "Already committed?").
+    - cron: "17 6 * * *"     # 11:47 IST
+    - cron: "17 18 * * *"    # 23:47 IST
+    - cron: "53 8 * * *"     # 14:23 IST
+    - cron: "53 20 * * *"    # 02:23 IST
   workflow_dispatch:
 permissions:
   contents: write
@@ -38,7 +44,17 @@ jobs:
           test "$got" = "$MODEL_SHA256"
       - name: Forecast
         run: python -u code/atlas/wx/live_wx.py forecast --model wx_s2_s700.pt --out live_out --workers 48
+      - name: Already committed?
+        id: seen
+        run: |
+          # a forecast whose manifest is already on wx-live-log is never re-published (its file's SHA-256 is fixed there)
+          m=$(basename live_out/manifest_*.json)
+          code=$(curl -s -o /dev/null -w "%{http_code}" -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+            "https://api.github.com/repos/${{ github.repository }}/contents/manifests/$m?ref=wx-live-log")
+          echo "$m on wx-live-log: HTTP $code"
+          if [ "$code" = 200 ]; then echo "skip=1" >> "$GITHUB_OUTPUT"; echo "already committed; nothing published"; fi
       - name: Publish the forecast file (release wx-live)
+        if: steps.seen.outputs.skip != '1'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -48,6 +64,7 @@ jobs:
             --notes "Atlas-WX live test (atlas/PREREG_WX.md). One file per forecast start; each file's SHA-256 is in its manifest on the branch wx-live-log, committed when the forecast was made."
           gh release upload wx-live ../live_out/forecast_*.npz --clobber
       - name: Commit the manifest (branch wx-live-log)
+        if: steps.seen.outputs.skip != '1'
         run: |
           # the log lives on the branch wx-live-log (the release's tag is called wx-live)
           url="https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"

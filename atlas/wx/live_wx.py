@@ -7,7 +7,7 @@ least 6 h before s (run r = ((s - 6) // 12) * 12), and the Stage 2 model publish
   forecast_<s>.npz  median [stations, leads, 6] (T, Td, WD, WS, SLP, P6; own units), p6_q10 / p6_q90 [stations, leads],
                     the issued IFS/GFS/AIFS values at the stations [3, steps, stations, 6] (the raw opponents, as issued),
                     leads, steps, run, start, station ids, the model's SHA-256 and the observation coverage
-  manifest_<s>.json the file's SHA-256 and the facts above (committed to the `wx-live` branch: the commit time proves
+  manifest_<s>.json the file's SHA-256 and the facts above (committed to the `wx-live-log` branch: the commit time proves
                     the forecast existed before the weather; only leads valid after that time are scored)
 
 Observations (--obs iem, the default; live addendum): real-time METAR reports from the Iowa Environmental Mesonet for
@@ -316,7 +316,7 @@ if __name__ == "__main__":
     f.add_argument("--workers", type=int, default=48); f.add_argument("--bs", type=int, default=256)
     f.add_argument("--limit", type=int, default=0, help="first N stations only (testing)")
     f.add_argument("--obs", choices=["iem", "ghcnh"], default="iem", help="iem: real-time METAR (live addendum)")
-    f.add_argument("--iem-workers", type=int, default=4)
+    f.add_argument("--iem-workers", type=int, default=2)
     sub.add_parser("selftest")
     a = ap.parse_args()
     run(a) if a.cmd == "forecast" else selftest(a)

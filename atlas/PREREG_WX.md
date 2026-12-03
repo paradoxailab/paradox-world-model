@@ -294,7 +294,7 @@ How the live test (§2 "Live", W10, §6) runs; nothing in it can be changed afte
   stations reported a temperature in the 3 h ending at it). Forecast run: the freshest IFS, GFS and AIFS runs issued
   ≥ 6 h before the start, as in the test.
 - **Proof of time:** each forecast file goes to the release `wx-live`; its manifest (SHA-256, start, run, coverage) is
-  committed to the branch `wx-live`. **Only leads valid after that commit time are scored.**
+  committed to the branch `wx-live-log`. **Only leads valid after that commit time are scored.**
 - **Scoring:** once, after 90 days from the first committed forecast, with the §5 rules on the same 75 families and
   opponents, on the 4,299 matched stations: raw IFS/GFS/AIFS as issued (stored in each forecast file), bias-corrected
   (30-day trailing mean error from the live period itself), MOS (the 2024 fit), persistence (from the same METAR

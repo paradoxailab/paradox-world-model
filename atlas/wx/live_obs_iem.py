@@ -27,13 +27,13 @@ UA = {"User-Agent": "ParadoxAI-Lab research (contact.paradoxailab@gmail.com)"}
 US_NET = re.compile(r"^[A-Z]{2}_ASOS$")                    # US state networks (IA_ASOS); countries are XX__ASOS
 
 
-def _get(url, tries=5):
+def _get(url, tries=6):
     for k in range(tries):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=300) as r:
                 return r.read().decode("utf-8", "replace")
-        except Exception as e:
-            err = e; time.sleep(5 + 10 * k)
+        except Exception as e:                             # 429 (too many requests): wait a minute or more
+            err = e; time.sleep((60 + 30 * k) if "429" in str(e) else (5 + 10 * k))
     raise RuntimeError(f"IEM request failed after {tries} tries: {err}")
 
 
@@ -52,7 +52,7 @@ def network_rows(net, t0, t1):
     return list(csv.DictReader(io.StringIO(_get(q))))
 
 
-def fetch_obs_iem(stations, w0, w1, T0, workers=4, match_path=MATCH):
+def fetch_obs_iem(stations, w0, w1, T0, workers=2, match_path=MATCH):
     """-> V [N, w1 - w0, 6] raw (T, Td, WD, WS, SLP, P), R6 [N, w1 - w0] (all missing: METARs carry no 6 h amounts
     outside North America's remarks, which IEM does not expose), matched [N] bool, summary dict.
     Hours are counted since T0 (numpy datetime64[h])."""
@@ -76,8 +76,19 @@ def fetch_obs_iem(stations, w0, w1, T0, workers=4, match_path=MATCH):
         except Exception as e:
             return net, e
 
-    with ThreadPoolExecutor(workers) as ex:
-        for k, (net, rows) in enumerate(ex.map(one, sorted(nets))):
+    def results():
+        failed = []
+        with ThreadPoolExecutor(workers) as ex:
+            for net, rows in ex.map(one, sorted(nets)):
+                if isinstance(rows, Exception):
+                    failed.append(net); print(f"  {net}: {rows} (retried at the end)", flush=True)
+                else:
+                    yield net, rows
+        for net in failed:                                 # one at a time, after a pause
+            time.sleep(90)
+            yield one(net)
+
+    for k, (net, rows) in enumerate(results()):
             if isinstance(rows, Exception):
                 got["failed_networks"].append(net); print(f"  {net}: {rows}", flush=True); continue
             us = bool(US_NET.match(net))

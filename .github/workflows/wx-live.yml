@@ -1,7 +1,7 @@
 # Atlas-WX live test (atlas/PREREG_WX.md §2 "Live" and the live addendum of 3 Dec 2026). Twice a day: one Atlas-WX
 # forecast for all 8,791 frozen stations from the latest start hour with observations, made with the Stage 2 model
 # published on Hugging Face and the freshest issued IFS / GFS / AIFS runs. The forecast file goes to the release
-# `wx-live`; its manifest (with the file's SHA-256) is committed to the branch `wx-live`. The commit time proves what
+# `wx-live`; its manifest (with the file's SHA-256) is committed to the branch `wx-live-log`. The commit time proves what
 # Atlas-WX forecast before the weather happened; only leads valid after it are scored.
 name: wx-live
 on:
@@ -45,16 +45,21 @@ jobs:
           cd code
           gh release view wx-live >/dev/null 2>&1 || gh release create wx-live --latest=false \
             --title "Atlas-WX live forecasts" \
-            --notes "Atlas-WX live test (atlas/PREREG_WX.md). One file per forecast start; each file's SHA-256 is in its manifest on the branch wx-live, committed when the forecast was made."
+            --notes "Atlas-WX live test (atlas/PREREG_WX.md). One file per forecast start; each file's SHA-256 is in its manifest on the branch wx-live-log, committed when the forecast was made."
           gh release upload wx-live ../live_out/forecast_*.npz --clobber
-      - name: Commit the manifest (branch wx-live)
+      - name: Commit the manifest (branch wx-live-log)
         run: |
-          git clone --depth 1 --branch wx-live "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" logbr \
-            || (mkdir logbr && cd logbr && git init -q -b wx-live && git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git")
+          # the log lives on the branch wx-live-log (the release's tag is called wx-live)
+          url="https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          if git ls-remote --exit-code --heads "$url" refs/heads/wx-live-log >/dev/null; then
+            git clone -q --depth 1 --single-branch --branch wx-live-log "$url" logbr
+          else
+            mkdir logbr && (cd logbr && git init -q -b wx-live-log && git remote add origin "$url")
+          fi
           mkdir -p logbr/manifests && cp live_out/manifest_*.json logbr/manifests/
           cd logbr
           git config user.name "ParadoxAI Lab live log"
           git config user.email "contact.paradoxailab@gmail.com"
           git add -A
           git commit -q -m "Atlas-WX live forecast $(ls manifests | tail -1) committed $(date -u +%Y-%m-%dT%H:%MZ)" || exit 0
-          git push -q origin HEAD:wx-live
+          git push -q origin HEAD:refs/heads/wx-live-log

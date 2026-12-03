@@ -8,8 +8,6 @@ tags:
 - station-forecast
 - world-model
 - paradoxai-lab
-datasets:
-- NOAA GHCNh
 ---
 
 # Atlas-WX — station weather, 1–7 days, 8,791 stations worldwide

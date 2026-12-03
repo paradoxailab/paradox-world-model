@@ -13,7 +13,7 @@ Common file format (np.savez_compressed):
   python fetch_earth.py air-index                 # lists OpenAQ locations, picks India + a global training sample
   python fetch_earth.py air --shard K --shards 8  # downloads one shard of the picked locations
 """
-import argparse, csv, gzip, io, json, os, re, sys, time, urllib.request, urllib.error
+import argparse, csv, gzip, io, json, math, os, re, sys, time, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
@@ -468,51 +468,109 @@ def air_index(a):
     log("picked: India", len(india), "+ global sample", len(sample))
 
 
-def air(a):
-    S = json.load(open(f"{OUT}/air_sites.json"))["sites"]
-    mine = S[a.shard::a.shards]
-    P = ["pm25", "no2", "o3"]
-    conv = {("no2", "ppm"): 1880.0, ("no2", "ppb"): 1.88, ("o3", "ppm"): 1960.0, ("o3", "ppb"): 1.96}
-    y0 = {True: 2018, False: 2022}                          # India from 2018; the global sample from 2022
+P_AQ = ["pm25", "no2", "o3"]
+CONV = {("no2", "ppm"): 1880.0, ("no2", "ppb"): 1.88, ("o3", "ppm"): 1960.0, ("o3", "ppb"): 1.96}
 
-    def one(s):
-        x = np.full((NH, 3), np.nan, np.float32); n = np.zeros((NH, 3), np.float32); acc = np.zeros((NH, 3), np.float64)
+
+def aq_series(parts):
+    """parts: [(location id, [years])] -> hourly [NH, 3] (PM2.5, NO2, O3 in ug/m3), the mean where parts overlap."""
+    n = np.zeros((NH, 3), np.float32); acc = np.zeros((NH, 3), np.float64)
+    for loc, years in parts:
         keys = []
-        for y in range(y0[s["cc"] == "IN"], 2026):
-            k, _ = s3_list(f"records/csv.gz/locationid={s['id']}/year={y}/")
+        for y in years:
+            k, _ = s3_list(f"records/csv.gz/locationid={loc}/year={y}/")
             keys += k
         for key in keys:
             for r in aq_rows(key):
                 p = r.get("parameter")
-                if p not in P:
+                if p not in P_AQ:
                     continue
                 try:
-                    v = float(r["value"]) * conv.get((p, (r.get("units") or "").lower().replace("µ", "u")), 1.0)
-                    tt = np.datetime64(r["datetime"][:19], "s")                    # local time with offset in the file
+                    v = float(r["value"]) * CONV.get((p, (r.get("units") or "").lower().replace("µ", "u")), 1.0)
+                    tt = np.datetime64(r["datetime"][:19], "s")                    # local time; offset follows
                     off = r["datetime"][19:]
-                    if off and off not in ("Z",):
+                    if off and off != "Z":
                         sg = 1 if off[0] == "+" else -1
                         tt -= sg * (np.timedelta64(int(off[1:3]), "h") + np.timedelta64(int(off[4:6] or 0), "m"))
                 except (ValueError, KeyError, TypeError):
                     continue
-                k = int((tt.astype("datetime64[h]") - H0) / np.timedelta64(1, "h")) - 1   # OpenAQ hours are end-labelled
-                j = P.index(p)
+                k = int((tt.astype("datetime64[h]") - H0) / np.timedelta64(1, "h")) - 1   # end-labelled hours
+                j = P_AQ.index(p)
                 if 0 <= k < NH and -1 < v < 5000:
                     acc[k, j] += v; n[k, j] += 1
-        ok = n > 0; x[ok] = (acc[ok] / n[ok]).astype(np.float32)
-        return s, x
+    x = np.full((NH, 3), np.nan, np.float32); ok = n > 0; x[ok] = (acc[ok] / n[ok]).astype(np.float32)
+    return x
 
-    got = pmap(one, mine, 48)
+
+def air(a):
+    S = json.load(open(f"{OUT}/air_sites.json"))["sites"]
+    mine = [s for s in S if s["cc"] != "IN"][a.shard::a.shards]           # India comes from air-india (old + new ids)
+    got = pmap(lambda s: (s, aq_series([(s["id"], range(2022, 2026))])), mine, 48)
     save(f"air_{a.shard}", [f"openaq{s['id']}" for s, _ in got], [s["lat"] for s, _ in got], [s["lon"] for s, _ in got],
-         [np.nan] * len(got), [f"{s['name']} ({s['cc']})" for s, _ in got], H0, "h", P, ["ug/m3", "ug/m3", "ug/m3"],
+         [np.nan] * len(got), [f"{s['name']} ({s['cc']})" for s, _ in got], H0, "h", P_AQ, ["ug/m3"] * 3,
          np.stack([x for _, x in got]) if got else np.zeros((0, NH, 3)),
-         extra=dict(source="OpenAQ archive (AWS open data)", shard=a.shard, shards=a.shards,
-                    india=int(sum(1 for s, _ in got if s["cc"] == "IN"))))
+         extra=dict(source="OpenAQ archive (AWS open data)", shard=a.shard, shards=a.shards, india=0))
+
+
+def air_india_index(a):
+    """India's monitors appear in the archive under new location ids from 2025 and under older ids before. Every
+    location's years and position are read; each Indian location with 2025 data is joined with the older Indian
+    locations within 1 km (2018-2024)."""
+    _, locs = s3_list("records/csv.gz/", "/")
+    ids = sorted({int(m.group(1)) for m in (re.search(r"locationid=(\d+)", p) for p in locs) if m})
+
+    def where(i):
+        _, yp = s3_list(f"records/csv.gz/locationid={i}/", "/", max_pages=1)
+        years = sorted(int(m.group(1)) for m in (re.search(r"year=(\d{4})", p) for p in yp) if m)
+        if not years or years[-1] < 2018:
+            return None
+        k, _ = s3_list(f"records/csv.gz/locationid={i}/year={years[-1]}/", max_pages=1)
+        rows = aq_rows(k[-1]) if k else []
+        try:
+            return dict(id=i, years=years, lat=float(rows[0]["lat"]), lon=float(rows[0]["lon"]), name=rows[0].get("location", ""))
+        except (IndexError, KeyError, ValueError):
+            return None
+
+    L_ = [w for w in pmap(where, ids, 64) if w]
+    import subprocess
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "reverse_geocoder"], check=False)
+    import reverse_geocoder as rg
+    cc = [r["cc"] for r in rg.search([(w["lat"], w["lon"]) for w in L_], mode=1)]
+    ind = [w for w, c in zip(L_, cc) if c == "IN"]
+    new = [w for w in ind if 2025 in w["years"]]
+    old = [w for w in ind if 2025 not in w["years"]]
+    log(f"locations since 2018: {len(L_)}; India {len(ind)} (with 2025 data {len(new)}, older ids {len(old)})")
+    km = lambda p, q: 6371 * math.hypot(math.radians(q["lat"] - p["lat"]),
+                                        math.radians(q["lon"] - p["lon"]) * math.cos(math.radians(p["lat"])))
+    sites = []
+    for w in new:
+        near = [o for o in old if km(w, o) <= 1.0]
+        sites.append(dict(id=w["id"], name=w["name"], lat=w["lat"], lon=w["lon"],
+                          parts=[[w["id"], [y for y in w["years"] if y >= 2018]]] +
+                                [[o["id"], [y for y in o["years"] if 2018 <= y <= 2024]] for o in near]))
+    os.makedirs(OUT, exist_ok=True)
+    json.dump(dict(rule="Indian location with 2025 data + every older Indian location within 1 km (2018-2024); "
+                        "qualification (>= 50% of hours in 2024 and in 2025) applied after download",
+                   n=len(sites), joined=sum(1 for s in sites if len(s["parts"]) > 1), sites=sites),
+              open(f"{OUT}/air_india_sites.json", "w"), indent=0)
+    log(f"India sites: {len(sites)}, of which {sum(1 for s in sites if len(s['parts']) > 1)} joined with older ids")
+
+
+def air_india(a):
+    S = json.load(open(f"{OUT}/air_india_sites.json"))["sites"][a.shard::a.shards]
+    got = [(s, x) for s, x in pmap(lambda s: (s, aq_series(s["parts"])), S, 48) if qualifies_h(x)]
+    log(f"qualifying Indian air sites in shard {a.shard}: {len(got)} of {len(S)}")
+    save(f"air_in_{a.shard}", [f"openaq{s['id']}" for s, _ in got], [s["lat"] for s, _ in got], [s["lon"] for s, _ in got],
+         [np.nan] * len(got), [f"{s['name']} (IN)" for s, _ in got], H0, "h", P_AQ, ["ug/m3"] * 3,
+         np.stack([x for _, x in got]) if got else np.zeros((0, NH, 3)),
+         extra=dict(source="OpenAQ archive (AWS open data), Indian monitors, new and older location ids joined",
+                    shard=a.shard, shards=a.shards, india=len(got), parts={s["id"]: s["parts"] for s, _ in got}))
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("what", choices=["slow", "ocean", "sealevel", "rivers", "uscrn", "air-index", "air"])
+    ap.add_argument("what", choices=["slow", "ocean", "sealevel", "rivers", "uscrn", "air-index", "air", "air-india-index", "air-india"])
     ap.add_argument("--shard", type=int, default=0); ap.add_argument("--shards", type=int, default=1)
     a = ap.parse_args()
-    {"slow": slow, "ocean": ocean, "sealevel": sealevel, "rivers": rivers, "uscrn": uscrn, "air-index": air_index, "air": air}[a.what](a)
+    {"slow": slow, "ocean": ocean, "sealevel": sealevel, "rivers": rivers, "uscrn": uscrn, "air-index": air_index, "air": air,
+     "air-india-index": air_india_index, "air-india": air_india}[a.what](a)

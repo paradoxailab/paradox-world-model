@@ -103,3 +103,19 @@ E-10 needs a weather-only run of the same design and size, trained with the same
 4. Fetch the opponents' 2025 forecasts; then one scoring run on 2025 (E8: 2018–2025).
 5. Publish results with losses; put the India forecasts into AtlasWeb (preview first, deployed only after the lab owner
    approves); start live runs with committed forecasts, as `wx-live`.
+
+## Addendum 1 (4 Dec 2026, 03:30 IST; data fetched, nothing trained, no forecast looked at)
+
+1. **Indian air monitors.** The OpenAQ archive lists India's monitors (CPCB, DPCC, state boards, IMD) under new
+   location ids from 2025 and under older ids before; with the §1 rule applied to single ids only 3 Indian locations
+   qualified (577 Indian locations have 2025 data, none of them any 2023–2024 data under the same id). Rule added now:
+   each Indian location with 2025 data is joined with every older Indian location within 1 km (2018–2024 years), the
+   hourly values averaged where they overlap; the §1 qualification (≥ 50% of hours in 2024 and in 2025) is then applied
+   to the joined series (`fetch_earth.py air-india-index`, `air-india`; files `air_in_<k>.npz`). The global training
+   sample (800 non-Indian locations, 2022–2025) is unchanged.
+2. **Sunlight:** SURFRAD is not fetched in v1; E6 uses USCRN only (155 qualifying stations).
+3. **All-India rainfall:** the copy reached (IRI Data Library, IITM series) does not cover the E8 test years; the index
+   is used for training and reported, but its 2018–2025 verdicts are "not scorable" unless a later copy is found
+   before the scoring run.
+4. **Fetched so far** (release `earth-data-v1`): ocean 376 buoys, sea level 204 gauges, rivers 8,615 gauges, USCRN
+   155 stations, 7 slow indices, air 803 global-sample locations (of 9,225 qualifying worldwide).

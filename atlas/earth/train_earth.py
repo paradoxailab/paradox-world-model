@@ -198,8 +198,17 @@ def load_elements(only=None, quick=False):
                 E[name] = Element(name, x, np.array([s["lat"] for s in st[:n]]), np.array([s["lon"] for s in st[:n]]),
                                   np.array([s.get("elev") or 0 for s in st[:n]], float), "2014-01-01T00", [s["id"] for s in st[:n]], cfg)
                 continue
-            files = sorted(glob.glob(os.path.join(EARTH, "air_[0-9]*.npz"))) if name == "air" else [os.path.join(EARTH, f"{name}.npz")]
+            if name == "air":                                # Indian monitors (air_in_*) first; global sample after
+                files = sorted(glob.glob(os.path.join(EARTH, "air_in_*.npz"))) + sorted(glob.glob(os.path.join(EARTH, "air_[0-9]*.npz")))
+            else:
+                files = [os.path.join(EARTH, f"{name}.npz")]
             parts = [load_npz(f) for f in files if os.path.exists(f)]
+            parts = [p for p in parts if len(p["ids"])]
+            seen = set()
+            for p in parts:                                  # a site in two files is kept once (its first file)
+                keep = np.array([i not in seen for i in p["ids"]]); seen.update(p["ids"].tolist())
+                for k in ("ids", "lat", "lon", "elev", "names", "x"):
+                    p[k] = p[k][keep]
             parts = [p for p in parts if len(p["ids"])]
             if not parts:
                 log(f"{name}: no data found, element left out"); continue

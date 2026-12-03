@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       only:
-        description: "elements to fetch (comma list of slow,ocean,sealevel,rivers,uscrn,air) or all"
+        description: "elements to fetch (comma list of slow,ocean,sealevel,rivers,uscrn,airglobal,airindia) or all"
         default: "all"
 permissions:
   contents: write
@@ -32,7 +32,7 @@ jobs:
           path: earth_out/
           if-no-files-found: ignore
   air-index:
-    if: inputs.only == 'all' || contains(inputs.only, 'air')
+    if: inputs.only == 'all' || contains(inputs.only, 'airglobal')
     runs-on: ubuntu-latest
     timeout-minutes: 340
     steps:
@@ -72,8 +72,49 @@ jobs:
           name: earth-air-${{ matrix.shard }}
           path: earth_out/
           if-no-files-found: ignore
+  air-india-index:
+    if: inputs.only == 'all' || contains(inputs.only, 'airindia')
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --quiet numpy pandas
+      - run: python -u atlas/earth/fetch_earth.py air-india-index
+      - uses: actions/upload-artifact@v4
+        with:
+          name: earth-air-india-sites
+          path: earth_out/air_india_sites.json
+  air-india:
+    needs: air-india-index
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --quiet numpy pandas
+      - uses: actions/download-artifact@v4
+        with:
+          name: earth-air-india-sites
+          path: earth_out
+      - run: python -u atlas/earth/fetch_earth.py air-india --shard ${{ matrix.shard }} --shards 8
+      - run: rm earth_out/air_india_sites.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: earth-air-in-${{ matrix.shard }}
+          path: earth_out/
+          if-no-files-found: ignore
   publish:
-    needs: [element, air-index, air]
+    needs: [element, air-index, air, air-india-index, air-india]
     if: always()
     runs-on: ubuntu-latest
     steps:
@@ -95,7 +136,7 @@ jobs:
           ls -la all
           python3 - <<'EOF'
           import glob, json
-          rows = [json.load(open(f)) for f in sorted(glob.glob("all/*.json")) if not f.endswith("air_sites.json")]
+          rows = [json.load(open(f)) for f in sorted(glob.glob("all/*.json")) if not f.endswith("_sites.json")]
           md = ["| element | sites | shape | present | made (UTC) |", "|---|---:|---|---:|---|"]
           for r in rows:
               md.append(f"| {r['element']} | {r['sites']} | {r['shape']} | {r['present']:.3f} | {r['made_utc']} |")

@@ -3,7 +3,7 @@
 import subprocess, sys, time, resource
 
 t = time.time()
-r = subprocess.run([sys.executable, "-m", "pip", "install", "-q", "earth2studio[sfno]==1.0.0", "nvidia-physicsnemo>=2.2.2"], capture_output=True, text=True)
+r = subprocess.run([sys.executable, "-m", "pip", "install", "-q", "earth2studio[sfno]", "nvidia-physicsnemo<2.0"], capture_output=True, text=True)
 print("pip earth2studio[sfno]:", r.returncode, f"{time.time() - t:.0f}s", r.stderr[-1500:], flush=True)
 
 import numpy as np, torch

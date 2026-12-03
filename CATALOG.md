@@ -57,11 +57,16 @@ Stage 1 report: [`atlas/wx/results/STAGE1.md`](atlas/wx/results/STAGE1.md).
 
 ## Models on Hugging Face (59 repositories)
 
-### Atlas-100M (multi-domain) (1)
+### Atlas-WX (station weather) (1)
 
 | Model | Summary |
 |---|---|
 | [atlas-wx](https://huggingface.co/PARADOXAIlabs/atlas-wx) | ParadoxAI Lab · Atlas-WX: five Stage 1 sizes (10M selected) and Stage 2 (10.9M) with the 2025 test — 739 WIN / 40 TIE / 21 LOSS of 810 cells. |
+
+### Atlas-100M (multi-domain) (1)
+
+| Model | Summary |
+|---|---|
 | [atlas-100m](https://huggingface.co/PARADOXAIlabs/atlas-100m) |  |
 
 ### Atlas-5K / Atlas-W weather growth series (11)

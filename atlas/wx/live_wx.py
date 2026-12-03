@@ -58,6 +58,7 @@ def station_obs(sid, years, w0, w1, tmp):
     import fetch_ghcnh_all as G
     import fetch_ghcnh_p6 as G6
     v = np.full((w1 - w0, 6), np.nan, np.float32); r6 = np.full(w1 - w0, np.nan, np.float32)
+    last = -1                                              # latest hour (since T0) with a temperature in the file
     for y in years:
         b = G.http(f"{G.BASE}/hourly/access/by-year/{y}/parquet/GHCNh_{sid}_{y}.parquet")
         if not b:
@@ -66,6 +67,8 @@ def station_obs(sid, years, w0, w1, tmp):
         open(p, "wb").write(b)
         y0 = hours_of(np.datetime64(f"{y}-01-01T00"))
         h, x, _ = G.hourly(p, y)
+        if len(h) and np.isfinite(x[:, 0]).any():
+            last = max(last, int(y0 + h[np.isfinite(x[:, 0])].max()))
         k = (y0 + h >= w0) & (y0 + h < w1)
         v[y0 + h[k] - w0] = x[k]
         h6, x6, _ = G6.p6_year(p, y)
@@ -75,18 +78,24 @@ def station_obs(sid, years, w0, w1, tmp):
     for j, (lo, hi) in BOUNDS.items():
         bad = np.isfinite(v[:, j]) & ((v[:, j] < lo) | (v[:, j] > hi)); v[bad, j] = np.nan
     bad = np.isfinite(v[:, 0]) & np.isfinite(v[:, 1]) & (v[:, 1] > v[:, 0] + 0.5); v[bad, 1] = np.nan
-    return v, r6
+    return v, r6, last
 
 
 def fetch_obs(ids, w0, w1, workers=48):
     """[N, w1 - w0, 6] raw values and [N, w1 - w0] 6 h reports, hours [w0, w1) since T0."""
     years = sorted({as_time(w0).astype(object).year, as_time(w1 - 1).astype(object).year})
     V = np.full((len(ids), w1 - w0, 6), np.nan, np.float32); R6 = np.full((len(ids), w1 - w0), np.nan, np.float32)
+    LAST = np.full(len(ids), -1, np.int64)
     with tempfile.TemporaryDirectory() as tmp, ThreadPoolExecutor(workers) as ex:
-        for i, (v, r6) in enumerate(ex.map(lambda s: station_obs(s, years, w0, w1, tmp), ids)):
-            V[i], R6[i] = v, r6
+        for i, (v, r6, last) in enumerate(ex.map(lambda s: station_obs(s, years, w0, w1, tmp), ids)):
+            V[i], R6[i], LAST[i] = v, r6, last
             if i % 1000 == 0:
                 print(f"obs {i}/{len(ids)}", flush=True)
+    ok = LAST >= 0
+    print(f"stations with a {years[-1]} temperature: {int(ok.sum())}/{len(ids)}", flush=True)
+    if ok.any():
+        for q in (10, 25, 50, 75, 90, 99):
+            print(f"  latest temperature report, {q}th percentile: {as_time(int(np.percentile(LAST[ok], q)))}", flush=True)
     return V, R6
 
 
@@ -105,6 +114,7 @@ def pick_start(V, w0, now_h):
     s = (now_h - 3) // 12 * 12
     while s - 3 >= w0 + 53:
         cov = float(np.isfinite(V[:, s - 2 - w0:s + 1 - w0, 0]).any(1).mean())
+        print(f"  start {as_time(s)}: coverage {cov:.3f}", flush=True)
         if cov >= MIN_COVER:
             return s, cov
         s -= 12

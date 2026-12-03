@@ -112,6 +112,9 @@ def main(a):
                    made_utc=time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime()), n=len(res), how=dict(how), match=res),
               open(a.out, "w"), indent=0, sort_keys=True)
     print("wrote", a.out)
+    import base64, gzip                                    # the file in the log too (artifacts are not always reachable)
+    b = base64.b64encode(gzip.compress(open(a.out, "rb").read(), 9)).decode()
+    print("BEGIN_B64"); print("\n".join(b[i:i + 200] for i in range(0, len(b), 200))); print("END_B64")
 
 
 if __name__ == "__main__":

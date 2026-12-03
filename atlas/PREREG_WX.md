@@ -272,6 +272,27 @@ live test**. "Worldwide" for a variable and lead band needs that in all five reg
 4. **Early stopping on 314 of the 2,198 validation stations** (every 28th station), every 3.5 days, to keep each check
    short; the validation set itself is unchanged and never used for training.
 
+## Live addendum (3 Dec 2026, before the first live forecast is committed)
+
+How the live test (§2 "Live", W10, §6) runs; nothing in it can be changed after the first live commit.
+
+- **Runner:** `.github/workflows/wx-live.yml` (GitHub Actions, twice a day) runs `atlas/wx/live_wx.py`. Model: the
+  published Stage 2 file `stage2/wx_s2_s700.pt` (SHA-256 `b248be46…7c51`, checked on every run); frozen stations:
+  `atlas/wx/live/stations.json` (ID hash `dd1da8fc…3ab1`, the step-1 hash). Inputs are built exactly as in the 2025
+  test (a check confirms the live batches equal the test batches).
+- **Start hour:** the latest 00/12 UTC hour, at least 3 h before the run, at which ≥ 40% of the stations have a
+  temperature report in the 3 h ending at it (GHCNh publishes with a delay; the coverage is recorded). Forecast run:
+  the freshest IFS, GFS and AIFS runs issued ≥ 6 h before the start, as in the test.
+- **Observations:** GHCNh by-year parquet, the training's per-hour selection and quality codes; QC = physical bounds
+  and Td ≤ T + 0.5. Deviation: the monthly 8-MAD screen is not applied live (it needs a station's whole year).
+- **Proof of time:** each forecast file goes to the release `wx-live`; its manifest (SHA-256, start, run, coverage) is
+  committed to the branch `wx-live`. **Only leads valid after that commit time are scored.** Day 1 is scored on the
+  leads that remain.
+- **Scoring:** after 90 days from the first committed forecast, once, with the §5 rules on the same 75 families and
+  opponents: raw IFS/GFS/AIFS as issued (stored in each forecast file), bias-corrected (30-day trailing mean error,
+  from the live forecasts themselves), MOS (the 2024 fit), persistence and climatology (1995–2023). Verification:
+  GHCNh observations fetched after the 90 days. W10 compares each family's live verdict with its 2025 verdict.
+
 ## Outcome (3 Dec 2026, recorded after the single scoring run)
 
 The 2025 test ran once (scored 2 Dec 2026, 16:49 UTC). Result: [`wx/results/TEST_2025.md`](wx/results/TEST_2025.md) — 739 WIN, 40 TIE, 21 LOSS, 10 not scorable of 810 cells; W3–W8 held. Nothing above was changed after the run.

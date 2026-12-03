@@ -133,7 +133,7 @@ def slow(a):
         lst = get(f"https://noaadata.apps.nsidc.org/NOAA/G02135/{d}") or ""
         files = sorted(set(re.findall(r'href="([^"]+\.csv)"', lst)))
         log("NSIDC", d, files[:6])
-        daily = [f for f in files if "daily" in f]
+        daily = [f for f in files if "extent_daily" in f and "climatology" not in f]
         if d.endswith("daily/data/") and daily:
             t = get(f"https://noaadata.apps.nsidc.org/NOAA/G02135/{d}{daily[0].split('/')[-1]}")
             if t:
@@ -145,22 +145,30 @@ def slow(a):
                         pass
                 S["seaice_arctic"] = {k: float(np.mean(v)) for k, v in acc.items() if len(v) >= 15}
                 srcs["seaice_arctic"] = f"NSIDC G02135 {daily[0]} (monthly mean of daily extent, million km2)"
-    for u in ("https://www.tropmet.res.in/downloads/data/iitm-imr.txt", "https://www.tropmet.res.in/~kolli/MOL/Monsoon/Historical/iitm-imr.txt",
-              "https://www.tropmet.res.in/data/data-archival/rain/iitm-regionrf/iitm-imr.txt"):
-        t = get(u, tries=2)
-        if t and re.search(r"^\s*18\d\d\s", t, re.M):
+    # all-India monthly rainfall (IITM homogeneous series), from the IRI Data Library copy (netCDF 3)
+    for u in ("https://iridl.ldeo.columbia.edu/SOURCES/.IITM/.All_India/.Rainfall/data.nc",
+              "https://iridl.ldeo.columbia.edu/SOURCES/.IITM/.All_India/.v1871-2016/.Rainfall/data.nc"):
+        b = get(u, binary=True, tries=3)
+        if not b:
+            continue
+        try:
+            from scipy.io import netcdf_file
+            f = netcdf_file(io.BytesIO(b), mmap=False)
+            tv = f.variables["T"]; units = tv.units.decode() if isinstance(tv.units, bytes) else tv.units
+            var = [k for k in f.variables if k not in ("T",)][0]
+            vals = np.asarray(f.variables[var].data, float).ravel(); tm = np.asarray(tv.data, float)
+            assert "months since 1960-01-01" in units, units
             r = {}
-            for ln in t.splitlines():
-                p = ln.split()
-                if len(p) >= 13 and p[0].isdigit():
-                    for m in range(12):
-                        try:
-                            r[(int(p[0]), m + 1)] = float(p[m + 1]) / 10.0         # tenths of mm -> mm
-                        except ValueError:
-                            pass
+            for t_, v in zip(tm, vals):
+                k = int(np.floor(t_ + 1e-6)); y, m = 1960 + k // 12, k % 12 + 1
+                if np.isfinite(v) and v > -900:
+                    r[(y, m)] = float(v)
             if r:
-                S["india_rain"] = r; srcs["india_rain"] = u + " (all-India homogeneous monthly rainfall, mm; units checked in the addendum)"
+                vu = f.variables[var].units
+                S["india_rain"] = r; srcs["india_rain"] = f"{u} ({var}, {vu.decode() if isinstance(vu, bytes) else vu}; last month {max(r)})"
                 break
+        except Exception as e:
+            log("IITM rainfall parse failed:", u, e)
     names = sorted(S)
     T = (2025 - 1950 + 1) * 12
     x = np.full((len(names), T, 1), np.nan, np.float32)
@@ -423,7 +431,7 @@ def aq_rows(key):
 
 def air_index(a):
     _, locs = s3_list("records/csv.gz/", "/")
-    ids = sorted(int(re.search(r"locationid=(\d+)", p).group(1)) for p in locs)
+    ids = sorted({int(m.group(1)) for m in (re.search(r"locationid=(\d+)", p) for p in locs) if m})
     log("OpenAQ archive locations:", len(ids))
 
     def probe(i):                                            # needs 2024 and 2025 data; reads one 2025 file for lat/lon

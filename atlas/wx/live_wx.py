@@ -10,10 +10,11 @@ least 6 h before s (run r = ((s - 6) // 12) * 12), and the Stage 2 model publish
   manifest_<s>.json the file's SHA-256 and the facts above (committed to the `wx-live` branch: the commit time proves
                     the forecast existed before the weather; only leads valid after that time are scored)
 
-Start hour s: the latest 00/12 UTC hour, at least 3 h ago, at which >= 40% of the stations have a temperature report in
-the 3 h ending at s (GHCNh publishes with a delay; the coverage is recorded). Observations: GHCNh by-year parquet
-(noaa-ghcnh-pds), the same per-hour selection and quality codes as training; QC: physical bounds and Td <= T + 0.5
-(the training QC's monthly 8-MAD screen needs a station's whole year and is not applied live: a stated deviation).
+Observations (--obs iem, the default; live addendum): real-time METAR reports from the Iowa Environmental Mesonet for
+the 4,299 stations matched in live/iem_match.json (live_obs_iem.py). GHCNh (--obs ghcnh) is posted about 5 days late
+and is used only to verify, after the 90 days. Start hour s (iem): the latest 00/12 UTC hour at least 3 h ago (12 h
+earlier if under half of the matched stations reported a temperature in the 3 h ending at it). QC: physical bounds and
+Td <= T + 0.5 (the training QC's monthly 8-MAD screen is not applied live: a stated deviation).
 
   python atlas/wx/live_wx.py forecast --model wx_s2_s700.pt --out live_out [--now 2026-12-03T15:00]
   python atlas/wx/live_wx.py selftest           # synthetic data, no network: shapes and plumbing only
@@ -75,10 +76,15 @@ def station_obs(sid, years, w0, w1, tmp):
         k = (y0 + h6 >= w0) & (y0 + h6 < w1)
         r6[y0 + h6[k] - w0] = x6[k]
         os.remove(p)
+    return qc(v), r6, last
+
+
+def qc(v):
+    """Physical bounds and Td <= T + 0.5 on [..., 6] raw values (in place)."""
     for j, (lo, hi) in BOUNDS.items():
-        bad = np.isfinite(v[:, j]) & ((v[:, j] < lo) | (v[:, j] > hi)); v[bad, j] = np.nan
-    bad = np.isfinite(v[:, 0]) & np.isfinite(v[:, 1]) & (v[:, 1] > v[:, 0] + 0.5); v[bad, 1] = np.nan
-    return v, r6, last
+        bad = np.isfinite(v[..., j]) & ((v[..., j] < lo) | (v[..., j] > hi)); v[bad, j] = np.nan
+    bad = np.isfinite(v[..., 0]) & np.isfinite(v[..., 1]) & (v[..., 1] > v[..., 0] + 0.5); v[..., 1][bad] = np.nan
+    return v
 
 
 def fetch_obs(ids, w0, w1, workers=48):
@@ -119,6 +125,19 @@ def pick_start(V, w0, now_h):
             return s, cov
         s -= 12
     raise SystemExit("no start hour with enough observations in the window")
+
+
+def pick_start_rt(V, w0, now_h, matched):
+    """Real-time inputs: the latest 00/12 UTC hour at least 3 h ago; if fewer than half of the matched stations have a
+    temperature report in the 3 h ending at it, one step (12 h) back, at most twice."""
+    s = (now_h - 3) // 12 * 12
+    for _ in range(3):
+        cov = float(np.isfinite(V[matched, s - 2 - w0:s + 1 - w0, 0]).any(1).mean()) if matched.any() else 0.0
+        print(f"  start {as_time(s)}: coverage of matched stations {cov:.3f}", flush=True)
+        if cov >= 0.5:
+            return s, cov
+        s -= 12
+    raise SystemExit("real-time observations missing at the last three start hours")
 
 
 # ---------------------------------------------------------------- issued forecasts
@@ -209,10 +228,18 @@ def run(a):
     elev = np.array([x["elev"] for x in st], np.float32)
     now = np.datetime64(a.now, "h") if a.now else np.datetime64(dt.datetime.now(dt.timezone.utc).replace(tzinfo=None), "h")
     now_h = hours_of(now)
-    w1 = now_h + 1; w0 = (now_h - 3) // 12 * 12 - 5 * 24                  # five days back: room to step back to an older start
-    t0 = time.time()
-    V, R6 = fetch_obs(ids, w0, w1, a.workers)
-    s, cov = pick_start(V, w0, now_h)
+    t0 = time.time(); obs_info = {}
+    if a.obs == "iem":                                                     # real-time METAR (the live addendum)
+        import live_obs_iem as IE
+        w1 = now_h + 1; w0 = (now_h - 3) // 12 * 12 - 24 - 72               # room for two steps back and 72 h of history
+        V, R6, matched, obs_info = IE.fetch_obs_iem(st, w0, w1, S2.T0, workers=a.iem_workers)
+        V = qc(V)
+        s, cov = pick_start_rt(V, w0, now_h, matched)
+        obs_info["matched_with_T_in_48h"] = int((np.isfinite(V[:, s - 47 - w0:s + 1 - w0, 0]).any(1) & matched).sum())
+    else:                                                                  # GHCNh (posted about 5 days late)
+        w1 = now_h + 1; w0 = (now_h - 3) // 12 * 12 - 5 * 24
+        V, R6 = fetch_obs(ids, w0, w1, a.workers)
+        s, cov = pick_start(V, w0, now_h)
     r = ((s - S2.LATENCY) // 12) * 12
     print(f"start {as_time(s)}  T coverage {cov:.3f}  run {as_time(r)}  obs {time.time() - t0:.0f}s", flush=True)
     raw, steps = {}, None
@@ -229,6 +256,8 @@ def run(a):
                             nwp=np.stack([raw[k] for k in S2.SYSTEMS]).astype(np.float16), leads=S2.LEADS, steps=steps,
                             stations=np.array(ids)),
                 dict(start=str(as_time(s)), run=str(as_time(r)), made_from_obs_until=str(as_time(s)), t_coverage=round(cov, 4),
+                     observations=("real-time METAR, Iowa Environmental Mesonet (live/iem_match.json)" if a.obs == "iem"
+                                   else "GHCNh"), obs_info=obs_info,
                      systems=S2.SYSTEMS, nwp_t_present={k: round(float(np.isfinite(raw[k][..., 0]).mean()), 4) for k in raw},
                      model=os.path.basename(a.model), model_sha256=sha256(a.model), stations=len(ids),
                      run_started_utc=str(now), runner=os.environ.get("GITHUB_RUN_ID", "local")))
@@ -286,6 +315,8 @@ if __name__ == "__main__":
     f.add_argument("--stations", default=STATIONS); f.add_argument("--now", default="")
     f.add_argument("--workers", type=int, default=48); f.add_argument("--bs", type=int, default=256)
     f.add_argument("--limit", type=int, default=0, help="first N stations only (testing)")
+    f.add_argument("--obs", choices=["iem", "ghcnh"], default="iem", help="iem: real-time METAR (live addendum)")
+    f.add_argument("--iem-workers", type=int, default=4)
     sub.add_parser("selftest")
     a = ap.parse_args()
     run(a) if a.cmd == "forecast" else selftest(a)

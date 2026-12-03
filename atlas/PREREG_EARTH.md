@@ -129,3 +129,4 @@ before training: Atlas-Earth-10M sees almost no Indian air data in training (wha
 ids carry), so its 2025 Indian air forecasts are close to **zero-shot transfer** from the global sample; model
 selection on 2024 uses the global sample only. Predictions E-3 and E-4 are kept as written, and the result is
 reported as zero-shot.
+Result of the rule (data only): 481 of 577 Indian monitors qualify (`air_in_0` … `air_in_7`).

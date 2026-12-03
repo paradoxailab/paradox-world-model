@@ -119,3 +119,13 @@ E-10 needs a weather-only run of the same design and size, trained with the same
    before the scoring run.
 4. **Fetched so far** (release `earth-data-v1`): ocean 376 buoys, sea level 204 gauges, rivers 8,615 gauges, USCRN
    155 stations, 7 slow indices, air 803 global-sample locations (of 9,225 qualifying worldwide).
+
+## Addendum 2 (4 Dec 2026, 04:00 IST; nothing trained, no forecast looked at)
+
+The joined Indian series (addendum 1) still qualify at only 3 sites: the archive holds almost no Indian monitor data
+for 2024 under any id (72 of 577 monitors have an older id within 1 km, and those carry little 2024 data). Rule now
+for Indian air sites only: **≥ 50% of 2025 hours present** (the test year); 2024 is not required. Consequences, stated
+before training: Atlas-Earth-10M sees almost no Indian air data in training (whatever 2018–2023 data the joined older
+ids carry), so its 2025 Indian air forecasts are close to **zero-shot transfer** from the global sample; model
+selection on 2024 uses the global sample only. Predictions E-3 and E-4 are kept as written, and the result is
+reported as zero-shot.

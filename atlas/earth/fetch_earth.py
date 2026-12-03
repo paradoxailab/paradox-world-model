@@ -558,7 +558,8 @@ def air_india_index(a):
 
 def air_india(a):
     S = json.load(open(f"{OUT}/air_india_sites.json"))["sites"][a.shard::a.shards]
-    got = [(s, x) for s, x in pmap(lambda s: (s, aq_series(s["parts"])), S, 48) if qualifies_h(x)]
+    b = Q24[1]                                               # India: >= 50% of 2025 hours (addendum 2)
+    got = [(s, x) for s, x in pmap(lambda s: (s, aq_series(s["parts"])), S, 48) if np.isfinite(x[b:]).any(-1).mean() >= 0.5]
     log(f"qualifying Indian air sites in shard {a.shard}: {len(got)} of {len(S)}")
     save(f"air_in_{a.shard}", [f"openaq{s['id']}" for s, _ in got], [s["lat"] for s, _ in got], [s["lon"] for s, _ in got],
          [np.nan] * len(got), [f"{s['name']} (IN)" for s, _ in got], H0, "h", P_AQ, ["ug/m3"] * 3,

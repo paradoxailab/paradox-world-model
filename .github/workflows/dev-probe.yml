@@ -1,0 +1,22 @@
+# Development only: runs a probe script on GitHub's runners (they reach data sources this lab's other machines
+# cannot). Manual trigger; publishes nothing.
+name: dev-probe
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: "script to run, relative to the repository root"
+        default: "atlas/wx/live/probe_sources.py"
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --quiet numpy pandas pyarrow
+      - run: python -u "${{ inputs.script }}"

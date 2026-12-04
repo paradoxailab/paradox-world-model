@@ -1,0 +1,87 @@
+# Atlas-Earth-10M opponents for the 2025 test (atlas/PREREG_EARTH.md §4, step 4). Manual trigger. Forecasts as issued,
+# read at the frozen sites (atlas/earth/opponents_earth.py); files go to the release earth-opponents-v1.
+name: earth-opponents
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "gfs, om, or all"
+        default: "all"
+permissions:
+  contents: write
+jobs:
+  gfs:
+    if: inputs.only == 'all' || inputs.only == 'gfs'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        kind: [gfswave, gfsland]
+        month: ["2025-01", "2025-02", "2025-03", "2025-04", "2025-05", "2025-06", "2025-07", "2025-08", "2025-09", "2025-10", "2025-11", "2025-12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --quiet numpy eccodes
+      - name: Sites (earth-data-v1)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release download earth-data-v1 -p ocean.npz -p uscrn.npz -D sites -R ${{ github.repository }}
+      - run: |
+          f=sites/ocean.npz; [ "${{ matrix.kind }}" = gfsland ] && f=sites/uscrn.npz
+          python -u atlas/earth/opponents_earth.py ${{ matrix.kind }} --month ${{ matrix.month }} --sites $f
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: opp-${{ matrix.kind }}-${{ matrix.month }}
+          path: opp_out/
+          if-no-files-found: ignore
+  om:
+    if: inputs.only == 'all' || inputs.only == 'om'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        what: [om-cams, om-wam]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --quiet numpy eccodes
+      - name: Sites (earth-data-v1)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release download earth-data-v1 -p 'air_in_*.npz' -p ocean.npz -D sites -R ${{ github.repository }}
+      - run: |
+          if [ "${{ matrix.what }}" = om-cams ]; then s="sites/air_in_*.npz"; else s="sites/ocean.npz"; fi
+          python -u atlas/earth/opponents_earth.py ${{ matrix.what }} --sites $s
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: opp-${{ matrix.what }}
+          path: opp_out/
+          if-no-files-found: ignore
+  publish:
+    needs: [gfs, om]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: opp-*
+          path: all
+          merge-multiple: true
+      - name: Release earth-opponents-v1
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ls -la all
+          gh release view earth-opponents-v1 -R ${{ github.repository }} >/dev/null 2>&1 || gh release create earth-opponents-v1 -R ${{ github.repository }} --latest=false \
+            --title "Atlas-Earth-10M opponents (2025)" \
+            --notes "Opponent forecasts as issued for the Atlas-Earth-10M 2025 test (atlas/PREREG_EARTH.md §4), read at the frozen sites by atlas/earth/opponents_earth.py. Sources: NOAA GFS and GFS-Wave (AWS open data); CAMS and ECMWF WAM via Open-Meteo archives."
+          gh release upload earth-opponents-v1 all/* -R ${{ github.repository }} --clobber

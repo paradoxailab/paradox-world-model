@@ -1,0 +1,62 @@
+{
+ "station": "42182",
+ "name": "New Delhi-Safdarjung",
+ "url": "https://city.imd.gov.in/citywx/citywxnew.php?id=42182",
+ "sha256": "e8e41d05993c0e00f3638e10d55178962570581c27ba8cabf4cb9c787004eb25",
+ "dated": "Dec 04, 2026",
+ "forecast": [
+  {
+   "date": "04-Dec",
+   "tmin": 10.0,
+   "tmax": 24.0,
+   "weather": "Partly cloudy sky"
+  },
+  {
+   "date": "05-Dec",
+   "tmin": 11.0,
+   "tmax": 24.0,
+   "weather": "Moderate Fog"
+  },
+  {
+   "date": "06-Dec",
+   "tmin": 11.0,
+   "tmax": 24.0,
+   "weather": "Moderate Fog"
+  },
+  {
+   "date": "07-Dec",
+   "tmin": 10.0,
+   "tmax": 23.0,
+   "weather": "Moderate Fog"
+  },
+  {
+   "date": "08-Dec",
+   "tmin": 10.0,
+   "tmax": 23.0,
+   "weather": "Moderate Fog"
+  },
+  {
+   "date": "09-Dec",
+   "tmin": 10.0,
+   "tmax": 23.0,
+   "weather": "Moderate Fog"
+  },
+  {
+   "date": "10-Dec",
+   "tmin": 10.0,
+   "tmax": 23.0,
+   "weather": "Moderate Fog"
+  }
+ ],
+ "observed": {
+  "max_temp": "25.0",
+  "max_recorded_on": "04/12/26",
+  "min_temp": "10.2",
+  "min_recorded_on": "04/12/26",
+  "rain_24h": "NIL",
+  "rh_0830": "97",
+  "rh_1730": "73"
+ },
+ "parsed_ok": true,
+ "text": "Weather Report\nLocal Weather Report and Forecast For:\nNew Delhi-Safdarjung\nDated :Dec 04, 2026\nPast 24 Hours Weather Data |\nMaximum Temp( o C) (Recorded. on 04/12/26)\n|\n25.0\n|\nDeparture from Normal( o C)\n|\n-0.3\n|\nMinimum Temp ( o C) (Recorded. on 04/12/26)\n|\n10.2\n|\nDeparture from Normal( o C)\n|\n0.7\n|\n24 Hours Rainfall (mm) (Recorded from 0830 hrs IST\nof yesterday to 0830 hrs IST of today)\n|\nNIL\n|\nR.H. at 0830 hrs (%)\n|\n97\n|\nR.H. at 1730 hrs (%) (Recorded. on 04/12/26)\n|\n73\n|\nTodays Sunset (IST)\n|\n17:24\n|\nTommorows Sunrise (IST)\n|\n06:58\n|\nMoonset (IST)\n|\n14:08\n|\nMoonrise (IST)\n|\n02:34\n|\n|\n7 Day's Forecast |\nDate |\nMin Temp |\nMax Temp |\nWeather |\n04-Dec |\n10.0 |\n24.0 |\n|\nPartly cloudy sky |\n05-Dec |\n11.0 |\n24.0 |\n|\nModerate Fog |\n06-Dec |\n11.0 |\n24.0 |\n|\nModerate Fog |\n07-Dec |\n10.0 |\n23.0 |\n|\nModerate Fog |\n08-Dec |\n10.0 |\n23.0 |\n|\nModerate Fog |\n09-Dec |\n10.0 |\n23.0 |\n|\nModerate Fog |\n10-Dec |\n10.0 |\n23.0 |\n|\nModerate Fog |\n|\nClimatological & Extreme Weather Information"
+}

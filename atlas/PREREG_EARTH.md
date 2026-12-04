@@ -130,3 +130,13 @@ ids carry), so its 2025 Indian air forecasts are close to **zero-shot transfer**
 selection on 2024 uses the global sample only. Predictions E-3 and E-4 are kept as written, and the result is
 reported as zero-shot.
 Result of the rule (data only): 481 of 577 Indian monitors qualify (`air_in_0` … `air_in_7`).
+
+## Addendum 3 (4 Dec 2026, 14:35 IST; training restarted, no test-year forecast looked at)
+
+The first training run (started 13:25 IST on a Colab T4) was stopped at step ~18,000 because of a scaling bug: sites
+standardised per site (sea level, rivers, slow indices) with no training-years data fell back to mean 0 / std 1, so
+two sea-level gauges with no 2014–2023 data entered the loss in raw millimetres (sea-level validation error ~1.9 in
+standardised units). Rule added: such an element's sites need ≥ 5% of training steps present to be used (per-site
+scalers come from training years only, §2). The run was restarted from scratch with the same seed and settings; the
+stopped run's files are kept aside (`PWM-EARTH/runs/aborted_1/`) and are not used. Only validation (2024) numbers were
+seen.

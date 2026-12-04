@@ -35,6 +35,7 @@ WX = os.environ.get("WX_DATA", "/content/drive/MyDrive/PWM-WX/isd")
 OUT = os.environ.get("ATLAS_OUT", "/content/drive/MyDrive/PWM-EARTH/runs")
 DEV = "cuda" if torch.cuda.is_available() else "cpu"
 MAX_TOTAL = 10_000_000
+MIN_TRAIN_COVER = 0.05                                     # sites scaled per site need >= 5% of training steps present
 SEED = 800
 U, STATIC, GEO = 4, 4, 3
 
@@ -217,7 +218,16 @@ def load_elements(only=None, quick=False):
                 x = x[:40]
             cat = lambda k: np.concatenate([p[k] for p in parts])[:len(x)]
             t0 = str(parts[0]["t0"])
-            E[name] = Element(name, x, cat("lat"), cat("lon"), cat("elev"), t0, cat("ids"), cfg)
+            lat, lon, elev, ids = cat("lat"), cat("lon"), cat("elev"), cat("ids")
+            if cfg["norm"] != "var":                         # per-site scalers need training-years data (addendum 3)
+                a_ = idx_of(t0, cfg["step"], SPLIT[cfg["step"]][0])
+                cov = np.isfinite(x[:, :a_]).any(-1).mean(1)
+                keep = cov >= MIN_TRAIN_COVER
+                if (~keep).any():
+                    log(f"{name}: {int((~keep).sum())} sites left out (< {MIN_TRAIN_COVER:.0%} of training steps present): "
+                        f"{list(ids[~keep][:12])}")
+                x, lat, lon, elev, ids = x[keep], lat[keep], lon[keep], elev[keep], ids[keep]
+            E[name] = Element(name, x, lat, lon, elev, t0, ids, cfg)
         except FileNotFoundError as e:
             log(f"{name}: {e}; element left out")
     return E

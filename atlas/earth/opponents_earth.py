@@ -55,12 +55,35 @@ def idx_ranges(idx_text, keys):
     return out
 
 
+def decode_masked(buf, interp):
+    """As fetch_nwp_runs.decode, but grid points flagged missing (land for waves, sea for soil) are left out of the
+    bilinear weights instead of entering as the GRIB missing value."""
+    import eccodes
+    h = eccodes.codes_new_from_message(buf)
+    try:
+        nx, ny = eccodes.codes_get(h, "Ni"), eccodes.codes_get(h, "Nj")
+        la0, lo0 = eccodes.codes_get(h, "latitudeOfFirstGridPointInDegrees"), eccodes.codes_get(h, "longitudeOfFirstGridPointInDegrees")
+        la1 = eccodes.codes_get(h, "latitudeOfLastGridPointInDegrees")
+        dlat = (la1 - la0) / (ny - 1); dlon = 360.0 / nx
+        if interp.key != (nx, ny, la0, lo0, dlat, dlon):
+            interp.build(nx, ny, la0, lo0, dlat, dlon)
+        v = eccodes.codes_get_values(h).reshape(ny, nx).astype(np.float64)
+        if eccodes.codes_get(h, "bitmapPresent"):
+            v[v == eccodes.codes_get(h, "missingValue")] = np.nan
+        (y0, x0, x1), (wy, wx) = interp.i, interp.w
+        pts = [(v[y0, x0], (1 - wy) * (1 - wx)), (v[y0, x1], (1 - wy) * wx), (v[y0 + 1, x0], wy * (1 - wx)), (v[y0 + 1, x1], wy * wx)]
+        num = sum(np.where(np.isfinite(g), g * w, 0) for g, w in pts); den = sum(np.where(np.isfinite(g), w, 0) for g, w in pts)
+        return np.where(den > 1e-9, num / np.maximum(den, 1e-9), np.nan)
+    finally:
+        eccodes.codes_release(h)
+
+
 def field(url, rng, interp):
     buf = N.http(url, rng)
     if not buf:
         return None
     try:
-        return N.decode(buf, interp)
+        return decode_masked(buf, interp)
     except Exception:
         return None
 

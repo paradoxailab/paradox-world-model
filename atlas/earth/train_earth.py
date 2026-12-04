@@ -334,7 +334,9 @@ def train(a):
         log(f"resumed at step {step}, best {best:.5f}")
     gen = torch.Generator().manual_seed(SEED + step)
     rng = np.random.default_rng(SEED + step)
-    scaler = torch.amp.GradScaler(enabled=False)                # bfloat16 needs no loss scaling
+    bf16 = DEV == "cuda" and torch.cuda.is_bf16_supported()      # A100/L4: bfloat16; T4: float16 with loss scaling
+    amp_dtype = torch.bfloat16 if bf16 else torch.float16
+    scaler = torch.amp.GradScaler(enabled=DEV == "cuda" and not bf16)
     t_start = time.time()
     while step < a.steps:
         views.train()
@@ -344,7 +346,7 @@ def train(a):
         if sm is None:
             continue
         b = el.batch(*sm, hide=0.15, gen=None)
-        with torch.autocast("cuda", dtype=torch.bfloat16, enabled=DEV == "cuda"):
+        with torch.autocast("cuda", dtype=amp_dtype, enabled=DEV == "cuda"):
             loss = loss_on(views[name], b)
         opt.zero_grad(set_to_none=True)
         scaler.scale(loss).backward()

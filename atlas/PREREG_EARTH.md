@@ -140,3 +140,10 @@ standardised units). Rule added: such an element's sites need ≥ 5% of training
 scalers come from training years only, §2). The run was restarted from scratch with the same seed and settings; the
 stopped run's files are kept aside (`PWM-EARTH/runs/aborted_1/`) and are not used. Only validation (2024) numbers were
 seen.
+
+## Addendum 4 (5 Dec 2026, 13:05 IST; no test-year forecast looked at)
+
+The restarted run (addendum 3) stopped at step 82,000 when its Colab runtime ended (4 Dec, 19:20 IST). It was resumed
+on 5 Dec from its own step-80,000 checkpoint (`earth10m_last.pt`: weights, optimiser, schedule and validation history),
+same seed and settings, on a Colab T4; steps 80,000–82,000 are run again. Nothing else changes. Validation (2024) at
+step 80,000: mean 0.2640 (weather 0.26, air 0.224, ocean 0.307, sea level 0.179, USCRN 0.13, rivers 0.328, slow 0.413).

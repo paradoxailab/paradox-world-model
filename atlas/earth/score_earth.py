@@ -37,13 +37,14 @@ def log(*a):
 
 # ------------------------------------------------------------------------------------------------ Atlas forecasts
 @torch.no_grad()
-def atlas_forecast(view, el, starts, bs=512):
-    """starts: indices of the first target step. -> median forecasts in raw units [N, S, H, C] and truth [N, S, H, C]."""
+def atlas_forecast(view, el, starts, sites, bs=512):
+    """starts: indices of the first target step; sites: centre sites (indices). -> median forecasts in raw units
+    [n, S, H, C] and truth [n, S, H, C]."""
     L, H, C = el.cfg["L"], el.cfg["H"], el.cfg["C"]
-    N = len(el.ids); S = len(starts)
+    N = len(sites); S = len(starts)
     F = np.full((N, S, H, C), np.nan, np.float32); Y = np.full((N, S, H, C), np.nan, np.float32)
     view.eval()
-    sites = torch.arange(N)
+    sites = torch.as_tensor(np.asarray(sites), dtype=torch.long)
     for j, s in enumerate(starts):
         for i in range(0, N, bs):
             ss = sites[i:i + bs]; t0 = torch.full((len(ss),), s - L, dtype=torch.long)
@@ -53,32 +54,43 @@ def atlas_forecast(view, el, starts, bs=512):
             y = b["y"][:, 0].cpu().numpy(); y[b["my"][:, 0].cpu().numpy() == 0] = np.nan
             Y[i:i + bs, j] = y
         if j % 50 == 0:
-            log(f"  {el.name}: start {j + 1}/{S}")
-    return raw(el, F), raw(el, Y)
+            log(f"  {el.name}: start {j + 1}/{S} (sites {int(sites[0])}-{int(sites[-1])})")
+    return raw(el, F, sites.numpy()), raw(el, Y, sites.numpy())
 
 
-def raw(el, Z):
-    """Standardised values with sites first and variables last ([N, ..., C]) -> raw units."""
+def raw(el, Z, sites=None):
+    """Standardised values with sites first and variables last ([n, ..., C]) -> raw units (per-site scalers taken for
+    `sites` when given)."""
+    pick = lambda m: m if (m.shape[0] == 1 or sites is None) else m[np.asarray(sites)]
     shp = lambda m: m.reshape(m.shape[0], *([1] * (Z.ndim - 2)), m.shape[-1])
-    X = Z * shp(el.sd) + shp(el.mu)
+    X = Z * shp(pick(el.sd)) + shp(pick(el.mu))
     return np.expm1(X) if el.cfg["norm"] == "site_log" else X
 
 
-def last_obs(el, starts, back=48):
-    """Persistence: the last observed value at or before the last input step, per site and variable."""
-    out = np.full((len(el.ids), len(starts), el.cfg["C"]), np.nan, np.float32)
+def zrows(el, sites, a, b):
+    """Standardised values of `sites` over steps [a, b) as float32 numpy [n, b - a, C] (works for the on-disk weather)."""
+    a = max(0, a)
+    if isinstance(el.Z, T.MemZ):
+        return np.stack([np.asarray(el.Z.mm[int(i), a:b], np.float32) for i in sites])
+    return el.Z[torch.as_tensor(np.asarray(sites), dtype=torch.long)][:, a:b].float().cpu().numpy()
+
+
+def last_obs(el, starts, sites, back=48):
+    """Persistence: the last observed value at or before the last input step, per site and variable (raw units)."""
+    lo = int(starts[0]) - back; blk = zrows(el, sites, lo, int(starts[-1]))           # [n, len, C]
+    out = np.full((len(sites), len(starts), el.cfg["C"]), np.nan, np.float32)
     for j, s in enumerate(starts):
-        w = el.Z[:, max(0, s - back):s].float().cpu().numpy()                # [N, back, C]
+        w = blk[:, max(0, s - back - max(lo, 0)):s - max(lo, 0)]
         ok = np.isfinite(w)
         idx = np.where(ok.any(1), w.shape[1] - 1 - np.argmax(ok[:, ::-1], 1), -1)
         v = np.take_along_axis(w, np.maximum(idx, 0)[:, None, :], 1)[:, 0]
         out[:, j] = np.where(idx >= 0, v, np.nan)
-    return raw(el, out)
+    return raw(el, out, sites)
 
 
-def climatology(el, starts):
+def climatology(el, starts, sites):
     """Training-years mean by site x month (x hour of day for hourly elements), in raw units, at every target step."""
-    st = el.cfg["step"]; a = el.split["train"][1]; N, C, H = len(el.ids), el.cfg["C"], el.cfg["H"]
+    st = el.cfg["step"]; a = el.split["train"][1]; N, C, H = len(sites), el.cfg["C"], el.cfg["H"]
     t0 = np.datetime64(el.t0[:7] if st == "M" else el.t0, {"h": "h", "D": "D", "M": "M"}[st])
     def keys(idx):
         t = t0 + np.asarray(idx)
@@ -90,9 +102,10 @@ def climatology(el, starts):
         return mon, hod
     nh = 24 if st == "h" else 1
     acc = np.zeros((N, 12, nh, C)); cnt = np.zeros((N, 12, nh, C))
-    for c0 in range(0, a, 24 * 365):
-        idx = np.arange(c0, min(a, c0 + 24 * 365))
-        X = raw(el, el.Z[:, idx].float().cpu().numpy())                      # [N, len, C]
+    step = 24 * 365 if st == "h" else 10 ** 6
+    for c0 in range(0, a, step):
+        idx = np.arange(c0, min(a, c0 + step))
+        X = raw(el, zrows(el, sites, idx[0], idx[-1] + 1), sites)                  # [n, len, C]
         mon, hod = keys(idx)
         ok = np.isfinite(X)
         for m in range(12):
@@ -223,24 +236,36 @@ def holm(ps):
     return adj
 
 
-def compare(la, lb, B=10000, seed=0):
-    """la, lb [N, S, Hb] losses (NaN = not scored); pairs on common cells."""
-    both = np.isfinite(la) & np.isfinite(lb)
-    if both.sum() == 0:
-        return None
-    d = np.where(both, la - lb, 0.0)
-    daily = np.array([d[:, j].sum() / both[:, j].sum() if both[:, j].any() else np.nan for j in range(d.shape[1])])
-    t, p = dm_test(daily)
-    ss, sc = d.sum((1, 2)), both.sum((1, 2)); have = sc > 0
-    if have.sum() >= 3:
-        rng = np.random.default_rng(seed); n = int(have.sum())
-        idx = rng.integers(0, n, (B, n)); s_, c_ = ss[have][idx].sum(1), sc[have][idx].sum(1)
-        ci = [float(np.percentile(s_ / np.maximum(c_, 1), 2.5)), float(np.percentile(s_ / np.maximum(c_, 1), 97.5))]
-    else:
-        ci = [float("nan"), float("nan")]
-    return dict(mean_diff=float(d.sum() / both.sum()), mae_atlas=float(np.where(both, la, 0).sum() / both.sum()),
-                mae_opp=float(np.where(both, lb, 0).sum() / both.sum()), n_pairs=int(both.sum()), sites=int(have.sum()),
-                dm_t=t, p=p, ci95=ci)
+class Acc:
+    """Additive statistics of one (family, opponent) pair, summed over site chunks: per-start sums of the loss
+    difference (DM test), per-site sums (site-block bootstrap), and the two MAEs."""
+
+    def __init__(self, S):
+        self.ds = np.zeros(S); self.dc = np.zeros(S); self.ss, self.sc = [], []; self.la = self.lb = 0.0; self.n = 0
+
+    def add(self, la, lb):
+        both = np.isfinite(la) & np.isfinite(lb)
+        if not both.any():
+            return
+        d = np.where(both, la - lb, 0.0)
+        self.ds += d.sum((0, 2)); self.dc += both.sum((0, 2))
+        self.ss.append(d.sum((1, 2))); self.sc.append(both.sum((1, 2)))
+        self.la += float(np.where(both, la, 0).sum()); self.lb += float(np.where(both, lb, 0).sum()); self.n += int(both.sum())
+
+    def result(self, B=10000, seed=0):
+        if self.n == 0:
+            return None
+        daily = np.where(self.dc > 0, self.ds / np.maximum(self.dc, 1), np.nan)
+        t, p = dm_test(daily)
+        ss, sc = np.concatenate(self.ss), np.concatenate(self.sc); have = sc > 0
+        if have.sum() >= 3:
+            rng = np.random.default_rng(seed); n = int(have.sum())
+            idx = rng.integers(0, n, (B, n)); s_, c_ = ss[have][idx].sum(1), sc[have][idx].sum(1)
+            ci = [float(np.percentile(s_ / np.maximum(c_, 1), 2.5)), float(np.percentile(s_ / np.maximum(c_, 1), 97.5))]
+        else:
+            ci = [float("nan"), float("nan")]
+        return dict(mean_diff=float(ss.sum() / sc.sum()), mae_atlas=self.la / self.n, mae_opp=self.lb / self.n,
+                    n_pairs=self.n, sites=int(have.sum()), dm_t=t, p=p, ci95=ci)
 
 
 def verdict(r, p_adj):
@@ -298,9 +323,9 @@ def main(a):
             india |= set(map(str, np.load(f)["ids"]))
         E["air"].india_mask = [str(i) in india for i in E["air"].ids]
     os.makedirs(a.out, exist_ok=True)
-    results, not_tested = [], []
+    store, not_tested = {}, []
     for name, el in E.items():
-        st = el.cfg["step"]; H = el.cfg["H"]
+        st = el.cfg["step"]; H = el.cfg["H"]; C = el.cfg["C"]; N = len(el.ids)
         b0, b1 = el.split["test"]
         if st == "h":                                        # last input at 00 UTC of each day: first target 01 UTC
             day0 = b0 + (24 - (b0 % 24)) % 24
@@ -312,65 +337,74 @@ def main(a):
         unit = {"h": "h", "D": "D", "M": "M"}[st]
         t0 = np.datetime64(el.t0[:7] if st == "M" else el.t0, unit)
         last_input_time = t0 + (starts - 1)
-        log(f"{name}: {len(el.ids)} sites x {len(starts)} starts")
-        F, Y = atlas_forecast(views[name], el, starts)
-        np.savez_compressed(os.path.join(a.out, f"atlas_{name}.npz"), F=F.astype(np.float16), ids=np.array(el.ids),
-                            starts=np.array([str(t) for t in last_input_time]))
-        P = np.repeat(last_obs(el, starts)[:, :, None], H, 2)
-        opp = {"persistence": P, "climatology": climatology(el, starts)}
-        per_start = {"h": 24, "D": 1, "M": 1}[st]
-        fc_opp = {}
+        S = len(starts); per_start = {"h": 24, "D": 1, "M": 1}[st]
+        regs = regions(name, el) if name != "slow" else {str(i): np.array([k == j for k in range(N)]) for j, i in enumerate(el.ids)}
+        chunk = N if N * S * H * C <= a.cells else max(1, int(a.cells // (S * H * C)))
+        log(f"{name}: {N} sites x {S} starts, site chunks of {chunk}")
+        comp = {}
         if name == "weather" and a.nwp:
+            st_ids = [s["id"] for s in json.load(open(os.path.join(T.WX, "stations.json")))]
             for sysn in ("ifs", "gfs", "aifs"):
                 fs = sorted(glob.glob(os.path.join(a.nwp, sysn, f"{sysn}_2025*.npz")))
-                if not fs:
-                    not_tested.append(f"weather: {sysn} archive not found"); continue
-                st_ids = [s["id"] for s in json.load(open(os.path.join(T.WX, "stations.json")))]
-                fc_opp[sysn] = nwp_weather(fs, st_ids, el, last_input_time, H)
-        if name == "ocean":
-            fs = sorted(glob.glob(os.path.join(a.opp, "gfswave_2025-*.npz")))
-            if fs:
-                g = runs_series(fs, el.ids, last_input_time, H, [0, 1])
-                fc_opp["GFS-Wave"] = np.concatenate([g, np.full(g.shape[:3] + (1,), np.nan, np.float32)], 3)
-            else:
-                not_tested.append("ocean: GFS-Wave not obtained")
-            f = os.path.join(a.opp, "wam_2025.npz")
-            if os.path.exists(f):
-                fc_opp["ECMWF WAM (day 1)"] = day1_only(series_at(f, el.ids, lambda s: s - h2025(el), starts, H, [0, 1, 2]))
-            else:
-                not_tested.append("ocean: ECMWF WAM not obtained")
-        if name == "air":
-            f = os.path.join(a.opp, "cams_2025.npz")
-            if os.path.exists(f):
-                fc_opp["CAMS (day 1)"] = day1_only(series_at(f, el.ids, lambda s: s - h2025(el), starts, H, [0, 1, 2]))
-            else:
-                not_tested.append("air: CAMS not obtained")
+                if fs:
+                    comp[sysn] = nwp_load(fs, st_ids, el, last_input_time, H)
+                else:
+                    not_tested.append(f"weather: {sysn} archive not found")
+        for part, c0 in enumerate(range(0, N, chunk)):
+            sites = np.arange(c0, min(N, c0 + chunk)); ids_c = [el.ids[i] for i in sites]
+            F, Y = atlas_forecast(views[name], el, starts, sites)
+            np.savez_compressed(os.path.join(a.out, f"atlas_{name}_{part}.npz"), F=F.astype(np.float32), ids=np.array(ids_c),
+                                starts=np.array([str(t) for t in last_input_time]))
+            P = np.repeat(last_obs(el, starts, sites)[:, :, None], H, 2)
+            opp = {"persistence": P, "climatology": climatology(el, starts, sites)}
+            fc_opp = {k: nwp_expand(v, sites, S, H) for k, v in comp.items()}
+            if name == "ocean":
+                fs = sorted(glob.glob(os.path.join(a.opp, "gfswave_2025-*.npz")))
+                if fs:
+                    g = runs_series(fs, ids_c, last_input_time, H, [0, 1])
+                    fc_opp["GFS-Wave"] = np.concatenate([g, np.full(g.shape[:3] + (1,), np.nan, np.float32)], 3)
+                elif part == 0:
+                    not_tested.append("ocean: GFS-Wave not obtained")
+                f = os.path.join(a.opp, "wam_2025.npz")
+                if os.path.exists(f):
+                    fc_opp["ECMWF WAM (day 1)"] = day1_only(series_at(f, ids_c, lambda s: s - h2025(el), starts, H, [0, 1, 2]))
+                elif part == 0:
+                    not_tested.append("ocean: ECMWF WAM not obtained")
+            if name == "air":
+                f = os.path.join(a.opp, "cams_2025.npz")
+                if os.path.exists(f):
+                    fc_opp["CAMS (day 1)"] = day1_only(series_at(f, ids_c, lambda s: s - h2025(el), starts, H, [0, 1, 2]))
+                elif part == 0:
+                    not_tested.append("air: CAMS not obtained")
+            if name == "sealevel":                           # one chunk (small element)
+                both, tide = harmonic_tide(el, starts)
+                fc_opp["tide + surge persistence"] = both[sites]; fc_opp["tide"] = tide[sites]
+            if name == "uscrn":
+                fs = sorted(glob.glob(os.path.join(a.opp, "gfssoil_2025-*.npz")))
+                if fs:
+                    g = runs_series(fs, ids_c, last_input_time, H, [0, 0, 1])     # layer value vs SM5, SM10, ST5
+                    fc = np.full(F.shape, np.nan, np.float32); fc[..., 1:4] = g
+                    fc_opp["GFS soil"] = fc
+                elif part == 0:
+                    not_tested.append("soil: GFS soil not obtained")
+                fs = sorted(glob.glob(os.path.join(a.opp, "gfsrad_2025-*.npz")))
+                if fs:
+                    sunlight(el, F, Y, P, fs, last_input_time, H, per_start, sites, store)
+                elif part == 0:
+                    not_tested.append("sunlight: GFS DSWRF not obtained")
+            if name == "slow":
+                opp["damped persistence"] = damped_persistence(el, starts)[sites]
+            for k, v in fc_opp.items():
+                opp[k] = v; opp[k + " bc"] = bias_corrected(v, Y, per_start)
+            families(name, el, F, Y, opp, H, st, sites, regs, store)
+            del F, Y, P, opp, fc_opp
         if name == "sealevel":
-            both, tide = harmonic_tide(el, starts)
-            fc_opp["tide + surge persistence"] = both; fc_opp["tide"] = tide
             not_tested.append("sea level: STOFS not fetched in v1")
-        if name == "uscrn":
-            fs = sorted(glob.glob(os.path.join(a.opp, "gfssoil_2025-*.npz")))
-            if fs:
-                g = runs_series(fs, el.ids, last_input_time, H, [0, 0, 1])          # layer value vs SM5, SM10, ST5
-                fc = np.full(F.shape, np.nan, np.float32); fc[..., 1:4] = g
-                fc_opp["GFS soil"] = fc
-            else:
-                not_tested.append("soil: GFS soil not obtained")
         if name == "rivers":
             not_tested += ["rivers: National Water Model not fetched in v1", "rivers: GloFAS (only a reanalysis archive reachable)"]
         if name == "slow":
-            opp["damped persistence"] = damped_persistence(el, starts)
             not_tested.append("slow: IRI ENSO plume archive not found")
-        for k, v in fc_opp.items():
-            opp[k] = v; opp[k + " bc"] = bias_corrected(v, Y, per_start)
-        if name == "uscrn":                                  # sunlight against GFS: 3-hour means ending at each lead
-            fs = sorted(glob.glob(os.path.join(a.opp, "gfsrad_2025-*.npz")))
-            if fs:
-                results += sunlight(el, F, Y, P, fs, last_input_time, H, per_start)
-            else:
-                not_tested.append("sunlight: GFS DSWRF not obtained")
-        results += families(name, el, F, Y, opp, H, st)
+    results = finish_all(store)
     json.dump(dict(results=results, not_tested=not_tested, checkpoint=a.ckpt, step=ck["step"]),
               open(os.path.join(a.out, "results.json"), "w"), indent=1)
     write_md(results, not_tested, os.path.join(a.out, "RESULTS.md"))
@@ -386,66 +420,81 @@ def day1_only(X):
     return X
 
 
-def nwp_weather(files, st_ids, el, last_input_time, H):
-    """Atlas-WX run archives (values [runs, steps, stations, 6]: T, Td, WS, WD, SLP, P) -> [N, S, H, 5] in Atlas order."""
+def nwp_load(files, st_ids, el, last_input_time, H):
+    """Atlas-WX run archives (values [runs, steps, stations, 6]: T, Td, WS, WD, SLP, P) -> compact {lead: [S, N, 5]}
+    in Atlas order for the leads 1..H that the archive has (all stations; expanded per site chunk)."""
     pos = {s: k for k, s in enumerate(st_ids)}; rows = np.array([pos[str(i)] for i in el.ids])
     tpos = {str(t)[:13]: j for j, t in enumerate(last_input_time)}
-    out = np.full((len(el.ids), len(last_input_time), H, 5), np.nan, np.float32)
+    out = {}
     for f in files:
-        d = np.load(f)
-        for ri, r in enumerate(d["runs"]):
-            j = tpos.get(str(r)[:13])
-            if j is None:
+        d = np.load(f); vals = d["values"]
+        for si, s in enumerate(d["steps"]):
+            if not 1 <= int(s) <= H:
                 continue
-            for si, s in enumerate(d["steps"]):
-                if 1 <= int(s) <= H:
-                    out[:, j, int(s) - 1] = d["values"][ri, si][rows][:, WX_TO_NWP]
+            arr = out.setdefault(int(s), np.full((len(last_input_time), len(el.ids), 5), np.nan, np.float32))
+            for ri, r in enumerate(d["runs"]):
+                j = tpos.get(str(r)[:13])
+                if j is not None:
+                    arr[j] = vals[ri, si][rows][:, WX_TO_NWP]
+        del vals
     return out
 
 
-def sunlight(el, F, Y, P, files, last_input_time, H, per_start):
+def nwp_expand(comp, sites, S, H):
+    out = np.full((len(sites), S, H, 5), np.nan, np.float32)
+    for lead, arr in comp.items():
+        out[:, :, lead - 1] = arr[:, sites].transpose(1, 0, 2)
+    return out
+
+
+def sunlight(el, F, Y, P, files, last_input_time, H, per_start, sites, store):
     """GFS DSWRF 3-hour means vs Atlas (and persistence) 3-hour means of hourly SOLARAD, leads 3..72."""
-    g = runs_series(files, el.ids, last_input_time, H, [0])[..., 0]            # value at lead l = 3-h mean ending at l
+    g = runs_series(files, [el.ids[i] for i in sites], last_input_time, H, [0])[..., 0]   # 3-h mean ending at the lead
     k = np.arange(2, H, 3)
     m3 = lambda X: np.stack([np.nanmean(X[:, :, l - 2:l + 1, 0], 2) for l in k], 2)[..., None]
     Fa, Ya, Pa = m3(F), m3(Y), m3(P)
     G = g[:, :, k][..., None]
     opp = {"GFS DSWRF": G, "GFS DSWRF bc": bias_corrected(G, Ya, per_start / 3), "persistence": Pa}
-    res = []
     for band, lo, hi in [("day 1", 1, 24), ("days 2-3", 25, 72)]:
         sel = [i for i, l in enumerate(k + 1) if lo <= l <= hi]
-        rows = {o: compare(loss(Fa[:, :, sel, 0], Ya[:, :, sel, 0]), loss(v[:, :, sel, 0], Ya[:, :, sel, 0])) for o, v in opp.items()}
-        res += finish("sunlight (3-h mean)", "SOLARAD", "USA", band, rows)
-    return res
+        for o, v in opp.items():
+            key = ("sunlight (3-h mean)", "SOLARAD", "USA", band, o)
+            store.setdefault(key, Acc(F.shape[1])).add(loss(Fa[:, :, sel, 0], Ya[:, :, sel, 0]), loss(v[:, :, sel, 0], Ya[:, :, sel, 0]))
 
 
-def families(name, el, F, Y, opp, H, st):
-    vars_ = {"weather": ["T", "Td", "WD", "WS", "SLP"], "air": ["PM2.5", "NO2", "O3"], "ocean": ["WVHT", "DPD", "WTMP"],
-             "sealevel": ["level"], "uscrn": ["SOLARAD", "SM5", "SM10", "ST5", "ST10", "T", "P"], "rivers": ["Q"],
-             "slow": ["value"]}[name]
-    out = []
-    regs = regions(name, el) if name != "slow" else {str(i): np.array([k == j for k in range(len(el.ids))]) for j, i in enumerate(el.ids)}
-    for c, v in enumerate(vars_):
+VARS = {"weather": ["T", "Td", "WD", "WS", "SLP"], "air": ["PM2.5", "NO2", "O3"], "ocean": ["WVHT", "DPD", "WTMP"],
+        "sealevel": ["level"], "uscrn": ["SOLARAD", "SM5", "SM10", "ST5", "ST10", "T", "P"], "rivers": ["Q"], "slow": ["value"]}
+
+
+def families(name, el, F, Y, opp, H, st, sites, regs, store):
+    for c, v in enumerate(VARS[name]):
         if name == "uscrn" and v in ("T", "P"):
             continue                                         # forcing variables, not E6/E7 targets
-        for rg, msk in regs.items():
+        for rg, msk_all in regs.items():
+            msk = msk_all[sites]
+            if not msk.any():
+                continue
             for band, lo, hi in BANDS[st]:
                 if lo > H:
                     continue
                 sel = slice(lo - 1, min(hi, H))
                 la = loss(F[msk, :, sel, c], Y[msk, :, sel, c], (name, c) in CIRC)
-                rows = {o: compare(la, loss(X[msk, :, sel, c], Y[msk, :, sel, c], (name, c) in CIRC)) for o, X in opp.items()}
-                out += finish(name, v if name != "slow" else rg, rg if name != "slow" else "global", band, rows)
-    return out
+                for o, X in opp.items():
+                    key = (name, v if name != "slow" else rg, rg if name != "slow" else "global", band, o)
+                    store.setdefault(key, Acc(F.shape[1])).add(la, loss(X[msk, :, sel, c], Y[msk, :, sel, c], (name, c) in CIRC))
 
 
-def finish(element, var, region, band, rows):
-    rows = {k: v for k, v in rows.items() if v is not None}
-    adj = holm([r["p"] for r in rows.values()])
+def finish_all(store):
+    fams = {}
+    for (e, v, r, b, o), acc in store.items():
+        fams.setdefault((e, v, r, b), {})[o] = acc.result()
     out = []
-    for (o, r), pa in zip(rows.items(), adj):
-        out.append(dict(element=element, variable=var, region=region, band=band, opponent=o, p_holm=float(pa),
-                        verdict=verdict(r, pa) + (" (indicative)" if element == "slow" else ""), **r))
+    for (e, v, r, b), rows in fams.items():
+        rows = {k: x for k, x in rows.items() if x is not None}
+        adj = holm([x["p"] for x in rows.values()])
+        for (o, x), pa in zip(rows.items(), adj):
+            out.append(dict(element=e, variable=v, region=r, band=b, opponent=o, p_holm=float(pa),
+                            verdict=verdict(x, pa) + (" (indicative)" if e == "slow" else ""), **x))
     return out
 
 
@@ -470,4 +519,5 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--ckpt", required=True); ap.add_argument("--opp", default="/content/earth-opponents-v1")
     ap.add_argument("--nwp", default="/content/drive/MyDrive/PWM-WX/nwp"); ap.add_argument("--out", required=True)
+    ap.add_argument("--cells", type=float, default=6e7, help="site chunk size: sites x starts x leads x variables")
     main(ap.parse_args())

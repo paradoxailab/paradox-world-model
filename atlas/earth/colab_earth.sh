@@ -16,12 +16,15 @@ export ATLAS_OUT=${ATLAS_OUT:-/content/drive/MyDrive/PWM-EARTH/runs}
 mkdir -p "$EARTH_DATA" "$ATLAS_OUT"
 nvidia-smi --query-gpu=name,memory.total --format=csv || true
 
+export EARTH_OPP=${EARTH_OPP:-/content/earth-opponents-v1}
+mkdir -p "$EARTH_OPP"
 python3 - <<'EOF'
 import hashlib, json, os, urllib.request
-api = "https://api.github.com/repos/paradoxailab/paradox-world-model/releases/tags/earth-data-v1"
-rel = json.load(urllib.request.urlopen(api))
-for a in rel["assets"]:
-    f = os.path.join(os.environ["EARTH_DATA"], a["name"])
+for tag, dest in (("earth-data-v1", os.environ["EARTH_DATA"]), ("earth-opponents-v1", os.environ["EARTH_OPP"])):
+  api = f"https://api.github.com/repos/paradoxailab/paradox-world-model/releases/tags/{tag}"
+  rel = json.load(urllib.request.urlopen(api))
+  for a in rel["assets"]:
+    f = os.path.join(dest, a["name"])
     want = (a.get("digest") or "").replace("sha256:", "")
     if not (os.path.exists(f) and os.path.getsize(f) == a["size"]):
         print("download", a["name"], f"{a['size'] / 1e6:.1f} MB", flush=True)
@@ -35,5 +38,10 @@ EOF
 ls "$WX_DATA"/wx_20{14..25}.npz >/dev/null   # the weather element needs 2014-2025
 
 python3 -u atlas/earth/train_earth.py --tag earth10m --steps 120000 2>&1 | tee -a "$ATLAS_OUT/earth10m.log"
+# step 4 (PREREG_EARTH §8): the single scoring run on 2025, once, on the checkpoint chosen on validation
+if [ ! -f "$ATLAS_OUT/score_2025/RESULTS.md" ] && grep -q "^.*done: best" "$ATLAS_OUT/earth10m.log"; then
+  python3 -u atlas/earth/score_earth.py --ckpt "$ATLAS_OUT/earth10m_best.pt" --opp "$EARTH_OPP" \
+          --nwp /content/drive/MyDrive/PWM-WX/nwp --out "$ATLAS_OUT/score_2025" 2>&1 | tee -a "$ATLAS_OUT/score_2025.log"
+fi
 python3 -u atlas/earth/train_earth.py --tag wxonly10m --only weather --steps 120000 2>&1 | tee -a "$ATLAS_OUT/wxonly10m.log"
 echo "done: $ATLAS_OUT/earth10m_best.pt and $ATLAS_OUT/wxonly10m_best.pt"

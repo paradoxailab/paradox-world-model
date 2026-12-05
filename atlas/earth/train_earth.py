@@ -83,15 +83,75 @@ def geometry(lat, lon, nb):
     return np.stack([east, north, np.sqrt(east ** 2 + north ** 2)], -1).astype(np.float32)
 
 
+class MemZ:
+    """A float16 array on local disk ([N, T, C], np.memmap) indexed like the in-memory torch tensor: returns torch
+    tensors on the CPU. Used when the machine has too little RAM to hold the weather element (~9 GB)."""
+
+    def __init__(self, mm):
+        self.mm, self.shape, self.device = mm, mm.shape, torch.device("cpu")
+
+    def numel(self):
+        return int(np.prod(self.shape))
+
+    def __getitem__(self, idx):
+        idx = tuple(i.cpu().numpy() if isinstance(i, torch.Tensor) else i for i in (idx if isinstance(idx, tuple) else (idx,)))
+        return torch.from_numpy(np.ascontiguousarray(self.mm[idx]))
+
+    def float(self):
+        return torch.from_numpy(np.asarray(self.mm, np.float32))
+
+
+def ram_gb():
+    try:
+        return int(open("/proc/meminfo").read().split("MemTotal:")[1].split()[0]) / 1e6
+    except Exception:
+        return 999.0
+
+
+def weather_lowmem(st, n, cfg, path="/content/wx_Z.npy"):
+    """Weather element without holding 2014-2025 in RAM: per-variable statistics from every 7th training hour, then
+    each year standardised straight into a float16 memmap on local disk. Same values as the in-memory path."""
+    years = list(range(2014, 2026))
+    lens = [int((np.datetime64(f"{y + 1}-01-01T00") - np.datetime64(f"{y}-01-01T00")) / np.timedelta64(1, "h")) for y in years]
+    T, C = sum(lens), cfg["C"]
+    n = min(n, np.load(os.path.join(WX, "wx_2014.npz"))["values"].shape[0])
+    s1 = np.zeros(C); s2 = np.zeros(C); cnt = np.zeros(C); t = 0
+    for y, L in zip(years, lens):
+        if y <= 2023:
+            v = np.load(os.path.join(WX, f"wx_{y}.npz"))["values"][:n, :, :C].astype(np.float16).astype(np.float32)
+            idx = np.arange((7 - t % 7) % 7, L, 7); sub = v[:, idx]
+            ok = np.isfinite(sub); s1 += np.where(ok, sub, 0).sum((0, 1)); s2 += np.where(ok, sub * sub, 0).sum((0, 1)); cnt += ok.sum((0, 1))
+            del v, sub
+        t += L
+    mu = (s1 / np.maximum(cnt, 1)); sd = np.sqrt(np.maximum(s2 / np.maximum(cnt, 1) - mu * mu, 0))
+    mu = np.nan_to_num(mu)[None, None].astype(np.float32); sd = np.where(sd > 1e-6, sd, 1.0)[None, None].astype(np.float32)
+    mm = np.lib.format.open_memmap(path, mode="w+", dtype=np.float16, shape=(n, T, C))
+    t = 0; present = 0
+    for y, L in zip(years, lens):
+        v = np.load(os.path.join(WX, f"wx_{y}.npz"))["values"][:n, :, :C].astype(np.float16).astype(np.float32)
+        present += int(np.isfinite(v).sum()); mm[:, t:t + L] = ((v - mu) / sd).astype(np.float16); t += L
+        del v
+        log(f"  weather {y} written to {path}")
+    mm.flush()
+    return MemZ(np.load(path, mmap_mode="r")), mu, sd, present / max(1, n * T * C)
+
+
 class Element:
     """One element's standardised values Z [N, T, C] (float16, NaN missing), neighbours, geometry, static features."""
 
-    def __init__(self, name, x, lat, lon, elev, t0, ids, cfg):
+    def __init__(self, name, x, lat, lon, elev, t0, ids, cfg, pre=None):
         self.name, self.cfg, self.t0, self.ids = name, cfg, str(t0), list(ids)
         st = cfg["step"]; a, b, c = (idx_of(t0, st, d) for d in SPLIT[st])
-        self.split = {"train": (0, a), "val": (a, b), "test": (b, min(c, x.shape[1]))}
-        N, T, C = x.shape
-        if cfg["norm"] == "var":                               # per-variable statistics from a training subsample
+        T_ = x.shape[1] if pre is None else pre[0].shape[1]
+        self.split = {"train": (0, a), "val": (a, b), "test": (b, min(c, T_))}
+        if pre is not None:                                    # low-memory path: Z on disk, statistics given
+            self.Z, self.mu, self.sd, frac = pre
+            N, T, C = self.Z.shape
+        else:
+            N, T, C = x.shape
+        if pre is not None:
+            pass
+        elif cfg["norm"] == "var":                               # per-variable statistics from a training subsample
             sub = x[:, :a:7].astype(np.float32)
             mu = np.nanmean(sub, (0, 1))[None, None]; sd = np.nanstd(sub, (0, 1))[None, None]; del sub
         else:
@@ -99,19 +159,20 @@ class Element:
             if cfg["norm"] == "site_log":
                 tr = np.log1p(np.maximum(tr, 0))
             mu = np.nanmean(tr, 1, keepdims=True); sd = np.nanstd(tr, 1, keepdims=True); del tr
-        mu = np.nan_to_num(mu); sd = np.where(np.isfinite(sd) & (sd > 1e-6), sd, 1.0)
-        self.mu, self.sd = mu.astype(np.float32), sd.astype(np.float32)
-        self.Z = torch.empty((N, T, C), dtype=torch.float16)
-        present = 0
-        for i in range(0, N, 256):                             # standardise in chunks (weather is ~9 GB as float16)
-            v = x[i:i + 256].astype(np.float32)
-            if cfg["norm"] == "site_log":
-                v = np.log1p(np.maximum(v, 0))
-            m_ = self.mu if self.mu.shape[0] == 1 else self.mu[i:i + 256]
-            s_ = self.sd if self.sd.shape[0] == 1 else self.sd[i:i + 256]
-            present += int(np.isfinite(v).sum())
-            self.Z[i:i + 256] = torch.from_numpy(((v - m_) / s_).astype(np.float16))
-        frac = present / max(1, N * T * C)
+        if pre is None:
+            mu = np.nan_to_num(mu); sd = np.where(np.isfinite(sd) & (sd > 1e-6), sd, 1.0)
+            self.mu, self.sd = mu.astype(np.float32), sd.astype(np.float32)
+            self.Z = torch.empty((N, T, C), dtype=torch.float16)
+            present = 0
+            for i in range(0, N, 256):                             # standardise in chunks (weather is ~9 GB as float16)
+                v = x[i:i + 256].astype(np.float32)
+                if cfg["norm"] == "site_log":
+                    v = np.log1p(np.maximum(v, 0))
+                m_ = self.mu if self.mu.shape[0] == 1 else self.mu[i:i + 256]
+                s_ = self.sd if self.sd.shape[0] == 1 else self.sd[i:i + 256]
+                present += int(np.isfinite(v).sum())
+                self.Z[i:i + 256] = torch.from_numpy(((v - m_) / s_).astype(np.float16))
+            frac = present / max(1, N * T * C)
         self.nb = torch.from_numpy(neighbours(lat, lon, cfg["k"]))
         if name == "slow":                                 # the indices are nodes of one small graph, no geometry
             self.geo = torch.zeros(len(ids), self.nb.shape[1], self.nb.shape[1], GEO)
@@ -127,7 +188,7 @@ class Element:
     def to(self, dev):
         for k in ("nb", "geo", "static"):
             setattr(self, k, getattr(self, k).to(dev))
-        if dev != "cpu" and self.Z.numel() * 2 < 6e9:
+        if dev != "cpu" and isinstance(self.Z, torch.Tensor) and self.Z.numel() * 2 < 6e9:
             self.Z = self.Z.to(dev)
         return self
 
@@ -190,6 +251,14 @@ def load_elements(only=None, quick=False):
             if name == "weather":
                 st = json.load(open(os.path.join(WX, "stations.json")))
                 n = 60 if quick else len(st)
+                lat_, lon_ = np.array([s["lat"] for s in st[:n]]), np.array([s["lon"] for s in st[:n]])
+                el_, id_ = np.array([s.get("elev") or 0 for s in st[:n]], float), [s["id"] for s in st[:n]]
+                if os.environ.get("ATLAS_LOWMEM") == "1" or (ram_gb() < 40 and not quick):
+                    log(f"weather: {ram_gb():.0f} GB RAM, using the on-disk path")
+                    pre = weather_lowmem(st, n, cfg, os.environ.get("ATLAS_LOWMEM_PATH", "/content/wx_Z.npy"))
+                    m = pre[0].shape[0]
+                    E[name] = Element(name, None, lat_[:m], lon_[:m], el_[:m], "2014-01-01T00", id_[:m], cfg, pre=pre)
+                    continue
                 xs = []
                 for y in range(2014, 2026):
                     f = os.path.join(WX, f"wx_{y}.npz")

@@ -147,3 +147,14 @@ The restarted run (addendum 3) stopped at step 82,000 when its Colab runtime end
 on 5 Dec from its own step-80,000 checkpoint (`earth10m_last.pt`: weights, optimiser, schedule and validation history),
 same seed and settings, on a Colab T4; steps 80,000–82,000 are run again. Nothing else changes. Validation (2024) at
 step 80,000: mean 0.2640 (weather 0.26, air 0.224, ocean 0.307, sea level 0.179, USCRN 0.13, rivers 0.328, slow 0.413).
+
+## Addendum 5 (5 Dec 2026, 22:20 IST; no test-year forecast looked at)
+
+The resumed run (addendum 4) was on a Colab runtime without background execution: it stopped whenever the laptop
+running the tab slept or the tab closed, and on the 12 GB runtime it ran out of memory on resume. From now on the run
+that is scored is a **fresh run from scratch** on a Colab Pro+ runtime with background execution (A100 or L4, High
+RAM), same code (`atlas/earth/train_earth.py`), same data releases (SHA-256 checked), seed 800, 120,000 steps, same
+selection rule (§3). If its runtime ends it resumes from its own `earth10m_last.pt` (as addendum 4). The earlier run
+(`aborted_1/` and the `earth10m` checkpoints up to step 82,000 on the first Drive) is set aside: it is never scored or
+published as a result, and its validation numbers (addendum 4) are reported only as history. The weather-only control
+(E-10) is trained after it on the same runtime type. Nothing else changes.

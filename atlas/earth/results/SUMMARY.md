@@ -5,6 +5,13 @@ validation (step 116,000 of 120,000; 9,889,808 parameters; trained from scratch,
 addendum 5). Every family and opponent is in [`RESULTS.md`](RESULTS.md) and [`results.json`](results.json); this page
 only summarises them. Logs: [`train_earth10m.log`](train_earth10m.log), [`score_2025.log`](score_2025.log).
 
+**Headline: 155 WIN · 33 TIE · 48 LOSS across 236 comparisons. India next-day air quality (PM2.5, NO₂, O₃) beats
+CAMS raw and bias-corrected, near zero-shot. Weather loses to bias-corrected NWP; waves lose to GFS-Wave and ECMWF WAM.**
+
+![Atlas-Earth-10M 2025 results by element](figs/earth_2025_by_element.png)
+
+![India next-day PM2.5: Atlas-Earth-10M against each opponent](figs/india_pm25_day1.png)
+
 **WIN** = lower MAE, Holm-adjusted p < 0.01 and the site-block bootstrap 95% interval excludes 0; **LOSS** the mirror;
 otherwise **TIE**. Slow indices have one series each, so their verdicts are indicative (monthly DM test only).
 

@@ -501,3 +501,343 @@
 09:50:53 step 91400 weather loss 0.0938 lr 1.34e-04 0.354s/step
 09:52:04 step 91600 weather loss 0.0955 lr 1.32e-04 0.354s/step
 09:53:15 step 91800 weather loss 0.0946 lr 1.30e-04 0.355s/step
+name, memory.total [MiB]
+NVIDIA L4, 23034 MiB
+download air_0.json 0.0 MB
+download air_0.npz 5.0 MB
+download air_1.json 0.0 MB
+download air_1.npz 5.1 MB
+download air_2.json 0.0 MB
+download air_2.npz 4.9 MB
+download air_3.json 0.0 MB
+download air_3.npz 4.6 MB
+download air_4.json 0.0 MB
+download air_4.npz 4.6 MB
+download air_5.json 0.0 MB
+download air_5.npz 4.8 MB
+download air_6.json 0.0 MB
+download air_6.npz 4.6 MB
+download air_7.json 0.0 MB
+download air_7.npz 4.6 MB
+download air_india_sites.json 0.1 MB
+download air_in_0.json 0.0 MB
+download air_in_0.npz 3.6 MB
+download air_in_1.json 0.0 MB
+download air_in_1.npz 3.8 MB
+download air_in_2.json 0.0 MB
+download air_in_2.npz 3.7 MB
+download air_in_3.json 0.0 MB
+download air_in_3.npz 3.9 MB
+download air_in_4.json 0.0 MB
+download air_in_4.npz 3.8 MB
+download air_in_5.json 0.0 MB
+download air_in_5.npz 3.9 MB
+download air_in_6.json 0.0 MB
+download air_in_6.npz 3.7 MB
+download air_in_7.json 0.0 MB
+download air_in_7.npz 3.6 MB
+download air_sites.json 0.1 MB
+download ocean.json 0.0 MB
+download ocean.npz 54.3 MB
+download rivers.json 0.0 MB
+download rivers.npz 66.2 MB
+download sealevel.json 0.0 MB
+download sealevel.npz 33.6 MB
+download slow.json 0.0 MB
+download slow.npz 0.0 MB
+download SUMMARY.md 0.0 MB
+download uscrn.json 0.0 MB
+download uscrn.npz 93.3 MB
+download cams_2025.json 0.0 MB
+download cams_2025.npz 22.4 MB
+download gfsrad_2025-01.json 0.0 MB
+download gfsrad_2025-01.npz 0.2 MB
+download gfsrad_2025-02.json 0.0 MB
+download gfsrad_2025-02.npz 0.2 MB
+download gfsrad_2025-03.json 0.0 MB
+download gfsrad_2025-03.npz 0.3 MB
+download gfsrad_2025-04.json 0.0 MB
+download gfsrad_2025-04.npz 0.3 MB
+download gfsrad_2025-05.json 0.0 MB
+download gfsrad_2025-05.npz 0.3 MB
+download gfsrad_2025-06.json 0.0 MB
+download gfsrad_2025-06.npz 0.3 MB
+download gfsrad_2025-07.json 0.0 MB
+download gfsrad_2025-07.npz 0.3 MB
+download gfsrad_2025-08.json 0.0 MB
+download gfsrad_2025-08.npz 0.3 MB
+download gfsrad_2025-09.json 0.0 MB
+download gfsrad_2025-09.npz 0.3 MB
+download gfsrad_2025-10.json 0.0 MB
+download gfsrad_2025-10.npz 0.3 MB
+download gfsrad_2025-11.json 0.0 MB
+download gfsrad_2025-11.npz 0.2 MB
+download gfsrad_2025-12.json 0.0 MB
+download gfsrad_2025-12.npz 0.2 MB
+download gfssoil_2025-01.json 0.0 MB
+download gfssoil_2025-01.npz 0.3 MB
+download gfssoil_2025-02.json 0.0 MB
+download gfssoil_2025-02.npz 0.3 MB
+download gfssoil_2025-03.json 0.0 MB
+download gfssoil_2025-03.npz 0.3 MB
+download gfssoil_2025-04.json 0.0 MB
+download gfssoil_2025-04.npz 0.3 MB
+download gfssoil_2025-05.json 0.0 MB
+download gfssoil_2025-05.npz 0.3 MB
+download gfssoil_2025-06.json 0.0 MB
+download gfssoil_2025-06.npz 0.3 MB
+download gfssoil_2025-07.json 0.0 MB
+download gfssoil_2025-07.npz 0.3 MB
+download gfssoil_2025-08.json 0.0 MB
+download gfssoil_2025-08.npz 0.3 MB
+download gfssoil_2025-09.json 0.0 MB
+download gfssoil_2025-09.npz 0.3 MB
+download gfssoil_2025-10.json 0.0 MB
+download gfssoil_2025-10.npz 0.3 MB
+download gfssoil_2025-11.json 0.0 MB
+download gfssoil_2025-11.npz 0.3 MB
+download gfssoil_2025-12.json 0.0 MB
+download gfssoil_2025-12.npz 0.3 MB
+download gfswave_2025-01.json 0.0 MB
+download gfswave_2025-01.npz 1.6 MB
+download gfswave_2025-02.json 0.0 MB
+download gfswave_2025-02.npz 1.4 MB
+download gfswave_2025-03.json 0.0 MB
+download gfswave_2025-03.npz 1.6 MB
+download gfswave_2025-04.json 0.0 MB
+download gfswave_2025-04.npz 1.5 MB
+download gfswave_2025-05.json 0.0 MB
+download gfswave_2025-05.npz 1.6 MB
+download gfswave_2025-06.json 0.0 MB
+download gfswave_2025-06.npz 1.5 MB
+download gfswave_2025-07.json 0.0 MB
+download gfswave_2025-07.npz 1.6 MB
+download gfswave_2025-08.json 0.0 MB
+download gfswave_2025-08.npz 1.6 MB
+download gfswave_2025-09.json 0.0 MB
+download gfswave_2025-09.npz 1.5 MB
+download gfswave_2025-10.json 0.0 MB
+download gfswave_2025-10.npz 1.6 MB
+download gfswave_2025-11.json 0.0 MB
+download gfswave_2025-11.npz 1.6 MB
+download gfswave_2025-12.json 0.0 MB
+download gfswave_2025-12.npz 1.6 MB
+download wam_2025.json 0.0 MB
+download wam_2025.npz 8.3 MB
+| element | sites | shape | present | made (UTC) |
+|---|---:|---|---:|---|
+| air_0 | 101 | [101, 105192, 3] | 0.108 | 2026-12-03T21:07Z |
+| air_1 | 101 | [101, 105192, 3] | 0.110 | 2026-12-03T21:13Z |
+| air_2 | 101 | [101, 105192, 3] | 0.105 | 2026-12-03T21:06Z |
+| air_3 | 100 | [100, 105192, 3] | 0.106 | 2026-12-03T21:10Z |
+| air_4 | 100 | [100, 105192, 3] | 0.101 | 2026-12-03T21:09Z |
+| air_5 | 100 | [100, 105192, 3] | 0.105 | 2026-12-03T21:08Z |
+| air_6 | 100 | [100, 105192, 3] | 0.099 | 2026-12-03T21:08Z |
+| air_7 | 100 | [100, 105192, 3] | 0.102 | 2026-12-03T21:08Z |
+| air_in_0 | 58 | [58, 105192, 3] | 0.109 | 2026-12-03T22:26Z |
+| air_in_1 | 60 | [60, 105192, 3] | 0.112 | 2026-12-03T22:25Z |
+| air_in_2 | 61 | [61, 105192, 3] | 0.109 | 2026-12-03T22:25Z |
+| air_in_3 | 63 | [63, 105192, 3] | 0.111 | 2026-12-03T22:25Z |
+| air_in_4 | 62 | [62, 105192, 3] | 0.109 | 2026-12-03T22:24Z |
+| air_in_5 | 61 | [61, 105192, 3] | 0.114 | 2026-12-03T22:25Z |
+| air_in_6 | 60 | [60, 105192, 3] | 0.110 | 2026-12-03T22:27Z |
+| air_in_7 | 56 | [56, 105192, 3] | 0.112 | 2026-12-03T22:26Z |
+| ocean | 376 | [376, 105192, 3] | 0.491 | 2026-12-03T20:18Z |
+| rivers | 8615 | [8615, 4383, 1] | 0.920 | 2026-12-03T20:52Z |
+| sealevel | 204 | [204, 105192, 1] | 0.869 | 2026-12-03T20:16Z |
+| slow | 7 | [7, 912, 1] | 0.857 | 2026-12-03T20:54Z |
+| uscrn | 155 | [155, 105192, 7] | 0.777 | 2026-12-03T20:16Z |
+
+16:38:48 weather: 8791 sites x 105192 h x 5 vars; present 0.676; split {'train': (0, 87648), 'val': (87648, 96432), 'test': (96432, 105192)}
+16:39:00 air: 1281 sites x 105192 h x 3 vars; present 0.107; split {'train': (0, 87648), 'val': (87648, 96432), 'test': (96432, 105192)}
+16:39:04 ocean: 376 sites x 105192 h x 3 vars; present 0.491; split {'train': (0, 87648), 'val': (87648, 96432), 'test': (96432, 105192)}
+16:39:04 sealevel: 4 sites left out (< 5% of training steps present): [np.str_('uhslc289'), np.str_('uhslc429'), np.str_('uhslc434'), np.str_('uhslc545')]
+16:39:05 sealevel: 200 sites x 105192 h x 1 vars; present 0.884; split {'train': (0, 87648), 'val': (87648, 96432), 'test': (96432, 105192)}
+16:39:08 uscrn: 155 sites x 105192 h x 7 vars; present 0.777; split {'train': (0, 87648), 'val': (87648, 96432), 'test': (96432, 105192)}
+16:39:09 rivers: 137 sites left out (< 5% of training steps present): [np.str_('01029100'), np.str_('011151843'), np.str_('0112779610'), np.str_('01573684'), np.str_('01576381'), np.str_('0163287828'), np.str_('01671200'), np.str_('02086799'), np.str_('02103770'), np.str_('0215329875'), np.str_('0216239615'), np.str_('021624101')]
+16:39:12 rivers: 8478 sites x 4383 D x 1 vars; present 0.933; split {'train': (0, 3652), 'val': (3652, 4018), 'test': (4018, 4383)}
+16:39:12 slow: 7 sites x 912 M x 1 vars; present 0.857; split {'train': (0, 780), 'val': (780, 816), 'test': (816, 912)}
+16:39:15 Atlas-Earth: elements ['weather', 'air', 'ocean', 'sealevel', 'uscrn', 'rivers', 'slow']; width d=448; 9,889,808 trainable parameters (limit 10,000,000); device cuda
+16:39:15 element sampling weights: {'weather': np.float64(0.482), 'air': np.float64(0.184), 'ocean': np.float64(0.1), 'sealevel': np.float64(0.073), 'uscrn': np.float64(0.064), 'rivers': np.float64(0.097), 'slow': np.float64(0.001)}
+16:39:24 resumed at step 120000, best 0.25618
+16:39:25 done: best mean validation error 0.25618; checkpoint /content/drive/MyDrive/PWM-EARTH/runs/earth10m_best.pt
+16:42:12 weather: 8791 sites x 105192 h x 5 vars; present 0.676; split {'train': (0, 87648), 'val': (87648, 96432), 'test': (96432, 105192)}
+16:42:13 Atlas-Earth: elements ['weather']; width d=512; 9,989,650 trainable parameters (limit 10,000,000); device cuda
+16:42:13 element sampling weights: {'weather': np.float64(1.0)}
+16:42:19 resumed at step 88000, best 0.25207
+16:42:30 step 88200 weather loss 0.0939 lr 1.63e-04 0.052s/step
+16:42:38 step 88400 weather loss 0.0949 lr 1.62e-04 0.043s/step
+16:42:47 step 88600 weather loss 0.0931 lr 1.60e-04 0.044s/step
+16:42:56 step 88800 weather loss 0.0928 lr 1.58e-04 0.044s/step
+16:43:05 step 89000 weather loss 0.0914 lr 1.56e-04 0.043s/step
+16:43:13 step 89200 weather loss 0.0941 lr 1.54e-04 0.043s/step
+16:43:22 step 89400 weather loss 0.0965 lr 1.52e-04 0.044s/step
+16:43:31 step 89600 weather loss 0.0938 lr 1.50e-04 0.044s/step
+16:43:40 step 89800 weather loss 0.0966 lr 1.48e-04 0.044s/step
+16:43:48 step 90000 weather loss 0.0959 lr 1.46e-04 0.044s/step
+16:43:57 step 90200 weather loss 0.0964 lr 1.45e-04 0.044s/step
+16:44:06 step 90400 weather loss 0.0964 lr 1.43e-04 0.044s/step
+16:44:15 step 90600 weather loss 0.0961 lr 1.41e-04 0.044s/step
+16:44:24 step 90800 weather loss 0.0956 lr 1.39e-04 0.044s/step
+16:44:33 step 91000 weather loss 0.0934 lr 1.37e-04 0.045s/step
+16:44:42 step 91200 weather loss 0.0927 lr 1.36e-04 0.045s/step
+16:44:51 step 91400 weather loss 0.0936 lr 1.34e-04 0.045s/step
+16:44:59 step 91600 weather loss 0.0945 lr 1.32e-04 0.044s/step
+16:45:08 step 91800 weather loss 0.0961 lr 1.30e-04 0.044s/step
+16:45:17 step 92000 weather loss 0.0950 lr 1.28e-04 0.045s/step
+16:45:18 VAL step 92000: mean 0.25294 weather 0.2529
+16:45:27 step 92200 weather loss 0.0921 lr 1.27e-04 0.048s/step
+16:45:36 step 92400 weather loss 0.0944 lr 1.25e-04 0.045s/step
+16:45:45 step 92600 weather loss 0.0931 lr 1.23e-04 0.045s/step
+16:45:54 step 92800 weather loss 0.0920 lr 1.22e-04 0.044s/step
+16:46:03 step 93000 weather loss 0.0929 lr 1.20e-04 0.044s/step
+16:46:12 step 93200 weather loss 0.0963 lr 1.18e-04 0.045s/step
+16:46:21 step 93400 weather loss 0.0936 lr 1.16e-04 0.045s/step
+16:46:29 step 93600 weather loss 0.0932 lr 1.15e-04 0.044s/step
+16:46:38 step 93800 weather loss 0.0931 lr 1.13e-04 0.045s/step
+16:46:47 step 94000 weather loss 0.0951 lr 1.11e-04 0.045s/step
+16:46:56 step 94200 weather loss 0.0951 lr 1.10e-04 0.045s/step
+16:47:05 step 94400 weather loss 0.0945 lr 1.08e-04 0.045s/step
+16:47:14 step 94600 weather loss 0.0941 lr 1.07e-04 0.045s/step
+16:47:23 step 94800 weather loss 0.0912 lr 1.05e-04 0.044s/step
+16:47:32 step 95000 weather loss 0.0951 lr 1.03e-04 0.045s/step
+16:47:41 step 95200 weather loss 0.0954 lr 1.02e-04 0.045s/step
+16:47:50 step 95400 weather loss 0.0939 lr 1.00e-04 0.045s/step
+16:47:59 step 95600 weather loss 0.0922 lr 9.86e-05 0.045s/step
+16:48:08 step 95800 weather loss 0.0982 lr 9.70e-05 0.045s/step
+16:48:17 step 96000 weather loss 0.0923 lr 9.55e-05 0.045s/step
+16:48:18 VAL step 96000: mean 0.25191 weather 0.2519
+16:48:20   new best -> /content/drive/MyDrive/PWM-EARTH/runs/wxonly10m_best.pt
+16:48:29 step 96200 weather loss 0.0996 lr 9.40e-05 0.062s/step
+16:48:38 step 96400 weather loss 0.0944 lr 9.24e-05 0.045s/step
+16:48:47 step 96600 weather loss 0.0971 lr 9.09e-05 0.045s/step
+16:48:56 step 96800 weather loss 0.0899 lr 8.94e-05 0.045s/step
+16:49:05 step 97000 weather loss 0.0943 lr 8.79e-05 0.044s/step
+16:49:14 step 97200 weather loss 0.0947 lr 8.65e-05 0.045s/step
+16:49:23 step 97400 weather loss 0.0982 lr 8.50e-05 0.045s/step
+16:49:32 step 97600 weather loss 0.0926 lr 8.35e-05 0.044s/step
+16:49:41 step 97800 weather loss 0.0920 lr 8.21e-05 0.044s/step
+16:49:50 step 98000 weather loss 0.0953 lr 8.07e-05 0.045s/step
+16:49:59 step 98200 weather loss 0.0949 lr 7.92e-05 0.045s/step
+16:50:07 step 98400 weather loss 0.0934 lr 7.78e-05 0.044s/step
+16:50:16 step 98600 weather loss 0.0943 lr 7.64e-05 0.045s/step
+16:50:25 step 98800 weather loss 0.0941 lr 7.51e-05 0.045s/step
+16:50:34 step 99000 weather loss 0.0943 lr 7.37e-05 0.044s/step
+16:50:43 step 99200 weather loss 0.0945 lr 7.23e-05 0.045s/step
+16:50:52 step 99400 weather loss 0.0902 lr 7.10e-05 0.045s/step
+16:51:01 step 99600 weather loss 0.0917 lr 6.96e-05 0.044s/step
+16:51:10 step 99800 weather loss 0.0953 lr 6.83e-05 0.045s/step
+16:51:19 step 100000 weather loss 0.0960 lr 6.70e-05 0.045s/step
+16:51:19 VAL step 100000: mean 0.25169 weather 0.2517
+16:51:19   new best -> /content/drive/MyDrive/PWM-EARTH/runs/wxonly10m_best.pt
+16:51:29 step 100200 weather loss 0.0908 lr 6.57e-05 0.049s/step
+16:51:38 step 100400 weather loss 0.0908 lr 6.44e-05 0.046s/step
+16:51:47 step 100600 weather loss 0.0934 lr 6.31e-05 0.045s/step
+16:51:56 step 100800 weather loss 0.0928 lr 6.18e-05 0.045s/step
+16:52:04 step 101000 weather loss 0.0906 lr 6.06e-05 0.044s/step
+16:52:13 step 101200 weather loss 0.0954 lr 5.93e-05 0.045s/step
+16:52:22 step 101400 weather loss 0.0958 lr 5.81e-05 0.045s/step
+16:52:31 step 101600 weather loss 0.0945 lr 5.69e-05 0.045s/step
+16:52:40 step 101800 weather loss 0.0932 lr 5.57e-05 0.045s/step
+16:52:49 step 102000 weather loss 0.0935 lr 5.45e-05 0.045s/step
+16:52:58 step 102200 weather loss 0.0940 lr 5.33e-05 0.045s/step
+16:53:07 step 102400 weather loss 0.0935 lr 5.21e-05 0.044s/step
+16:53:16 step 102600 weather loss 0.0929 lr 5.10e-05 0.045s/step
+16:53:25 step 102800 weather loss 0.0915 lr 4.98e-05 0.045s/step
+16:53:34 step 103000 weather loss 0.0949 lr 4.87e-05 0.044s/step
+16:53:43 step 103200 weather loss 0.0957 lr 4.76e-05 0.045s/step
+16:53:52 step 103400 weather loss 0.0937 lr 4.65e-05 0.045s/step
+16:54:00 step 103600 weather loss 0.0928 lr 4.54e-05 0.044s/step
+16:54:09 step 103800 weather loss 0.0966 lr 4.43e-05 0.045s/step
+16:54:18 step 104000 weather loss 0.0955 lr 4.32e-05 0.045s/step
+16:54:19 VAL step 104000: mean 0.25130 weather 0.2513
+16:54:19   new best -> /content/drive/MyDrive/PWM-EARTH/runs/wxonly10m_best.pt
+16:54:28 step 104200 weather loss 0.0924 lr 4.22e-05 0.049s/step
+16:54:37 step 104400 weather loss 0.0935 lr 4.11e-05 0.046s/step
+16:54:46 step 104600 weather loss 0.0921 lr 4.01e-05 0.045s/step
+16:54:55 step 104800 weather loss 0.0931 lr 3.91e-05 0.045s/step
+16:55:04 step 105000 weather loss 0.0938 lr 3.81e-05 0.044s/step
+16:55:13 step 105200 weather loss 0.0945 lr 3.71e-05 0.045s/step
+16:55:22 step 105400 weather loss 0.0914 lr 3.61e-05 0.045s/step
+16:55:31 step 105600 weather loss 0.0928 lr 3.51e-05 0.044s/step
+16:55:40 step 105800 weather loss 0.0948 lr 3.42e-05 0.045s/step
+16:55:49 step 106000 weather loss 0.0941 lr 3.32e-05 0.045s/step
+16:55:58 step 106200 weather loss 0.0936 lr 3.23e-05 0.045s/step
+16:56:07 step 106400 weather loss 0.0907 lr 3.14e-05 0.044s/step
+16:56:15 step 106600 weather loss 0.0906 lr 3.05e-05 0.045s/step
+16:56:24 step 106800 weather loss 0.0951 lr 2.96e-05 0.045s/step
+16:56:33 step 107000 weather loss 0.0925 lr 2.87e-05 0.044s/step
+16:56:42 step 107200 weather loss 0.0956 lr 2.78e-05 0.045s/step
+16:56:51 step 107400 weather loss 0.0924 lr 2.70e-05 0.045s/step
+16:57:00 step 107600 weather loss 0.0942 lr 2.61e-05 0.044s/step
+16:57:09 step 107800 weather loss 0.0961 lr 2.53e-05 0.045s/step
+16:57:18 step 108000 weather loss 0.0944 lr 2.45e-05 0.045s/step
+16:57:18 VAL step 108000: mean 0.25111 weather 0.2511
+16:57:19   new best -> /content/drive/MyDrive/PWM-EARTH/runs/wxonly10m_best.pt
+16:57:28 step 108200 weather loss 0.0914 lr 2.37e-05 0.049s/step
+16:57:37 step 108400 weather loss 0.0903 lr 2.29e-05 0.046s/step
+16:57:46 step 108600 weather loss 0.0931 lr 2.21e-05 0.045s/step
+16:57:55 step 108800 weather loss 0.0921 lr 2.13e-05 0.045s/step
+16:58:04 step 109000 weather loss 0.0931 lr 2.06e-05 0.044s/step
+16:58:13 step 109200 weather loss 0.0960 lr 1.99e-05 0.045s/step
+16:58:22 step 109400 weather loss 0.0894 lr 1.91e-05 0.045s/step
+16:58:31 step 109600 weather loss 0.0926 lr 1.84e-05 0.045s/step
+16:58:39 step 109800 weather loss 0.0910 lr 1.77e-05 0.044s/step
+16:58:48 step 110000 weather loss 0.0950 lr 1.70e-05 0.045s/step
+16:58:57 step 110200 weather loss 0.0922 lr 1.64e-05 0.044s/step
+16:59:06 step 110400 weather loss 0.0923 lr 1.57e-05 0.045s/step
+16:59:15 step 110600 weather loss 0.0938 lr 1.51e-05 0.045s/step
+16:59:24 step 110800 weather loss 0.0945 lr 1.44e-05 0.045s/step
+16:59:33 step 111000 weather loss 0.0936 lr 1.38e-05 0.044s/step
+16:59:42 step 111200 weather loss 0.0967 lr 1.32e-05 0.045s/step
+16:59:51 step 111400 weather loss 0.0931 lr 1.26e-05 0.045s/step
+17:00:00 step 111600 weather loss 0.0915 lr 1.20e-05 0.044s/step
+17:00:09 step 111800 weather loss 0.0980 lr 1.15e-05 0.045s/step
+17:00:18 step 112000 weather loss 0.0946 lr 1.09e-05 0.045s/step
+17:00:18 VAL step 112000: mean 0.25097 weather 0.2510
+17:00:18   new best -> /content/drive/MyDrive/PWM-EARTH/runs/wxonly10m_best.pt
+17:00:27 step 112200 weather loss 0.0964 lr 1.04e-05 0.049s/step
+17:00:37 step 112400 weather loss 0.0963 lr 9.86e-06 0.046s/step
+17:00:46 step 112600 weather loss 0.0950 lr 9.35e-06 0.045s/step
+17:00:55 step 112800 weather loss 0.0913 lr 8.86e-06 0.045s/step
+17:01:03 step 113000 weather loss 0.0925 lr 8.37e-06 0.044s/step
+17:01:12 step 113200 weather loss 0.0951 lr 7.90e-06 0.044s/step
+17:01:21 step 113400 weather loss 0.0951 lr 7.45e-06 0.045s/step
+17:01:30 step 113600 weather loss 0.0930 lr 7.00e-06 0.044s/step
+17:01:39 step 113800 weather loss 0.0900 lr 6.57e-06 0.044s/step
+17:01:48 step 114000 weather loss 0.0933 lr 6.16e-06 0.045s/step
+17:01:57 step 114200 weather loss 0.0906 lr 5.75e-06 0.045s/step
+17:02:06 step 114400 weather loss 0.0930 lr 5.36e-06 0.044s/step
+17:02:15 step 114600 weather loss 0.0933 lr 4.99e-06 0.045s/step
+17:02:24 step 114800 weather loss 0.0947 lr 4.63e-06 0.045s/step
+17:02:33 step 115000 weather loss 0.0898 lr 4.28e-06 0.044s/step
+17:02:42 step 115200 weather loss 0.0911 lr 3.94e-06 0.045s/step
+17:02:51 step 115400 weather loss 0.0961 lr 3.62e-06 0.045s/step
+17:03:00 step 115600 weather loss 0.0903 lr 3.31e-06 0.044s/step
+17:03:08 step 115800 weather loss 0.0895 lr 3.02e-06 0.045s/step
+17:03:17 step 116000 weather loss 0.0942 lr 2.74e-06 0.045s/step
+17:03:18 VAL step 116000: mean 0.25077 weather 0.2508
+17:03:18   new best -> /content/drive/MyDrive/PWM-EARTH/runs/wxonly10m_best.pt
+17:03:27 step 116200 weather loss 0.0967 lr 2.47e-06 0.049s/step
+17:03:36 step 116400 weather loss 0.0891 lr 2.22e-06 0.046s/step
+17:03:45 step 116600 weather loss 0.0921 lr 1.98e-06 0.045s/step
+17:03:54 step 116800 weather loss 0.0948 lr 1.75e-06 0.045s/step
+17:04:03 step 117000 weather loss 0.0943 lr 1.54e-06 0.044s/step
+17:04:12 step 117200 weather loss 0.0921 lr 1.34e-06 0.044s/step
+17:04:21 step 117400 weather loss 0.0913 lr 1.16e-06 0.045s/step
+17:04:30 step 117600 weather loss 0.0936 lr 9.87e-07 0.044s/step
+17:04:39 step 117800 weather loss 0.0935 lr 8.29e-07 0.045s/step
+17:04:48 step 118000 weather loss 0.0940 lr 6.85e-07 0.045s/step
+17:04:57 step 118200 weather loss 0.0941 lr 5.55e-07 0.044s/step
+17:05:05 step 118400 weather loss 0.0898 lr 4.39e-07 0.044s/step
+17:05:14 step 118600 weather loss 0.0934 lr 3.36e-07 0.045s/step
+17:05:23 step 118800 weather loss 0.0937 lr 2.47e-07 0.045s/step
+17:05:32 step 119000 weather loss 0.0937 lr 1.71e-07 0.044s/step
+17:05:41 step 119200 weather loss 0.0966 lr 1.10e-07 0.045s/step
+17:05:50 step 119400 weather loss 0.0926 lr 6.17e-08 0.045s/step
+17:05:59 step 119600 weather loss 0.0957 lr 2.74e-08 0.044s/step
+17:06:08 step 119800 weather loss 0.0929 lr 6.85e-09 0.045s/step
+17:06:17 step 120000 weather loss 0.0940 lr 0.00e+00 0.045s/step
+17:06:17 VAL step 120000: mean 0.25080 weather 0.2508
+17:06:18 done: best mean validation error 0.25077; checkpoint /content/drive/MyDrive/PWM-EARTH/runs/wxonly10m_best.pt
+done: /content/drive/MyDrive/PWM-EARTH/runs/earth10m_best.pt and /content/drive/MyDrive/PWM-EARTH/runs/wxonly10m_best.pt

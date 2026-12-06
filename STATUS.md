@@ -1,0 +1,46 @@
+# ParadoxAI Lab — what has been built (status at 7 December 2026, 00:00 IST)
+
+Every number here is copied from a result file in this repository; every rule was committed before the run it
+governs. Losses are listed with wins. No "best in the world" claim is made anywhere.
+
+## 1. Models
+
+| Model | Parameters | What it does | Result | Where |
+|---|---|---|---|---|
+| **Atlas-100M** | 98,599,994 | 24 h station forecasts of weather, PM2.5 and road traffic from one shared core | **Weather WIN 100/100** against ten zero-shot opponents; air quality WIN against 7 of 9 foundation models; traffic a clear loss against specialists | [`atlas/m100/RESULTS.md`](atlas/m100/RESULTS.md) · [HF](https://huggingface.co/PARADOXAIlabs/atlas-100m) |
+| **Atlas-WX Stage 2** | 10,932,172 | Station weather 1–7 days at 8,791 stations; reads issued IFS, GFS, AIFS forecasts | **2025 test: 739 WIN, 40 TIE, 21 LOSS** of 810 (losses: sea-level pressure, India 6 h rain, one dew-point cell) | [`atlas/wx/results/TEST_2025.md`](atlas/wx/results/TEST_2025.md) · [HF](https://huggingface.co/PARADOXAIlabs/atlas-wx) |
+| **Atlas-Earth-10M** (flagship) | 9,889,808 | One model of seven Earth elements: weather, air, ocean, sea level, sunlight and soil, rivers, slow climate indices; no NWP input | **2025 test: 155 WIN, 33 TIE, 48 LOSS** of 236; wins every tested opponent on India next-day PM2.5, NO₂, O₃ (near zero-shot) and US soil; loses weather to bias-corrected NWP, waves to GFS-Wave and WAM | [`atlas/earth/results/SUMMARY.md`](atlas/earth/results/SUMMARY.md) |
+| Weather-only control | 9,989,650 | Same design, weather only (prediction E-10) | 2024 weather validation 0.25077 vs Atlas-Earth 0.25876: joint training costs weather **3.19%** (E-10 failed, limit 3%) | [`atlas/earth/results/train_wxonly10m.log`](atlas/earth/results/train_wxonly10m.log) |
+
+All 68 models: [`MODELS_ALL.md`](MODELS_ALL.md).
+
+## 2. Atlas-Earth-10M in detail
+
+- **Pre-registration** [`atlas/PREREG_EARTH.md`](atlas/PREREG_EARTH.md) (4 Dec 2026, before any download) with five
+  dated addenda (Indian air joining and qualification, scaling fix and restart, resume, the fresh scored run on Colab Pro+).
+- **Data release `earth-data-v1`** (GitHub, SHA-256 checked): 8,791 weather stations, 1,281 air monitors (481 in
+  India), 376 ocean buoys, 204 tide gauges, 8,615 river gauges, 155 USCRN stations, 7 slow climate indices.
+- **Opponent release `earth-opponents-v1`**: CAMS, ECMWF WAM, GFS-Wave, GFS radiation and soil for 2025.
+- **Predictions:** 6 held (E-1, E-3, E-4, E-6, E-8, E-9), 2 failed (E-5 waves, E-10 joint training), 1 not tested
+  (E-7, National Water Model), 1 indicative (E-2).
+- **Not tested yet:** Atlas-WX Stage 2 in the same pass, Google DeepMind FGN2, NVIDIA FourCastNet v2, Microsoft
+  Aurora 1.0, STOFS, National Water Model, GloFAS, IRI ENSO plume.
+- **Figures:** [`atlas/earth/results/figs/`](atlas/earth/results/figs/).
+
+![Atlas-Earth-10M 2025 results by element](atlas/earth/results/figs/earth_2025_by_element.png)
+
+## 3. Live test (Atlas-WX, 90 days)
+
+Forecasts committed publicly **before** their weather happens, on branch `wx-live-log` by the `wx-live` workflow:
+**8 forecasts** so far (3 Dec 00 UTC → 6 Dec 12 UTC). Scoring rules for the 90 days are written before any scoring.
+
+## 4. Open items
+
+| Item | Who |
+|---|---|
+| Publish Atlas-Earth-10M to Hugging Face (`PARADOXAIlabs/atlas-earth-10m`): card and script ready (`atlas/earth/publish_hf_earth.py`, notebook cell D); needs the Colab secret HF_TOKEN granted to the notebook | Lab owner's click, then automatic |
+| FGN2 (WeatherNext 2) data request form | Lab owner |
+| GitHub releases `atlas-wx-test2025`, `atlas-wx-stage1` from `releases/*.md` | Lab owner |
+| FourCastNet v2 and Aurora 2025 runs (Colab) | Lab |
+| AtlasWeb integration of the India forecasts (preview first, deploy only on approval) | Lab |
+| Live-test scoring script for the 90-day Atlas-WX test | Lab, before scoring |

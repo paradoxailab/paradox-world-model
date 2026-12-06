@@ -3,7 +3,7 @@
 The single scoring run of [`PREREG_EARTH.md`](../../PREREG_EARTH.md) step 4, on the checkpoint chosen on 2024
 validation (step 116,000 of 120,000; 9,889,808 parameters; trained from scratch, no NWP input, seed 800, Colab T4,
 addendum 5). Every family and opponent is in [`RESULTS.md`](RESULTS.md) and [`results.json`](results.json); this page
-only summarises them. Logs: [`train_earth10m.log`](train_earth10m.log), [`score_2025.log`](score_2025.log).
+only summarises them. Logs: [`train_earth10m.log`](train_earth10m.log), [`score_2025.log`](score_2025.log), weather-only control [`train_wxonly10m.log`](train_wxonly10m.log).
 
 **Headline: 155 WIN · 33 TIE · 48 LOSS across 236 comparisons. India next-day air quality (PM2.5, NO₂, O₃) beats
 CAMS raw and bias-corrected, near zero-shot. Weather loses to bias-corrected NWP; waves lose to GFS-Wave and ECMWF WAM.**
@@ -68,7 +68,7 @@ Ocean buoys: none of the qualifying buoys is in Indian waters, so ocean is score
 | E-7 | Rivers days 1–3: WIN against the National Water Model | 0.30 | **not tested** (NWM not fetched) |
 | E-8 | Sunlight day 1: WIN against raw GFS DSWRF | 0.55 | **held** (loses to bias-corrected GFS) |
 | E-9 | Niño 3.4 months 1–3: TIE or LOSS against damped persistence | 0.70 | **held** (TIE) |
-| E-10 | Joint training within 3% of weather-only on 2024 weather validation | 0.50 | **pending**: the weather-only run stopped at step ~91,800 of 120,000 when its runtime ended; Atlas-Earth 0.2588 vs weather-only best so far 0.2521 (2.7% worse); scored when that run finishes |
+| E-10 | Joint training within 3% of weather-only on 2024 weather validation | 0.50 | **failed, narrowly**: Atlas-Earth-10M weather validation 0.25876 (step 116,000) vs weather-only 0.25077 (step 116,000, same design, size class 9,989,650, seed and schedule) — joint training is **3.19% worse** on weather (limit 3%). The weather-only run was resumed once from its step-88,000 checkpoint on an L4 after its runtime ended ([`train_wxonly10m.log`](train_wxonly10m.log)) |
 
 ## Not tested
 

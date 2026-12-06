@@ -78,7 +78,7 @@ Microsoft Aurora 1.0, NOAA STOFS (sea level), the National Water Model and GloFA
 | E-7 | Rivers: WIN against the National Water Model | 0.30 | not tested |
 | E-8 | Sunlight day 1: WIN against raw GFS | 0.55 | **held** |
 | E-9 | Niño 3.4 months 1–3: TIE or LOSS against damped persistence | 0.70 | **held** |
-| E-10 | Joint training within 3% of a weather-only run | 0.50 | pending (weather-only run not finished) |
+| E-10 | Joint training within 3% of a weather-only run | 0.50 | **failed, narrowly** (3.19% worse on 2024 weather validation: 0.25876 vs 0.25077) |
 
 ## What is in this repository
 

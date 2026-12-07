@@ -1,47 +1,52 @@
 %% Threshold paper for ICML 2027 (anonymous draft). Layout approximates ICML (two columns, 10 pt Times); move to the
 %% official icml2027.sty when it is released. Numbers: atlas/THRESHOLD_FUNCTIONS.md, atlas/wx/results/, atlas/earth/results/.
 %% Daily numbers come from live.tex (update_numbers.py). Build: python figs5.py; python update_numbers.py; latexmk -pdf main.tex
-\documentclass[10pt,twocolumn]{article}
-\usepackage[letterpaper,margin=0.75in,columnsep=0.25in]{geometry}
-\usepackage{times}
-\usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb}
-\usepackage{booktabs}
+%% Threshold paper for ICML 2027 (anonymous submission), in the official ICML style (icml2026.sty, the latest
+%% released; switch to icml2027.sty when ICML publishes it). Numbers: atlas/THRESHOLD_FUNCTIONS.md, atlas/wx/results/,
+%% atlas/earth/results/. Daily numbers come from live.tex (update_numbers.py).
+%% Build: python figs5.py; python update_numbers.py; latexmk -pdf main.tex
+\documentclass{article}
+\usepackage{microtype}
 \usepackage{graphicx}
-\usepackage{natbib}
-\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+\usepackage{icml2026}
+\usepackage{amsmath}
+\usepackage{amssymb}
 \usepackage{xspace}
-\usepackage{caption}
-\captionsetup{font=small}
-\setcitestyle{authoryear,round}
 \input{live}
 \newcommand{\atlas}{Atlas\xspace}
 
-\title{\vspace{-0.5em}\Large\bf Where the Information Comes From: Pre-Registered Data, Size and Input\\
-Thresholds for Station World Models}
-\author{Anonymous Authors\\ \small Paper under double-blind review}
-\date{}
+\icmltitlerunning{Where the Information Comes From: Thresholds for Station World Models}
 
 \begin{document}
-\maketitle
+
+\twocolumn[
+  \icmltitle{Where the Information Comes From: Pre-Registered Data, Size and Input\\
+    Thresholds for Station World Models}
+  \begin{icmlauthorlist}
+    \icmlauthor{Aditya Kumar}{plab}
+    \icmlauthor{Anupam Singh}{plab}
+  \end{icmlauthorlist}
+  \icmlaffiliation{plab}{ParadoxAI Lab, India}
+  \icmlcorrespondingauthor{Aditya Kumar}{contact.paradoxailab@gmail.com}
+  \icmlkeywords{scaling laws, data efficiency, weather forecasting, air quality, world models, pre-registration}
+  \vskip 0.3in
+]
+\printAffiliationsAndNotice{}
 
 \begin{abstract}
-How much does a learned model of a physical system need to know before it forecasts well, and where should that
-information come from: more observations, more parameters, or other systems' forecasts read as inputs? We answer this
-for station-level weather and air-quality forecasting with a series of \emph{pre-registered} experiments in which every
-rule, held-out test and prediction was committed before the runs it governs, and every failed test is reported. Five
-findings hold across damped-oscillator simulators, Indian air-quality stations, the 5,672 stations of WEATHER-5K and
-8,791 global GHCNh stations. (i) Error falls smoothly with data; we find no critical threshold, only a point on a curve
-set by the error one asks for. (ii) At 1M parameters a floor-plus-power-law data threshold, fitted on the four
-smallest data shares, predicts the three largest within 3\% (pre-registered rule: verified); the model comes within 5\%
-of its own floor with about 4.7M station-days. (iii) Size pays only once data is there: with all of WEATHER-5K a 10M
-model beats a 1M model by 3.6\% (seed spread 0.08--0.15\%), with a quarter of it 10M is no better than 3M; a single
-size--data law failed its pre-registered test against a nearest-cell baseline, so we extrapolate nothing. (iv) Adding
-\emph{information} beats adding parameters: at a fixed 10M parameters, reading the issued ECMWF and NOAA forecasts wins
-739 of 810 pre-registered comparisons on the 2025 test year, while models grown to 28M--252M were worse on validation.
-(v) Sharing a fixed budget across tasks has a measurable price: one 9.9M model of seven Earth elements is 3.19\% worse
-on weather than a weather-only model of the same size. All code, data releases, checkpoints and the failed predictions
-are public.
+How much information does a learned model of a physical system need, and should it come from more observations, more
+parameters, or other systems' forecasts read as inputs? We answer this for station-level weather and air-quality
+forecasting with experiments whose rules, held-out tests and predictions were committed before the runs, reporting every
+failed test. Error falls smoothly with data, and at 1M parameters a floor-plus-power-law data threshold fitted on small
+data shares predicts the largest shares of WEATHER-5K within 3\% (verified; within 5\% of its floor at about 4.7M
+station-days). Size pays only once data is there: with all data 10M beats 1M by 3.6\% (seed spread $\le$0.15\%), with a
+quarter it does not, and a single size--data law failed its pre-registered test, so we extrapolate nothing. At a fixed
+10M parameters, reading issued ECMWF and NOAA forecasts wins 739 of 810 pre-registered comparisons on a held-out year
+at 8,791 stations, while models grown to 252M were worse, and sharing one budget across seven Earth-system tasks costs
+weather 3.19\%.
 \end{abstract}
 
 \section{Introduction}
@@ -233,6 +238,12 @@ forecasts, read as inputs, are worth more than an order of magnitude in paramete
 regions or tasks has a value and a price that can each be measured. Every rule, including those that rejected our own
 laws, was written before the result.
 
-\bibliographystyle{plainnat}
+\section*{Impact Statement}
+This paper studies how much data, model size and input information station forecasting models need. Better and
+cheaper local forecasts of weather and air quality can support public-health warnings, agriculture and disaster
+preparedness, particularly in data-poor regions; the main risk is over-trust in a model outside the conditions it was
+tested on, which is why every test, including the failed ones, is pre-registered and published with its limits.
+
 \bibliography{refs}
+\bibliographystyle{icml2026}
 \end{document}

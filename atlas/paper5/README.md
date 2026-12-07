@@ -9,4 +9,4 @@ Draft built from the committed results only: `atlas/THRESHOLD_FUNCTIONS.md`, `at
   2026 totals once `atlas/earth/results_v2/results.json` exists). Never edited by hand.
 - Build: `python figs5.py && python update_numbers.py && latexmk -pdf main.tex` → `main.pdf`.
 
-Layout approximates ICML (two columns, Times); move to the official `icml2027.sty` when it is released.
+Layout: the official ICML style (`icml2026.sty` / `icml2026.bst`, the latest released; anonymous submission mode with line numbers). Switch to `icml2027.sty` when ICML publishes it.

@@ -7,44 +7,42 @@
 
 \bibitem[Ansari et~al.(2024)Ansari, Stella, Turkmen, Zhang, Mercado, Shen,
   Shchur, Rangapuram, Pineda~Arango, Kapoor, et~al.]{ansari2024chronos}
-Abdul~Fatir Ansari, Lorenzo Stella, Caner Turkmen, Xiyuan Zhang, Pedro Mercado,
-  Huibin Shen, Oleksandr Shchur, Syama~Sundar Rangapuram, Sebastian
-  Pineda~Arango, Shubham Kapoor, et~al.
+Ansari, A.~F., Stella, L., Turkmen, C., Zhang, X., Mercado, P., Shen, H.,
+  Shchur, O., Rangapuram, S.~S., Pineda~Arango, S., Kapoor, S., et~al.
 \newblock Chronos: Learning the language of time series.
 \newblock \emph{Transactions on Machine Learning Research}, 2024.
 
 \bibitem[Bi et~al.(2023)Bi, Xie, Zhang, Chen, Gu, and Tian]{bi2023pangu}
-Kaifeng Bi, Lingxi Xie, Hengheng Zhang, Xin Chen, Xiaotao Gu, and Qi~Tian.
+Bi, K., Xie, L., Zhang, H., Chen, X., Gu, X., and Tian, Q.
 \newblock Accurate medium-range global weather forecasting with {3D} neural
   networks.
 \newblock \emph{Nature}, 619:\penalty0 533--538, 2023.
 
 \bibitem[Bodnar et~al.(2025)Bodnar, Bruinsma, Lucic, Stanley, Allen,
   Brandstetter, Garvan, Riechert, Weyn, Dong, et~al.]{bodnar2025aurora}
-Cristian Bodnar, Wessel~P. Bruinsma, Ana Lucic, Megan Stanley, Anna Allen,
-  Johannes Brandstetter, Patrick Garvan, Maik Riechert, Jonathan~A. Weyn, Haiyu
-  Dong, et~al.
+Bodnar, C., Bruinsma, W.~P., Lucic, A., Stanley, M., Allen, A., Brandstetter,
+  J., Garvan, P., Riechert, M., Weyn, J.~A., Dong, H., et~al.
 \newblock A foundation model for the {Earth} system.
 \newblock \emph{Nature}, 641:\penalty0 1180--1187, 2025.
 
 \bibitem[Caruana(1997)]{caruana1997multitask}
-Rich Caruana.
+Caruana, R.
 \newblock Multitask learning.
 \newblock \emph{Machine Learning}, 28:\penalty0 41--75, 1997.
 
 \bibitem[Das et~al.(2024)Das, Kong, Sen, and Zhou]{das2024timesfm}
-Abhimanyu Das, Weihao Kong, Rajat Sen, and Yichen Zhou.
+Das, A., Kong, W., Sen, R., and Zhou, Y.
 \newblock A decoder-only foundation model for time-series forecasting.
 \newblock In \emph{International Conference on Machine Learning (ICML)}, 2024.
 
-\bibitem[Diebold and Mariano(1995)]{diebold1995dm}
-Francis~X. Diebold and Roberto~S. Mariano.
+\bibitem[Diebold \& Mariano(1995)Diebold and Mariano]{diebold1995dm}
+Diebold, F.~X. and Mariano, R.~S.
 \newblock Comparing predictive accuracy.
 \newblock \emph{Journal of Business \& Economic Statistics}, 13\penalty0
   (3):\penalty0 253--263, 1995.
 
 \bibitem[Han et~al.(2026)Han, Guo, Chen, Xu, and Bai]{han2026weather5k}
-Tao Han, Song Guo, Zhenghao Chen, Wanghan Xu, and Lei Bai.
+Han, T., Guo, S., Chen, Z., Xu, W., and Bai, L.
 \newblock Benchmarking physics-informed time-series models for operational
   global station weather forecasting.
 \newblock In \emph{International Conference on Machine Learning (ICML)}, 2026.
@@ -54,70 +52,70 @@ Tao Han, Song Guo, Zhenghao Chen, Wanghan Xu, and Lei Bai.
 
 \bibitem[Hernandez et~al.(2021)Hernandez, Kaplan, Henighan, and
   McCandlish]{hernandez2021scaling}
-Danny Hernandez, Jared Kaplan, Tom Henighan, and Sam McCandlish.
+Hernandez, D., Kaplan, J., Henighan, T., and McCandlish, S.
 \newblock Scaling laws for transfer.
 \newblock \emph{arXiv preprint arXiv:2102.01293}, 2021.
 
 \bibitem[Hestness et~al.(2017)Hestness, Narang, Ardalani, Diamos, Jun,
   Kianinejad, Patwary, Yang, and Zhou]{hestness2017deep}
-Joel Hestness, Sharan Narang, Newsha Ardalani, Gregory Diamos, Heewoo Jun,
-  Hassan Kianinejad, Md. Mostofa~Ali Patwary, Yang Yang, and Yanqi Zhou.
+Hestness, J., Narang, S., Ardalani, N., Diamos, G., Jun, H., Kianinejad, H.,
+  Patwary, M. M.~A., Yang, Y., and Zhou, Y.
 \newblock Deep learning scaling is predictable, empirically.
 \newblock \emph{arXiv preprint arXiv:1712.00409}, 2017.
 
 \bibitem[Hoffmann et~al.(2022)Hoffmann, Borgeaud, Mensch,
   et~al.]{hoffmann2022chinchilla}
-Jordan Hoffmann, Sebastian Borgeaud, Arthur Mensch, et~al.
+Hoffmann, J., Borgeaud, S., Mensch, A., et~al.
 \newblock Training compute-optimal large language models.
 \newblock In \emph{Advances in Neural Information Processing Systems
   (NeurIPS)}, 2022.
 
 \bibitem[Holm(1979)]{holm1979}
-Sture Holm.
+Holm, S.
 \newblock A simple sequentially rejective multiple test procedure.
 \newblock \emph{Scandinavian Journal of Statistics}, 6\penalty0 (2):\penalty0
   65--70, 1979.
 
 \bibitem[Inness et~al.(2019)Inness, Ades, Agust{\'\i}-Panareda,
   et~al.]{inness2019cams}
-Antje Inness, Melanie Ades, Anna Agust{\'\i}-Panareda, et~al.
+Inness, A., Ades, M., Agust{\'\i}-Panareda, A., et~al.
 \newblock The {CAMS} reanalysis of atmospheric composition.
 \newblock \emph{Atmospheric Chemistry and Physics}, 19:\penalty0 3515--3556,
   2019.
 
 \bibitem[Kaplan et~al.(2020)Kaplan, McCandlish, Henighan, Brown, Chess, Child,
   Gray, Radford, Wu, and Amodei]{kaplan2020scaling}
-Jared Kaplan, Sam McCandlish, Tom Henighan, Tom~B. Brown, Benjamin Chess, Rewon
-  Child, Scott Gray, Alec Radford, Jeffrey Wu, and Dario Amodei.
+Kaplan, J., McCandlish, S., Henighan, T., Brown, T.~B., Chess, B., Child, R.,
+  Gray, S., Radford, A., Wu, J., and Amodei, D.
 \newblock Scaling laws for neural language models.
 \newblock \emph{arXiv preprint arXiv:2001.08361}, 2020.
 
 \bibitem[K{\"u}nsch(1989)]{kunsch1989bootstrap}
-Hans~R. K{\"u}nsch.
+K{\"u}nsch, H.~R.
 \newblock The jackknife and the bootstrap for general stationary observations.
 \newblock \emph{Annals of Statistics}, 17\penalty0 (3):\penalty0 1217--1241,
   1989.
 
 \bibitem[Lam et~al.(2023)Lam, Sanchez-Gonzalez, Willson,
   et~al.]{lam2023graphcast}
-Remi Lam, Alvaro Sanchez-Gonzalez, Matthew Willson, et~al.
+Lam, R., Sanchez-Gonzalez, A., Willson, M., et~al.
 \newblock Learning skillful medium-range global weather forecasting.
 \newblock \emph{Science}, 382:\penalty0 1416--1421, 2023.
 
 \bibitem[Lang et~al.(2024)Lang, Alexe, Chantry, et~al.]{lang2024aifs}
-Simon Lang, Mihai Alexe, Matthew Chantry, et~al.
+Lang, S., Alexe, M., Chantry, M., et~al.
 \newblock {AIFS} -- {ECMWF}'s data-driven forecasting system.
 \newblock \emph{arXiv preprint arXiv:2406.01465}, 2024.
 
-\bibitem[Newey and West(1987)]{newey1987hac}
-Whitney~K. Newey and Kenneth~D. West.
+\bibitem[Newey \& West(1987)Newey and West]{newey1987hac}
+Newey, W.~K. and West, K.~D.
 \newblock A simple, positive semi-definite, heteroskedasticity and
   autocorrelation consistent covariance matrix.
 \newblock \emph{Econometrica}, 55\penalty0 (3):\penalty0 703--708, 1987.
 
 \bibitem[Nosek et~al.(2018)Nosek, Ebersole, DeHaven, and
   Mellor]{nosek2018prereg}
-Brian~A. Nosek, Charles~R. Ebersole, Alexander~C. DeHaven, and David~T. Mellor.
+Nosek, B.~A., Ebersole, C.~R., DeHaven, A.~C., and Mellor, D.~T.
 \newblock The preregistration revolution.
 \newblock \emph{Proceedings of the National Academy of Sciences}, 115\penalty0
   (11):\penalty0 2600--2606, 2018.
@@ -125,10 +123,9 @@ Brian~A. Nosek, Charles~R. Ebersole, Alexander~C. DeHaven, and David~T. Mellor.
 \bibitem[Pathak et~al.(2022)Pathak, Subramanian, Harrington, Raja,
   Chattopadhyay, Mardani, Kurth, Hall, Li, Azizzadenesheli, Hassanzadeh,
   Kashinath, and Anandkumar]{pathak2022fourcastnet}
-Jaideep Pathak, Shashank Subramanian, Peter Harrington, Sanjeev Raja, Ashesh
-  Chattopadhyay, Morteza Mardani, Thorsten Kurth, David Hall, Zongyi Li, Kamyar
-  Azizzadenesheli, Pedram Hassanzadeh, Karthik Kashinath, and Animashree
-  Anandkumar.
+Pathak, J., Subramanian, S., Harrington, P., Raja, S., Chattopadhyay, A.,
+  Mardani, M., Kurth, T., Hall, D., Li, Z., Azizzadenesheli, K., Hassanzadeh,
+  P., Kashinath, K., and Anandkumar, A.
 \newblock {FourCastNet}: A global data-driven high-resolution weather model
   using adaptive {Fourier} neural operators.
 \newblock \emph{arXiv preprint arXiv:2202.11214}, 2022.
@@ -136,9 +133,9 @@ Jaideep Pathak, Shashank Subramanian, Peter Harrington, Sanjeev Raja, Ashesh
 \bibitem[Price et~al.(2025)Price, Sanchez-Gonzalez, Alet, Andersson, El-Kadi,
   Masters, Ewalds, Stott, Mohamed, Battaglia, Lam, and
   Willson]{price2025gencast}
-Ilan Price, Alvaro Sanchez-Gonzalez, Ferran Alet, Tom~R. Andersson, Andrew
-  El-Kadi, Dominic Masters, Timo Ewalds, Jacklynn Stott, Shakir Mohamed, Peter
-  Battaglia, Remi Lam, and Matthew Willson.
+Price, I., Sanchez-Gonzalez, A., Alet, F., Andersson, T.~R., El-Kadi, A.,
+  Masters, D., Ewalds, T., Stott, J., Mohamed, S., Battaglia, P., Lam, R., and
+  Willson, M.
 \newblock Probabilistic weather forecasting with machine learning.
 \newblock \emph{Nature}, 637:\penalty0 84--90, 2025.
 

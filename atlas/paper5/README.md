@@ -1,6 +1,6 @@
 # Threshold paper (ICML 2027 draft, anonymous)
 
-**Where the Information Comes From: Pre-Registered Data, Size and Input Thresholds for Station World Models.**
+**Beyond Scaling: Data, Size and Input Thresholds for Station World Models, Tested Before the Results.**
 Draft built from the committed results only: `atlas/THRESHOLD_FUNCTIONS.md`, `atlas/wx/results/` (Stage 1, 2025 test),
 `atlas/earth/results/` (Atlas-Earth-10M), and the live test on branch `wx-live-log`.
 

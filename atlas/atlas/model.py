@@ -72,7 +72,7 @@ class GeoAttention(nn.Module):
 class Atlas(nn.Module):
     def __init__(self, d=64, L=16, H=16, C=1, U=1, enc_depth=2, dyn_depth=2, lat_steps=4, heads=4,
                  spatial=False, geo_dim=3, lo=None, hi=None, conserve=False, dt=1.0, sysid=False, K=1, lags=2, gate=False, fill="rec",
-                 static=0, id_ch=None, phys_dec=False, nbr_mask=False, sp_gate=False, drop=0.0, mlp=2):
+                 static=0, id_ch=None, phys_dec=False, nbr_mask=False, sp_gate=False, drop=0.0, mlp=2, guide=0, grank=32):
         super().__init__()
         assert H % lat_steps == 0
         self.cfg = dict(d=d, L=L, H=H, C=C, U=U, enc_depth=enc_depth, dyn_depth=dyn_depth, lat_steps=lat_steps,
@@ -90,6 +90,11 @@ class Atlas(nn.Module):
         if mlp != 2:                                          # Atlas-5K 25M: hidden width of each block = mlp x d (only
             self.cfg["mlp"] = int(mlp)                        # added when not 2, so earlier checkpoints keep their cfg)
         self.L, self.H, self.C, self.U, self.S, self.k = L, H, C, U, lat_steps, H // lat_steps
+        self.guide = int(guide)
+        if self.guide:                                        # Atlas-Earth-10M-H: guidance channels (issued forecasts of
+            self.cfg["guide"], self.cfg["grank"] = self.guide, int(grank)   # other systems per forecast hour), only when on
+            self.gemb = nn.Sequential(nn.Linear(self.k * self.guide, grank), nn.Linear(grank, d))   # linear, rank grank
+            nn.init.zeros_(self.gemb[1].weight); nn.init.zeros_(self.gemb[1].bias)   # starts at zero: function-preserving
         self.lo, self.hi, self.conserve, self.dt = lo, hi, conserve, dt
         if isinstance(lo, (list, tuple)):                     # one lower bound per variable (-inf = none)
             self.register_buffer("lo_t", torch.tensor(lo, dtype=torch.float32)[:, None], persistent=False)
@@ -130,7 +135,7 @@ class Atlas(nn.Module):
     def n_params(self):
         return sum(p.numel() for p in self.parameters() if p.requires_grad)
 
-    def forward(self, yc, mc, uc, uf, geo=None, basis=None, static=None):
+    def forward(self, yc, mc, uc, uf, geo=None, basis=None, static=None, gf=None):
         """yc, mc: [B, N, L, C] values and observed flags (hidden values must be zeroed by the caller);
         uc [B, N, L, U], uf [B, N, H, U] forcing; geo [N, N, geo_dim]; basis [K, N, N] (sysid only).
         Returns quantiles [B, N, H, C, 3], the reconstruction of the context [B, N, L, C], and a dict of extras."""
@@ -190,6 +195,8 @@ class Atlas(nn.Module):
         outs = []
         for s in range(self.S):
             z = z + self.uemb(uf[:, :, s * self.k:(s + 1) * self.k].flatten(2))
+            if self.guide and gf is not None:                 # gf [B, N, H, guide]
+                z = z + self.gemb(gf[:, :, s * self.k:(s + 1) * self.k].flatten(2))
             for b in self.dyn:
                 z = b(z)
                 if self.drop:

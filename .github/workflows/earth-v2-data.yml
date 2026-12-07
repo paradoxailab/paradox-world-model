@@ -1,0 +1,163 @@
+# Atlas-Earth-10M-H (atlas/PREREG_EARTH_V2.md §2, step 2). Manual trigger.
+#   obs:   2026 observations for the sites frozen in earth-data-v1            -> release earth-data-v2
+#   nwp:   IFS, GFS, AIFS 00 UTC runs, leads 0-24 h, 2026-01..2026-11, at the 8,791 weather stations
+#   gfs:   GFS-Wave and GFS land at the buoys / USCRN sites, 2024-02..2024-12 and 2026-01..2026-11 (2025: earth-opponents-v1)
+#   om:    CAMS (Indian monitors) and ECMWF WAM (buoys), 2026-01..2026-11      -> release earth-guidance-v2
+name: earth-v2-data
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "obs, nwp, gfs, om, or all"
+        default: "all"
+permissions:
+  contents: write
+jobs:
+  obs:
+    if: inputs.only == 'all' || inputs.only == 'obs'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        what: [ocean, sealevel, rivers, uscrn, air, air-india, weather]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --quiet numpy pandas pyarrow
+      - name: Frozen sites (earth-data-v1)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release download earth-data-v1 -p '*.npz' -D earth-data-v1 -R ${{ github.repository }}
+      - run: python -u atlas/earth/fetch_earth_2026.py ${{ matrix.what }} --v1 earth-data-v1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v2obs-${{ matrix.what }}
+          path: earth_out_2026/
+          if-no-files-found: ignore
+  nwp:
+    if: inputs.only == 'all' || inputs.only == 'nwp'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        system: [ifs, gfs, aifs]
+        month: ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --quiet numpy eccodes
+      - run: |
+          s=${{ matrix.month }}-01
+          e=$(python -c "import datetime as d; x=d.date.fromisoformat('$s'); print(d.date(x.year+(x.month==12), x.month%12+1, 1))")
+          python -u atlas/wx/fetch_nwp_runs.py --stations atlas/wx/live/stations.json --out nwp_out --system ${{ matrix.system }} \
+                 --start $s --end $e --hours 0 --max-lead 24 --workers 8
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v2nwp-${{ matrix.system }}-${{ matrix.month }}
+          path: nwp_out/
+          if-no-files-found: ignore
+  gfs:
+    if: inputs.only == 'all' || inputs.only == 'gfs'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        kind: [gfswave, gfsland]
+        month: ["2024-02", "2024-03", "2024-04", "2024-05", "2024-06", "2024-07", "2024-08", "2024-09", "2024-10", "2024-11", "2024-12",
+                "2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --quiet numpy eccodes
+      - name: Sites (earth-data-v1)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release download earth-data-v1 -p ocean.npz -p uscrn.npz -D sites -R ${{ github.repository }}
+      - run: |
+          f=sites/ocean.npz; [ "${{ matrix.kind }}" = gfsland ] && f=sites/uscrn.npz
+          python -u atlas/earth/opponents_earth.py ${{ matrix.kind }} --month ${{ matrix.month }} --sites $f
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v2gfs-${{ matrix.kind }}-${{ matrix.month }}
+          path: opp_out/
+          if-no-files-found: ignore
+  om:
+    if: inputs.only == 'all' || inputs.only == 'om'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        what: [om-cams, om-wam]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --quiet numpy eccodes
+      - name: Sites (earth-data-v1)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release download earth-data-v1 -p 'air_in_*.npz' -p ocean.npz -D sites -R ${{ github.repository }}
+      - run: |
+          if [ "${{ matrix.what }}" = om-cams ]; then s="sites/air_in_*.npz"; else s="sites/ocean.npz"; fi
+          python -u atlas/earth/opponents_earth.py ${{ matrix.what }} --sites $s --year 2026 --end 2026-11-30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v2om-${{ matrix.what }}
+          path: opp_out/
+          if-no-files-found: ignore
+  publish:
+    needs: [obs, nwp, gfs, om]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: v2obs-*
+          path: obs
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: v2nwp-*
+          path: nwp
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: v2[go][fm]*
+          path: guide
+          merge-multiple: true
+      - name: Releases earth-data-v2 and earth-guidance-v2
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          R=${{ github.repository }}
+          find obs nwp guide -type f | sort | head -200
+          mkdir -p g && find nwp -name '*.npz' -exec cp {} g/ \; && find guide -type f -exec cp {} g/ \;
+          if ls obs/* >/dev/null 2>&1; then
+            gh release view earth-data-v2 -R $R >/dev/null 2>&1 || gh release create earth-data-v2 -R $R --latest=false \
+              --title "Atlas-Earth 2026 observations (v2 test)" \
+              --notes "Observations 2026-01-01..2026-11-30 for the sites frozen in earth-data-v1 (atlas/PREREG_EARTH_V2.md §2), atlas/earth/fetch_earth_2026.py."
+            gh release upload earth-data-v2 obs/* -R $R --clobber
+          fi
+          if ls g/* >/dev/null 2>&1; then
+            gh release view earth-guidance-v2 -R $R >/dev/null 2>&1 || gh release create earth-guidance-v2 -R $R --latest=false \
+              --title "Atlas-Earth v2 guidance and 2026 opponents" \
+              --notes "Issued forecasts read at the frozen sites (atlas/PREREG_EARTH_V2.md §1-§4): IFS, GFS, AIFS 00 UTC 2026 (fetch_nwp_runs.py), GFS-Wave and GFS land 2024-02..2024-12 and 2026-01..2026-11, CAMS and ECMWF WAM 2026 (opponents_earth.py)."
+            gh release upload earth-guidance-v2 g/* -R $R --clobber
+          fi

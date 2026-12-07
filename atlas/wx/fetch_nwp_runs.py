@@ -163,7 +163,7 @@ def main(a):
         if not os.path.exists(fo):
             t0 = time.time()
             runs = [dt.datetime(d.year, d.month, d.day, h) for d in (m + dt.timedelta(k) for k in range((nm - m).days))
-                    if s <= d < e for h in (0, 12)]
+                    if s <= d < e for h in a.hours]
             V = np.full((len(runs), len(steps), len(st), 6), np.nan, np.float16)
             jobs = [(i, j) for i in range(len(runs)) for j in range(len(steps))]
             for rnd in range(3):                          # first pass, then up to two passes over what is still missing
@@ -189,4 +189,5 @@ if __name__ == "__main__":
     ap.add_argument("--system", choices=["ifs", "aifs", "gfs"], required=True)
     ap.add_argument("--start", default="2024-02-01"); ap.add_argument("--end", default="2026-01-01")
     ap.add_argument("--max-lead", type=int, default=168); ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--hours", type=int, nargs="+", default=[0, 12], help="run hours (Atlas-Earth v2: 0 only)")
     main(ap.parse_args())

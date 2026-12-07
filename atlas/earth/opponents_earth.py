@@ -198,12 +198,14 @@ def om_get(url, tries=6):
     return None
 
 
-def om_series(base, params, ids, lat, lon, varmap, batch=20):
-    H0 = np.datetime64("2025-01-01T00", "h"); NH = 8760
+def om_series(base, params, ids, lat, lon, varmap, batch=20, year=2025, end=None):
+    H0 = np.datetime64(f"{year}-01-01T00", "h")
+    end = end or f"{year}-12-31"
+    NH = int((np.datetime64(end, "h") + np.timedelta64(24, "h") - H0) / np.timedelta64(1, "h"))
     V = np.full((len(ids), NH, len(varmap)), np.nan, np.float32)
     for i in range(0, len(ids), batch):
         q = dict(params, latitude=",".join(f"{x:.4f}" for x in lat[i:i + batch]),
-                 longitude=",".join(f"{x:.4f}" for x in lon[i:i + batch]), start_date="2025-01-01", end_date="2025-12-31",
+                 longitude=",".join(f"{x:.4f}" for x in lon[i:i + batch]), start_date=f"{year}-01-01", end_date=end,
                  hourly=",".join(varmap), timezone="GMT")
         js = om_get(base + "?" + urllib.parse.urlencode(q))
         if js is None:
@@ -225,8 +227,8 @@ def om_series(base, params, ids, lat, lon, varmap, batch=20):
 def om_cams(a):
     ids, lat, lon = sites(a.sites)
     V = om_series("https://air-quality-api.open-meteo.com/v1/air-quality", dict(domains="cams_global"), ids, lat, lon,
-                  ["pm2_5", "nitrogen_dioxide", "ozone"])
-    save("cams_2025", ids, V, ["2025-01-01T00"], list(range(8760)), ["pm25", "no2", "o3"], ["ug/m3"] * 3,
+                  ["pm2_5", "nitrogen_dioxide", "ozone"], year=a.year, end=a.end)
+    save(f"cams_{a.year}", ids, V, [f"{a.year}-01-01T00"], list(range(V.shape[1])), ["pm25", "no2", "o3"], ["ug/m3"] * 3,
          dict(source="CAMS global via Open-Meteo air-quality archive (domains=cams_global)", element="air",
               lead="one continuous series per site as archived by Open-Meteo; scored as a day-1 opponent"))
 
@@ -234,8 +236,8 @@ def om_cams(a):
 def om_wam(a):
     ids, lat, lon = sites(a.sites)
     V = om_series("https://marine-api.open-meteo.com/v1/marine", dict(models="ecmwf_wam025"), ids, lat, lon,
-                  ["wave_height", "wave_period", "sea_surface_temperature"])
-    save("wam_2025", ids, V, ["2025-01-01T00"], list(range(8760)), ["WVHT", "DPD", "WTMP"], ["m", "s", "degC"],
+                  ["wave_height", "wave_period", "sea_surface_temperature"], year=a.year, end=a.end)
+    save(f"wam_{a.year}", ids, V, [f"{a.year}-01-01T00"], list(range(V.shape[1])), ["WVHT", "DPD", "WTMP"], ["m", "s", "degC"],
          dict(source="ECMWF WAM 0.25 deg via Open-Meteo marine archive (models=ecmwf_wam025)", element="ocean",
               lead="one continuous series per site as archived by Open-Meteo; scored as a day-1 opponent"))
 
@@ -244,5 +246,6 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("what", choices=["gfswave", "gfsland", "om-cams", "om-wam"])
     ap.add_argument("--month"); ap.add_argument("--sites", nargs="+", required=True)
+    ap.add_argument("--year", type=int, default=2025); ap.add_argument("--end", default=None, help="last day, e.g. 2026-11-30")
     a = ap.parse_args()
     {"gfswave": gfswave, "gfsland": gfsland, "om-cams": om_cams, "om-wam": om_wam}[a.what](a)

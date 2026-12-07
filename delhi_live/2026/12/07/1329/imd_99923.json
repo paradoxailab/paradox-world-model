@@ -1,0 +1,62 @@
+{
+ "station": "99923",
+ "name": "New Delhi-Lodi Road",
+ "url": "https://city.imd.gov.in/citywx/citywxnew.php?id=99923",
+ "sha256": "00e89f3dd823ce1b631c2d672f50c7ad72c3facaa1d920daececf07639a5cc45",
+ "dated": "Dec 07, 2026",
+ "forecast": [
+  {
+   "date": "07-Dec",
+   "tmin": 11.0,
+   "tmax": 23.0,
+   "weather": "Mainly clear sky becoming partly cloudy towards evening or night"
+  },
+  {
+   "date": "08-Dec",
+   "tmin": 9.0,
+   "tmax": 23.0,
+   "weather": "Shallow Fog"
+  },
+  {
+   "date": "09-Dec",
+   "tmin": 10.0,
+   "tmax": 24.0,
+   "weather": "Moderate Fog"
+  },
+  {
+   "date": "10-Dec",
+   "tmin": 11.0,
+   "tmax": 24.0,
+   "weather": "Moderate Fog"
+  },
+  {
+   "date": "11-Dec",
+   "tmin": 12.0,
+   "tmax": 24.0,
+   "weather": "Moderate Fog"
+  },
+  {
+   "date": "12-Dec",
+   "tmin": 12.0,
+   "tmax": 23.0,
+   "weather": "Moderate Fog"
+  },
+  {
+   "date": "13-Dec",
+   "tmin": 11.0,
+   "tmax": 22.0,
+   "weather": "Moderate Fog"
+  }
+ ],
+ "observed": {
+  "max_temp": "24.4",
+  "max_recorded_on": "07/12/26",
+  "min_temp": "10.7",
+  "min_recorded_on": "07/12/26",
+  "rain_24h": "NIL",
+  "rh_0830": "95",
+  "rh_1730": "58"
+ },
+ "parsed_ok": true,
+ "text": "Weather Report\nLocal Weather Report and Forecast For:\nNew Delhi-Lodi Road\nDated :Dec 07, 2026\nPast 24 Hours Weather Data |\nMaximum Temp( o C) (Recorded. on 07/12/26)\n|\n24.4\n|\nDeparture from Normal( o C)\n|\n1.4\n|\nMinimum Temp ( o C) (Recorded. on 07/12/26)\n|\n10.7\n|\nDeparture from Normal( o C)\n|\n2.7\n|\n24 Hours Rainfall (mm) (Recorded from 0830 hrs IST\nof yesterday to 0830 hrs IST of today)\n|\nNIL\n|\nR.H. at 0830 hrs (%)\n|\n95\n|\nR.H. at 1730 hrs (%) (Recorded. on 07/12/26)\n|\n58\n|\nTodays Sunset (IST)\n|\n17:24\n|\nTommorows Sunrise (IST)\n|\n07:01\n|\nMoonset (IST)\n|\n15:54\n|\nMoonrise (IST)\n|\n05:26\n|\n|\n7 Day's Forecast |\nDate |\nMin Temp |\nMax Temp |\nWeather |\n07-Dec |\n11.0 |\n23.0 |\n|\nMainly clear sky becoming partly cloudy towards evening or night |\n08-Dec |\n9.0 |\n23.0 |\n|\nShallow Fog |\n09-Dec |\n10.0 |\n24.0 |\n|\nModerate Fog |\n10-Dec |\n11.0 |\n24.0 |\n|\nModerate Fog |\n11-Dec |\n12.0 |\n24.0 |\n|\nModerate Fog |\n12-Dec |\n12.0 |\n23.0 |\n|\nModerate Fog |\n13-Dec |\n11.0 |\n22.0 |\n|\nModerate Fog |\n|\nClimatological & Extreme Weather Information"
+}

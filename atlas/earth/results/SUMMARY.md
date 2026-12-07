@@ -3,7 +3,7 @@
 The single scoring run of [`PREREG_EARTH.md`](../../PREREG_EARTH.md) step 4, on the checkpoint chosen on 2024
 validation (step 116,000 of 120,000; 9,889,808 parameters; trained from scratch, no NWP input, seed 800, Colab T4,
 addendum 5). Every family and opponent is in [`RESULTS.md`](RESULTS.md) and [`results.json`](results.json); this page
-only summarises them. Logs: [`train_earth10m.log`](train_earth10m.log), [`score_2025.log`](score_2025.log), weather-only control [`train_wxonly10m.log`](train_wxonly10m.log).
+only summarises them. Model: [huggingface.co/PARADOXAIlabs/atlas-earth-10m](https://huggingface.co/PARADOXAIlabs/atlas-earth-10m). Logs: [`train_earth10m.log`](train_earth10m.log), [`score_2025.log`](score_2025.log), weather-only control [`train_wxonly10m.log`](train_wxonly10m.log).
 
 **Headline: 155 WIN · 33 TIE · 48 LOSS across 236 comparisons. India next-day air quality (PM2.5, NO₂, O₃) beats
 CAMS raw and bias-corrected, near zero-shot. Weather loses to bias-corrected NWP; waves lose to GFS-Wave and ECMWF WAM.**

@@ -100,3 +100,20 @@ won against every opponent above. Never "best in the world".
 4. Train and select (Colab).
 5. One scoring run on 2026-01-01 → 2026-11-30, no earlier than the date GHCNh holds November 2026 for most stations.
 6. Publish all families with losses; GitHub and Hugging Face.
+
+## Addendum 1 (8 Dec 2026, 02:00 IST; before any v2 training, no 2026 forecast error computed)
+
+1. **Code** (step 3), checked on synthetic data only (`train_earth_v2.py --selftest`, `selftest_score_v2.py`):
+   `atlas/atlas/model.py` option `guide`, `atlas/earth/train_earth_v2.py`, `score_earth.py --year 2026 --extend
+   --v1-opp`, `colab_earth_v2.sh`. `gemb` is linear and factorised through rank 32 (`Linear(k·G → 32)` then
+   `Linear(32 → d)`, the second initialised to zero), which keeps the per-hour guidance within the budget.
+   **Exact count: 9,942,320 trainable parameters** (v1 9,889,808 + `gemb` 52,512). Function-preserving check at
+   step 0 on synthetic data: maximum |v2 − v1| = 0.
+2. **v1 checkpoint** warm-started from: `earth10m_best.pt`, SHA-256
+   `4eab8ad2ea8d444fbe5ceb8ac34e03021c0de4ee6c4edb18d32145fb9161839b` (as published on Hugging Face); the Colab script
+   refuses any other file.
+3. **Scoring guard** (step 5): `colab_earth_v2.sh` runs the single 2026 scoring only if the 2026 weather file shows at
+   least half the stations reporting on or after 2026-11-30 (from presence alone); otherwise it stops and the run is
+   repeated later.
+4. **Atlas-WX Stage 2 on 2026** is not implemented in this scorer; unless its 2026 forecasts are made before the
+   scoring run it is listed as "not tested" (and prediction H-7 as not tested).

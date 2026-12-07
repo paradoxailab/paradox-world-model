@@ -37,9 +37,10 @@ def log(*a):
 
 # ------------------------------------------------------------------------------------------------ Atlas forecasts
 @torch.no_grad()
-def atlas_forecast(view, el, starts, sites, bs=512):
+def atlas_forecast(view, el, starts, sites, bs=512, guide=None):
     """starts: indices of the first target step; sites: centre sites (indices). -> median forecasts in raw units
-    [n, S, H, C] and truth [n, S, H, C]."""
+    [n, S, H, C] and truth [n, S, H, C]. guide: an Atlas-Earth-10M-H Guide (v2), read for the 00 UTC run at the last
+    input hour."""
     L, H, C = el.cfg["L"], el.cfg["H"], el.cfg["C"]
     N = len(sites); S = len(starts)
     F = np.full((N, S, H, C), np.nan, np.float32); Y = np.full((N, S, H, C), np.nan, np.float32)
@@ -49,7 +50,11 @@ def atlas_forecast(view, el, starts, sites, bs=512):
         for i in range(0, N, bs):
             ss = sites[i:i + bs]; t0 = torch.full((len(ss),), s - L, dtype=torch.long)
             b = el.batch(ss, t0)
-            q, _, _ = view(b["yc"], b["mc"], b["uc"], b["uf"], b["geo"], None, b["static"])
+            gf = None
+            if guide is not None:
+                day = guide.day_index(str(np.datetime64(el.t0, "h") + np.timedelta64(int(s) - 1, "h"))[:10])
+                gf = guide.get(el.nb[ss.to(el.nb.device)].cpu(), torch.full((len(ss),), day, dtype=torch.long))
+            q, _, _ = view(b["yc"], b["mc"], b["uc"], b["uf"], b["geo"], None, b["static"], gf=gf)
             F[i:i + bs, j] = q[:, 0, :, :, 1].float().cpu().numpy()
             y = b["y"][:, 0].cpu().numpy(); y[b["my"][:, 0].cpu().numpy() == 0] = np.nan
             Y[i:i + bs, j] = y
@@ -306,15 +311,70 @@ def regions(name, el):
     return out
 
 
+def extend(E, d2):
+    """Append the 2026 observations (release earth-data-v2, same frozen sites) to each element, standardised with the
+    element's own (v1, training-years) scalers; sites are matched by id."""
+    for name, el in E.items():
+        if name == "slow":
+            continue
+        if name == "weather":
+            z = np.load(os.path.join(d2, "wx_2026.npz")); pos = {str(i): k for k, i in enumerate(z["ids"])}
+            x = z["values"][:, :, :5]
+        else:
+            files = sorted(glob.glob(os.path.join(d2, "air_in_*.npz"))) + sorted(glob.glob(os.path.join(d2, "air_[0-9]*.npz"))) \
+                if name == "air" else [os.path.join(d2, f"{name}.npz")]
+            parts = [np.load(f) for f in files if os.path.exists(f)]
+            if not parts:
+                log(f"{name}: no 2026 data"); continue
+            pos, xs, off = {}, [], 0
+            for p in parts:
+                for k, i in enumerate(p["ids"]):
+                    pos.setdefault(str(i), off + k)
+                off += len(p["ids"]); xs.append(p["x"])
+            x = np.concatenate(xs, 0)
+        rows = np.array([pos.get(str(i), -1) for i in el.ids])
+        v = np.full((len(el.ids),) + x.shape[1:], np.nan, np.float32)
+        v[rows >= 0] = x[rows[rows >= 0]].astype(np.float32)
+        if el.cfg["norm"] == "site_log":
+            v = np.log1p(np.maximum(v, 0))
+        z_ = torch.from_numpy(((v - el.mu) / el.sd).astype(np.float16))
+        n0 = el.Z.shape[1]
+        el.Z = torch.cat([el.Z.cpu() if isinstance(el.Z, torch.Tensor) else el.Z.float().half(), z_], 1)
+        st = el.cfg["step"]; a_, b_, c_ = (T.idx_of(el.t0, st, d) for d in T.SPLIT[st])
+        el.split["test"] = (b_, min(c_, el.Z.shape[1]))
+        log(f"{name}: + {x.shape[1]} steps of 2026 ({int((rows >= 0).sum())}/{len(rows)} sites matched); "
+            f"steps {n0} -> {el.Z.shape[1]}; test {el.split['test']}")
+
+
 def main(a):
+    for k, v in dict(year="2025", test_end="2026-12-01", extend=None, v1_opp=None, wx_s2=None).items():
+        if not hasattr(a, k):
+            setattr(a, k, v)
+    year = str(a.year)
+    if year != "2025":                                       # v2 (PREREG_EARTH_V2): test year 2026, v1 scalers kept
+        T.SPLIT = {"h": ("2024-01-01", f"{year}-01-01", a.test_end), "D": ("2024-01-01", f"{year}-01-01", a.test_end),
+                   "M": ("2015-01", "2018-01", f"{year}-01")}
     ck = torch.load(a.ckpt, map_location=T.DEV)
     names = ck["elements"]
     log("checkpoint", a.ckpt, "step", ck["step"], "validation", {k: round(v, 4) for k, v in ck["val"].items()})
     E = T.load_elements()
     E = {n: E[n] for n in names if n in E}
-    views = T.make_views(ck["d"], ck["heads"], ck["enc_depth"], ck["dyn_depth"], names)
+    if a.extend:
+        extend(E, a.extend)
+    guides = {}
+    if ck.get("guide"):                                      # Atlas-Earth-10M-H
+        import train_earth_v2 as V
+        views = V.make_views_v2(ck["d"], ck["heads"], ck["enc_depth"], ck["dyn_depth"], names)
+        guides = {n: V.Guide(E[n], n, a.nwp, a.opp) for n in names if n in V.GUIDED}
+    else:
+        views = T.make_views(ck["d"], ck["heads"], ck["enc_depth"], ck["dyn_depth"], names)
     T.set_bounds(views, E)
     views.load_state_dict(ck["sd"]); views = views.to(T.DEV)
+    v1views = None
+    if a.v1_opp:                                             # the lab's v1 model as an opponent (PREREG_EARTH_V2 §4)
+        c1 = torch.load(a.v1_opp, map_location=T.DEV)
+        v1views = T.make_views(c1["d"], c1["heads"], c1["enc_depth"], c1["dyn_depth"], c1["elements"])
+        T.set_bounds(v1views, E); v1views.load_state_dict(c1["sd"]); v1views = v1views.to(T.DEV)
     for el in E.values():
         el.to(T.DEV)
     if "air" in E:                                           # Indian monitors are the air_in_* files
@@ -326,6 +386,8 @@ def main(a):
     store, not_tested = {}, []
     for name, el in E.items():
         st = el.cfg["step"]; H = el.cfg["H"]; C = el.cfg["C"]; N = len(el.ids)
+        if name == "slow" and year != "2025":
+            not_tested.append("slow: not tested in v2 (PREREG_EARTH_V2 §2: 11 months too short for monthly indices)"); continue
         b0, b1 = el.split["test"]
         if st == "h":                                        # last input at 00 UTC of each day: first target 01 UTC
             day0 = b0 + (24 - (b0 % 24)) % 24
@@ -345,49 +407,52 @@ def main(a):
         if name == "weather" and a.nwp:
             st_ids = [s["id"] for s in json.load(open(os.path.join(T.WX, "stations.json")))]
             for sysn in ("ifs", "gfs", "aifs"):
-                fs = sorted(glob.glob(os.path.join(a.nwp, sysn, f"{sysn}_2025*.npz")))
+                fs = sorted(glob.glob(os.path.join(a.nwp, sysn, f"{sysn}_{year}*.npz")) +
+                            glob.glob(os.path.join(a.opp, f"{sysn}_{year}*.npz")))
                 if fs:
                     comp[sysn] = nwp_load(fs, st_ids, el, last_input_time, H)
                 else:
                     not_tested.append(f"weather: {sysn} archive not found")
         for part, c0 in enumerate(range(0, N, chunk)):
             sites = np.arange(c0, min(N, c0 + chunk)); ids_c = [el.ids[i] for i in sites]
-            F, Y = atlas_forecast(views[name], el, starts, sites)
+            F, Y = atlas_forecast(views[name], el, starts, sites, guide=guides.get(name))
             np.savez_compressed(os.path.join(a.out, f"atlas_{name}_{part}.npz"), F=F.astype(np.float32), ids=np.array(ids_c),
                                 starts=np.array([str(t) for t in last_input_time]))
             P = np.repeat(last_obs(el, starts, sites)[:, :, None], H, 2)
             opp = {"persistence": P, "climatology": climatology(el, starts, sites)}
             fc_opp = {k: nwp_expand(v, sites, S, H) for k, v in comp.items()}
+            if v1views is not None and name in v1views:
+                fc_opp["Atlas-Earth-10M v1"] = atlas_forecast(v1views[name], el, starts, sites)[0]
             if name == "ocean":
-                fs = sorted(glob.glob(os.path.join(a.opp, "gfswave_2025-*.npz")))
+                fs = sorted(glob.glob(os.path.join(a.opp, f"gfswave_{year}-*.npz")))
                 if fs:
                     g = runs_series(fs, ids_c, last_input_time, H, [0, 1])
                     fc_opp["GFS-Wave"] = np.concatenate([g, np.full(g.shape[:3] + (1,), np.nan, np.float32)], 3)
                 elif part == 0:
                     not_tested.append("ocean: GFS-Wave not obtained")
-                f = os.path.join(a.opp, "wam_2025.npz")
+                f = os.path.join(a.opp, f"wam_{year}.npz")
                 if os.path.exists(f):
-                    fc_opp["ECMWF WAM (day 1)"] = day1_only(series_at(f, ids_c, lambda s: s - h2025(el), starts, H, [0, 1, 2]))
+                    fc_opp["ECMWF WAM (day 1)"] = day1_only(series_at(f, ids_c, lambda s: s - h_year(el, year), starts, H, [0, 1, 2]))
                 elif part == 0:
                     not_tested.append("ocean: ECMWF WAM not obtained")
             if name == "air":
-                f = os.path.join(a.opp, "cams_2025.npz")
+                f = os.path.join(a.opp, f"cams_{year}.npz")
                 if os.path.exists(f):
-                    fc_opp["CAMS (day 1)"] = day1_only(series_at(f, ids_c, lambda s: s - h2025(el), starts, H, [0, 1, 2]))
+                    fc_opp["CAMS (day 1)"] = day1_only(series_at(f, ids_c, lambda s: s - h_year(el, year), starts, H, [0, 1, 2]))
                 elif part == 0:
                     not_tested.append("air: CAMS not obtained")
             if name == "sealevel":                           # one chunk (small element)
                 both, tide = harmonic_tide(el, starts)
                 fc_opp["tide + surge persistence"] = both[sites]; fc_opp["tide"] = tide[sites]
             if name == "uscrn":
-                fs = sorted(glob.glob(os.path.join(a.opp, "gfssoil_2025-*.npz")))
+                fs = sorted(glob.glob(os.path.join(a.opp, f"gfssoil_{year}-*.npz")))
                 if fs:
                     g = runs_series(fs, ids_c, last_input_time, H, [0, 0, 1])     # layer value vs SM5, SM10, ST5
                     fc = np.full(F.shape, np.nan, np.float32); fc[..., 1:4] = g
                     fc_opp["GFS soil"] = fc
                 elif part == 0:
                     not_tested.append("soil: GFS soil not obtained")
-                fs = sorted(glob.glob(os.path.join(a.opp, "gfsrad_2025-*.npz")))
+                fs = sorted(glob.glob(os.path.join(a.opp, f"gfsrad_{year}-*.npz")))
                 if fs:
                     sunlight(el, F, Y, P, fs, last_input_time, H, per_start, sites, store)
                 elif part == 0:
@@ -398,6 +463,10 @@ def main(a):
                 opp[k] = v; opp[k + " bc"] = bias_corrected(v, Y, per_start)
             families(name, el, F, Y, opp, H, st, sites, regs, store)
             del F, Y, P, opp, fc_opp
+        if name == "weather" and year != "2025":
+            not_tested += ["weather: Atlas-WX Stage 2 2026 forecasts not made before this scoring run" if not a.wx_s2 else "",
+                           "weather: FGN2, FourCastNet v2, Aurora 1.0 (2026 forecasts not obtained)"]
+            not_tested = [x for x in not_tested if x]
         if name == "sealevel":
             not_tested.append("sea level: STOFS not fetched in v1")
         if name == "rivers":
@@ -405,14 +474,19 @@ def main(a):
         if name == "slow":
             not_tested.append("slow: IRI ENSO plume archive not found")
     results = finish_all(store)
-    json.dump(dict(results=results, not_tested=not_tested, checkpoint=a.ckpt, step=ck["step"]),
-              open(os.path.join(a.out, "results.json"), "w"), indent=1)
-    write_md(results, not_tested, os.path.join(a.out, "RESULTS.md"))
+    json.dump(dict(results=results, not_tested=not_tested, checkpoint=a.ckpt, step=ck["step"], year=year,
+                   v1_opponent=a.v1_opp), open(os.path.join(a.out, "results.json"), "w"), indent=1)
+    write_md(results, not_tested, os.path.join(a.out, "RESULTS.md"),
+             "Atlas-Earth-10M" if not guides else "Atlas-Earth-10M-H", year, ck.get("prereg", "atlas/PREREG_EARTH.md"))
     log("wrote", os.path.join(a.out, "RESULTS.md"))
 
 
 def h2025(el):
-    return int((np.datetime64("2025-01-01T00") - np.datetime64(el.t0, "h")) / np.timedelta64(1, "h"))
+    return h_year(el, "2025")
+
+
+def h_year(el, year):
+    return int((np.datetime64(f"{year}-01-01T00") - np.datetime64(el.t0, "h")) / np.timedelta64(1, "h"))
 
 
 def day1_only(X):
@@ -498,10 +572,10 @@ def finish_all(store):
     return out
 
 
-def write_md(results, not_tested, path):
-    L = ["# Atlas-Earth-10M — 2025 test (single scoring run)", "",
-         "MAE of Atlas-Earth-10M (median) and of each opponent on the same site-hours; WIN / TIE / LOSS per "
-         "atlas/PREREG_EARTH.md §5 (Holm within each family). Every family is listed.", "",
+def write_md(results, not_tested, path, model="Atlas-Earth-10M", year="2025", prereg="atlas/PREREG_EARTH.md"):
+    L = [f"# {model} — {year} test (single scoring run)", "",
+         f"MAE of {model} (median) and of each opponent on the same site-hours; WIN / TIE / LOSS per "
+         f"{prereg} §5 (Holm within each family). Every family is listed.", "",
          "| element | variable | region | lead | opponent | MAE Atlas | MAE opp. | diff | Holm p | 95% CI | verdict | pairs |",
          "|---|---|---|---|---|---:|---:|---:|---:|---|---|---:|"]
     for r in results:
@@ -520,4 +594,8 @@ if __name__ == "__main__":
     ap.add_argument("--ckpt", required=True); ap.add_argument("--opp", default="/content/earth-opponents-v1")
     ap.add_argument("--nwp", default="/content/drive/MyDrive/PWM-WX/nwp"); ap.add_argument("--out", required=True)
     ap.add_argument("--cells", type=float, default=6e7, help="site chunk size: sites x starts x leads x variables")
+    ap.add_argument("--year", default="2025"); ap.add_argument("--test-end", default="2026-12-01")
+    ap.add_argument("--extend", default=None, help="v2: directory of release earth-data-v2 (2026 observations)")
+    ap.add_argument("--v1-opp", default=None, help="v2: the v1 checkpoint, scored as an opponent")
+    ap.add_argument("--wx-s2", default=None, help="v2: Atlas-WX Stage 2 2026 forecasts (not implemented: listed as not tested)")
     main(ap.parse_args())

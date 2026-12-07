@@ -1,0 +1,238 @@
+%% Threshold paper for ICML 2027 (anonymous draft). Layout approximates ICML (two columns, 10 pt Times); move to the
+%% official icml2027.sty when it is released. Numbers: atlas/THRESHOLD_FUNCTIONS.md, atlas/wx/results/, atlas/earth/results/.
+%% Daily numbers come from live.tex (update_numbers.py). Build: python figs5.py; python update_numbers.py; latexmk -pdf main.tex
+\documentclass[10pt,twocolumn]{article}
+\usepackage[letterpaper,margin=0.75in,columnsep=0.25in]{geometry}
+\usepackage{times}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xspace}
+\usepackage{caption}
+\captionsetup{font=small}
+\setcitestyle{authoryear,round}
+\input{live}
+\newcommand{\atlas}{Atlas\xspace}
+
+\title{\vspace{-0.5em}\Large\bf Where the Information Comes From: Pre-Registered Data, Size and Input\\
+Thresholds for Station World Models}
+\author{Anonymous Authors\\ \small Paper under double-blind review}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+How much does a learned model of a physical system need to know before it forecasts well, and where should that
+information come from: more observations, more parameters, or other systems' forecasts read as inputs? We answer this
+for station-level weather and air-quality forecasting with a series of \emph{pre-registered} experiments in which every
+rule, held-out test and prediction was committed before the runs it governs, and every failed test is reported. Five
+findings hold across damped-oscillator simulators, Indian air-quality stations, the 5,672 stations of WEATHER-5K and
+8,791 global GHCNh stations. (i) Error falls smoothly with data; we find no critical threshold, only a point on a curve
+set by the error one asks for. (ii) At 1M parameters a floor-plus-power-law data threshold, fitted on the four
+smallest data shares, predicts the three largest within 3\% (pre-registered rule: verified); the model comes within 5\%
+of its own floor with about 4.7M station-days. (iii) Size pays only once data is there: with all of WEATHER-5K a 10M
+model beats a 1M model by 3.6\% (seed spread 0.08--0.15\%), with a quarter of it 10M is no better than 3M; a single
+size--data law failed its pre-registered test against a nearest-cell baseline, so we extrapolate nothing. (iv) Adding
+\emph{information} beats adding parameters: at a fixed 10M parameters, reading the issued ECMWF and NOAA forecasts wins
+739 of 810 pre-registered comparisons on the 2025 test year, while models grown to 28M--252M were worse on validation.
+(v) Sharing a fixed budget across tasks has a measurable price: one 9.9M model of seven Earth elements is 3.19\% worse
+on weather than a weather-only model of the same size. All code, data releases, checkpoints and the failed predictions
+are public.
+\end{abstract}
+
+\section{Introduction}
+Scaling laws relate the error of a learned model to its data and parameter count \citep{hestness2017deep,
+kaplan2020scaling,hoffmann2022chinchilla} and to what pre-training on related data is worth \citep{hernandez2021scaling}.
+For learned weather models the field has moved to ever larger networks trained on reanalysis
+\citep{pathak2022fourcastnet,lam2023graphcast,bi2023pangu,price2025gencast,lang2024aifs,bodnar2025aurora}, and generic
+time-series foundation models are applied zero-shot to physical sensors \citep{das2024timesfm,ansari2024chronos}. Two
+questions are rarely asked directly of the models that operate at measuring stations: \emph{how much} information does
+such a model need to reach a given error, and \emph{which source} of information buys the most: more observations,
+more parameters, or other systems' forecasts given as inputs?
+
+We study these questions with one compact architecture (\atlas, a station-graph encoder--latent-dynamics model with
+quantile outputs) and a discipline borrowed from clinical trials: every experiment's rules, held-out test, pass/fail
+criterion and probability-weighted predictions were committed to a public repository before the run
+\citep{nosek2018prereg}. A fitted law is used to extrapolate only if it passes its own held-out test against a simple
+baseline (copying the nearest measured cell). This rule rejected our own size--data law (Section~\ref{sec:grid}).
+
+\paragraph{Contributions.} (1) A verified data threshold for a 1M-parameter station model on WEATHER-5K
+\citep{han2026weather5k}, with its tolerance-dependent minimum data $n^*(\varepsilon)$ (Section~\ref{sec:data}).
+(2) A complete size $\times$ data grid (0.1M--10M parameters $\times$ four data shares, second seeds) showing that the
+size threshold moves with data, and a pre-registered negative result for a single size--data law
+(Section~\ref{sec:grid}). (3) Evidence on 8,791 stations that information read as input (issued numerical weather
+prediction) is worth far more than parameters at fixed data (Section~\ref{sec:input}). (4) The cost of sharing a fixed
+budget across seven Earth-system tasks, and the value of pre-training for a data-poor region (Section~\ref{sec:share}).
+(5) A prospective live test whose forecasts are committed before the weather happens (Section~\ref{sec:live}).
+
+\section{Setup}
+\paragraph{Model.} \atlas encodes each station's last $L$ hours (values, observed flags and time-of-day/season forcing)
+together with its $k$ nearest stations, applies attention with a learned geometry bias over the neighbourhood, steps a
+latent state forward in $S$ blocks, and decodes 10/50/90\% quantiles for the next $H$ hours relative to the last
+observation. Training uses the pinball loss plus reconstruction of 15\% hidden inputs. Larger models are either trained
+from scratch or grown function-preservingly from a trained smaller one (width and depth expansion with an exact
+step-0 check).
+
+\paragraph{Data.} Damped-oscillator and advection--diffusion simulators (independent trajectories); Indian air quality
+(CPCB monitors, 14 networks); WEATHER-5K, 5,672 global stations, 24 h forecasts of five variables, train 2014--2021,
+validation 2022 \citep{han2026weather5k}; GHCNh, 8,791 stations frozen by a data-only rule, train 1995--2022, validation
+2023, test 2025; and seven Earth elements (weather, air quality, ocean buoys, tide gauges, river gauges, sunlight and
+soil, slow climate indices) released with SHA-256 digests.
+
+\paragraph{Error measure and verdicts.} On WEATHER-5K and GHCNh, $E$ is the mean over the five variables of MAE divided
+by the benchmark's per-variable scale. Comparisons against operational systems use Diebold--Mariano tests with
+Newey--West variance \citep{diebold1995dm,newey1987hac}, a 10,000-draw site-block bootstrap \citep{kunsch1989bootstrap}
+and Holm correction within each family \citep{holm1979}: WIN means lower MAE, adjusted $p<0.01$ and an interval
+excluding zero; LOSS is the mirror; otherwise TIE.
+
+\section{Error falls smoothly with data}\label{sec:smooth}
+On the damped oscillator (13 data amounts from 10 to 10,000 trajectories, three seeds) a power law,
+error $\propto N^{-0.35}$, fits as well as a step function (AICc $-55.6$ vs.\ $-54.4$); the largest local slope is 0.61
+against an average of 0.30. The fitted function $\mathrm{err}(N,P)=c+aN^{-\alpha}+bP^{-\beta}$ (90 runs; $\alpha=0.377$,
+$\beta=0.981$) predicted 25 held-out runs within a factor of 1.24, against 1.31 for the nearest measured cell: a small
+advantage. Beyond 50K--500K parameters, extra size did nothing on the oscillator (10M: 0.100; 0.5M: 0.091), while ten
+times more data cut the error 2.4-fold. On 38 Delhi air-quality runs the same form gives $\alpha=0.087$, $\beta=0.308$
+with the parameter term negligible at the sizes tested; across India a 10M model did not beat 1M (validation MAE 8.773
+vs.\ 8.684\,$\mu$g\,m$^{-3}$). \textbf{Where data are short, the threshold is a data threshold.}
+
+\section{A verified data threshold at 1M parameters}\label{sec:data}
+We trained the 1M \atlas on nested shares of WEATHER-5K's training days (1/64 to all; 0.26M to 16.6M station-days).
+Before the three largest runs we registered: fit three forms on the four smallest shares, predict the rest; a form is
+verified if every prediction is within 3\%. A floor plus power law, $E=c+a\,n^{-\alpha}$, predicted the 1/4, 1/2 and
+full shares within 0.3\%, 1.2\% and 2.9\% (verified; $\alpha=0.268$); a pure power law missed by 7.1\% at full data. A
+saturating form, $c+a/(1+(n/n_0)^{\alpha})$, predicted within 0.4\%, 0.4\% and 0.1\% and was adopted as the threshold
+function by the rule. All four directional predictions held (smooth; floor needed; $0.1<\alpha<0.5$; full data within
+2\% of half). Figure~\ref{fig:data}.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{figures/fig_data_threshold.pdf}
+\caption{Data threshold of the 1M model on WEATHER-5K. Filled: shares used for the registered fit; open: held out.
+Dashed: $n^*(5\%)$, the data at which the model is within 5\% of its own floor.}\label{fig:data}
+\end{figure}
+
+\paragraph{Minimum data.} Defining $n^*(\varepsilon)$ as the data at which $E$ is within $\varepsilon$ of the fitted floor,
+the registered floor-plus-power-law form gives $n^*(5\%)=4.7$M station-days (80\% bootstrap interval 3.0M--8.8M, a
+factor of 2.93: ``determined'' by the pre-registered factor-of-3 rule), about 28\% of WEATHER-5K or 2.3 years of every
+station. At tighter tolerances the forms disagree ($n^*(1\%)$: 146M vs.\ 10.3M) because one keeps a slow tail and the
+other saturates; we report both and claim neither.
+
+\section{The size threshold moves with data}\label{sec:grid}
+Table~\ref{tab:grid} and Figure~\ref{fig:grid} give all 20 cells of a size $\times$ data grid (0.1M--10M parameters,
+1/64--all of WEATHER-5K) with second seeds for 1M and 10M at full data.
+
+\begin{table}[t]
+\centering\small
+\caption{Validation $E$ on WEATHER-5K (lower is better). Second seeds at full data: 1M 0.2927, 10M 0.2828.}
+\label{tab:grid}
+\begin{tabular}{lcccc}
+\toprule
+Parameters & 1/64 & 1/16 & 1/4 & all\\
+\midrule
+0.1M & 0.3406 & 0.3321 & 0.3270 & 0.3294\\
+0.3M & 0.3361 & 0.3163 & 0.3072 & 0.3058\\
+1M & 0.3376 & \textbf{0.3129} & 0.2971 & 0.2929\\
+3M & 0.3403 & 0.3151 & \textbf{0.2947} & 0.2874\\
+10M & 0.3414 & 0.3168 & 0.2949 & \textbf{0.2824}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{figures/fig_size_data.pdf}
+\caption{The same grid as curves. With little data the largest models are slightly worse; with all data each
+$\sim$3$\times$ in size buys a similar step.}\label{fig:grid}
+\end{figure}
+
+With 1/64 or 1/16 of the data, size does not help (3M is 0.8\% and 0.7\% worse than 1M; its 1/64 run peaked at
+20\% of its schedule). With a quarter, 10M equals 3M. With all data the order is monotone: 1M\,$\to$\,3M $-1.9\%$,
+3M\,$\to$\,10M $-1.7\%$, 10M vs.\ 1M $-3.6\%$, against seed spreads of 0.08\% (1M) and 0.15\% (10M).
+\textbf{Each size needs a minimum amount of data before it pays, and that amount grows with size.}
+
+\paragraph{A pre-registered negative result.} We registered fitting an additive law ($c+an^{-\alpha}+bP^{-\beta}$) and an
+interacting law on the 12 cells with share $\le$1/4 and size $\le$3M, and predicting the 8 held-out cells (the full-data
+column and the 10M row); a law is verified only if its median held-out error is below that of copying the nearest
+fitted cell. Both laws stayed inside the error limits (median 2.16\% and 0.82\%) but neither beat the nearest-cell
+baseline (median 0.64\%). \textbf{No size--data law is adopted and nothing is extrapolated above 10M.} Exploratory: the
+additive law expected size to saturate and over-predicted the 10M full-data cell by 3.4\%; the interacting law missed it
+by $-0.7\%$.
+
+\paragraph{Growing beyond 10M on GHCNh.} On 8,791 GHCNh stations (train 1995--2022), models grown function-preservingly
+from a trained 10M to 28.5M, 97.6M, 185.3M and 251.9M parameters all scored worse on 2023 validation than the 10M
+($+0.67\%$ to $+1.21\%$; each stopped by patience 12,000 steps after its best check). We report this as an observation
+under one schedule and selection rule, not as a size law: growth plus early stopping is not the same as training each
+size from scratch.
+
+\section{Information as input beats parameters}\label{sec:input}
+At fixed size, we widened the selected 10M GHCNh model to read, for every station and lead, the forecasts issued by
+ECMWF IFS, NOAA GFS and ECMWF AIFS (00 and 12 UTC runs, interpolated to the station), and trained it on 2024. On the
+single pre-registered 2025 test (every forecast of the year at 8,791 stations, leads 1--7 days, six variables), against
+each system raw and bias-corrected by its 30-day trailing error, a model-output-statistics baseline, persistence and
+climatology, the hybrid won \textbf{739} of 810 comparisons, tied 40 and lost 21 (10 not scorable). Its losses were
+sea-level pressure against the bias-corrected ECMWF systems and MOS (by 0.03--0.08\,hPa), 6-hour precipitation in India
+against raw systems, and one dew-point cell. For day-1 temperature in India it beat all nine opponents, by 0.06\,$^\circ$C
+(bias-corrected AIFS) to 0.84\,$^\circ$C (raw GFS).
+
+The contrast with Section~\ref{sec:grid} is the point: \textbf{at this data, 25$\times$ more parameters lowered nothing,
+while reading three other systems' issued forecasts turned a strong statistical model into one that beats
+the operational systems it reads.} The comparison is between interventions on the same model family and stations; it is
+not a controlled ablation of one variable, and we state it as such.
+
+\paragraph{The same lesson from a pure model.}\label{sec:hybrid} Atlas-Earth-10M (9,889,808 parameters, no forecast
+input; Section~\ref{sec:share}) was scored once on 2025: 155 WIN, 33 TIE, 48 LOSS of 236 comparisons
+(Figure~\ref{fig:earth}). Its 31 weather losses are almost all against \emph{bias-corrected} NWP, and its 8 ocean
+losses against GFS-Wave and ECMWF WAM: the families where an input it lacks carries the information. A hybrid version
+reading exactly those forecasts (9,942,320 parameters; guidance enters through a zero-initialised low-rank layer, so it
+starts identical to the pure model) was pre-registered with nine predictions and a new test period, January--November
+2026. \VTwoStatus
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{figures/fig_earth.pdf}
+\caption{Atlas-Earth-10M (no forecast input), 2025 test: WIN/TIE/LOSS per element against operational systems,
+persistence and climatology. *Slow indices: one series each, verdicts indicative.}\label{fig:earth}
+\end{figure}
+
+\section{Sharing information across regions and tasks}\label{sec:share}
+\paragraph{Across regions: transfer.} Across 14 Indian networks, the error ratio to TimesFM 2.5 of a model trained from
+scratch follows $r=c_X+2.18\,n^{-0.080}$ in its own training windows $n$; pre-training on the other 13 networks is worth
+$D_T=1.04\times10^4\,n^{0.094}$ extra local windows \citep[the form of][]{hernandez2021scaling}: about 10,000 windows,
+or 3.5 years of a city's data, even with almost none of its own. Pre-training lowered the data needed to reach TimesFM 2.5
+on 3 of 4 networks, as the registered rule required (confirmed; the fourth was reached by neither arm). Uttar Pradesh reaches that level with two
+months of data plus pre-training and never does from scratch.
+
+\paragraph{Across tasks: the price of a shared budget.} Atlas-Earth-10M shares one core across seven Earth elements
+\citep{caruana1997multitask} with per-element input and output layers. We registered that joint training would cost
+weather less than 3\% against a weather-only model of the same design, size, seed and schedule ($P=0.5$). It cost
+\textbf{3.19\%} (2024 weather validation 0.25876 vs.\ 0.25077): the prediction failed, narrowly. At a fixed parameter
+budget, information about other tasks is not free. In exchange the shared model forecasts Indian air quality at 481
+monitors almost zero-shot and beat CAMS \citep{inness2019cams}, raw and bias-corrected, on PM$_{2.5}$, NO$_2$ and
+O$_3$ (PM$_{2.5}$ day-1 MAE 18.8 vs.\ 29.8 and 25.6\,$\mu$g\,m$^{-3}$).
+
+\section{A prospective live test}\label{sec:live}
+Retrospective tests can leak. The GHCNh hybrid therefore runs a 90-day live test: every 00 and 12 UTC it issues
+forecasts for all 8,791 stations from data available at that time, publishes the forecast file and commits its SHA-256
+to a public branch before the weather happens. As of \LiveUpdated, \LiveCommitted\ of \LiveDue\ due forecasts have been
+committed (first \LiveFirst, latest \LiveLast; missed: \LiveMissedList, kept as missed and never back-filled). The test
+is scored once, at its end, by rules written before any scoring; no interim score is computed.
+
+\section{Limitations}
+Sizes above 10M were tested only by growth with early stopping, so we make no claim about large models trained from
+scratch. The threshold function is verified for one size (1M) on one benchmark; across sizes no law passed. The
+information-versus-parameters contrast compares interventions, not a single ablated factor. Station networks over-sample
+North America, Europe and East Asia; India's networks are short and young, which is why transfer matters there.
+Opponents we could not obtain (FGN2, FourCastNet v2, Aurora; for rivers the National Water Model) are listed as
+untested, and no ``best'' claim is made beyond the systems tested.
+
+\section{Conclusion}
+For station world models the useful question is not how large, but where the information comes from. Observations set
+a smooth data threshold that we can predict for a fixed size; size pays only after that data exists; other systems'
+forecasts, read as inputs, are worth more than an order of magnitude in parameters; and information shared across
+regions or tasks has a value and a price that can each be measured. Every rule, including those that rejected our own
+laws, was written before the result.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

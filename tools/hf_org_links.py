@@ -13,7 +13,9 @@ LINKS = f"""{A}
 [**Atlas-Earth-10M-H**](https://huggingface.co/PARADOXAIlabs/atlas-earth-10m-h): one 9.94M model of the Earth elements
 (weather, air quality, ocean, sea level, sunlight and soil, rivers) reading issued NWP forecasts. 2026 test:
 **160 WIN, 16 TIE, 24 LOSS**. Its predecessor [Atlas-Earth-10M](https://huggingface.co/PARADOXAIlabs/atlas-earth-10m)
-reads no forecast. Every model, losses included:
+reads no forecast. Control: [weather-only](https://huggingface.co/PARADOXAIlabs/atlas-earth-10m-weather-only).
+Data: [atlas-earth-data](https://huggingface.co/datasets/PARADOXAIlabs/atlas-earth-data) (the exact training and
+scoring files). Every model, losses included:
 [MODELS_ALL.md](https://github.com/paradoxailab/paradox-world-model/blob/main/MODELS_ALL.md).
 
 {open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "follow_table.md")).read()}{B}"""

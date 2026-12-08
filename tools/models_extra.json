@@ -166,8 +166,10 @@
      "parameters": 9989650,
      "data": "same design and data, weather only (prediction E-10)",
      "result": "2024 weather validation 0.25077 vs Atlas-Earth 0.25876: joint training costs weather 3.19% (E-10 failed, limit 3%)",
-     "status": "validation only (control)",
-     "source": "atlas/earth/results/train_wxonly10m.log"
+     "status": "validation only (control); on Hugging Face",
+     "source": "atlas/earth/results/train_wxonly10m.log",
+     "hf": "PARADOXAIlabs/atlas-earth-10m-weather-only",
+     "file": "wxonly10m_best.pt"
     },
     {
      "name": "Atlas-Earth-10M-H",

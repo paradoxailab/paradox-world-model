@@ -56,7 +56,7 @@ Done 8 Dec 2026: Atlas-Earth-10M-H trained, scored once on 2026 and published on
 
 | Item | Who |
 |---|---|
-| v3 design: bias-adaptive / version-aware NWP guidance (from the India diagnostic), pre-registered, tested on data after 2026 | Lab |
+| v3 (Atlas-Earth-10M-A): pre-registered 9 Dec 2026 ([`atlas/PREREG_EARTH_V3.md`](atlas/PREREG_EARTH_V3.md)); next: code + synthetic check, train v3 and Control C; test Dec 2026–Feb 2027, scored once after March 2027 | Lab |
 | FGN2 (WeatherNext 2) data request form | Lab owner |
 | GitHub releases `atlas-wx-test2025`, `atlas-wx-stage1` from `releases/*.md` | Lab owner |
 | FourCastNet v2 and Aurora 2025 runs (Colab) | Lab |

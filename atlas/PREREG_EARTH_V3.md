@@ -1,0 +1,108 @@
+# Atlas-Earth-10M-A (v3, bias-adaptive guidance): pre-registration (ParadoxAI Lab, 9 December 2026, before any v3 code or training)
+
+v2 ([`PREREG_EARTH_V2.md`](PREREG_EARTH_V2.md), results [`earth/results_v2/SUMMARY.md`](earth/results_v2/SUMMARY.md))
+won 160, tied 16 and lost 24 of 200 comparisons on 2026, but it was worse than v1 on India weather (T, Td, SLP).
+A post-hoc diagnostic ([`earth/results_v2/diag_india/DIAG_INDIA.md`](earth/results_v2/diag_india/DIAG_INDIA.md))
+traced this to the raw guidance, mostly AIFS. v2 learned a fixed correction for AIFS's cold afternoon bias at Indian
+stations in 2024–25. In 2026 that bias went away, much of it after AIFS Single v2 became operational (12 May 2026),
+and v2 overshot. With AIFS guidance switched off, v2's India day-1 T MAE fell from 1.286 to 1.206 °C. v3 tests the
+fix suggested by that diagnosis on data no Atlas-Earth model has seen.
+
+Everything below is fixed now. It changes only through dated addenda written before the result they could affect.
+Losses are published with wins.
+
+**Why a new test period.** 2026 was v2's test and its results, and the diagnostic, have been seen, so 2026 cannot
+test v3. v3 may train and select on 2026. It is **tested once on 2026-12-01 → 2027-02-28** (90 daily 00 UTC starts).
+What the lab holds of that period at this commit: the live workflows (`wx-live`, `delhi-live-log`) fetch recent
+station observations and METARs as **inputs** to the Atlas-WX live forecasts and the Delhi log. No error statistic of
+any system in the test period has been computed. No v3 training, selection or code reads those files, and the
+test-period observations used for scoring are fetched separately after 2027-02-28.
+
+## 1. Model
+
+- **Atlas-Earth-10M-A** = the v1 model (width 448, one shared core) with v2's guidance architecture: a per-element
+  rank-32 linear layer `gemb`, second factor initialised to zero, so step 0 equals v1. **Weather guidance is changed
+  in two ways; ocean and USCRN guidance stay exactly as in v2.**
+  1. **Bias-adaptive weather guidance.** For each system s ∈ {IFS, GFS, AIFS}, station i, variable v ∈ {T, Td, WS,
+     SLP} and issued step k ∈ {0, 3, …, 24} h, the trailing bias of the run on day d is
+
+     b_s(i, v, k, d) = mean over the runs d′ = d−30 … d−1 of [F_s(d′, k) − O(d′ + k)],
+
+     over the pairs present. It uses only observations at or before 00 UTC on day d, so it is available when a
+     forecast issued at 00 UTC on day d is made. If fewer than 10 pairs are present, b = 0. The model reads, per
+     system and step: **F − b** for T, Td, WS and SLP; the wind direction as two unit components (no correction);
+     and **b** itself for T, Td and SLP. That is 9 channels per system, plus one presence flag per system:
+     **3 × 9 + 3 = 30 channels** (v2: 21).
+  2. **Per-system dropout.** During training each system's channels and flag are removed independently with
+     probability 0.3, on top of v2's whole-guidance dropout of 0.2.
+- **Total trainable parameters ≤ 10,000,000.** The exact count is printed, written into the checkpoint and recorded
+  in addendum 1 before training.
+
+## 2. Data and splits
+
+- Sites: v1's frozen site lists, unchanged. Observations for 2026-12-01 → 2027-02-28 are fetched for exactly those
+  ids (release `earth-data-v3`, SHA-256 checked) only after 2027-02-28. In the test a station enters a family only if
+  ≥ 25% of its test-period values are present (decided from presence alone).
+- Guidance: IFS, GFS and AIFS 00 UTC runs at the 8,791 stations, from the Atlas-WX Stage 2 archive (2024-02 → 2025-12),
+  release `earth-guidance-v2` (2026-01 → 2026-11) and a new release `earth-guidance-v3` (2026-12 → 2027-02, fetched
+  with the same code, `atlas/wx/fetch_nwp_runs.py --hours 0 --max-lead 24`). Issued forecasts may be fetched at any
+  time; they contain no outcome.
+- **Train:** weather windows 2024-02-01 → 2026-08-31; other elements as v2, extended to 2026-08-31 where their 2026
+  data exist. **Validation:** 2026-09-01 → 2026-11-30 (selection only). **Test:** 2026-12-01 → 2027-02-28, **weather
+  only, once.** Other elements are not tested in v3; their v2 results stand.
+- Scalers, climatologies and fitted tides: v1's, unchanged.
+
+## 3. Training and selection
+
+- **v3:** warm start from v1 (`earth10m_best.pt`, SHA-256 `4eab8ad2ea8d444fbe5ceb8ac34e03021c0de4ee6c4edb18d32145fb9161839b`),
+  fresh zero-initialised `gemb`. 40,000 steps; AdamW, lr 3e-4, cosine schedule, 1,000 warm-up steps; loss, batch and
+  element sampling as v2; seed 901. The checkpoint with the lowest mean validation error (as v2) is the one tested.
+- **Control C** (to separate the fix from the extra training data): the v2 recipe exactly (raw guidance, 21 channels,
+  whole-guidance dropout only) on v3's training window, seed and steps, warm-started from v1. Selected the same way.
+- The two runs differ only in the weather guidance encoding and the per-system dropout. That is two changes, not
+  one, and is stated as such. No search on the test period.
+
+## 4. Opponents (test period; each raw and bias-corrected by the 30-day trailing mean error per site × lead)
+
+- ECMWF IFS, NOAA GFS, ECMWF AIFS (00 UTC runs);
+- **Atlas-Earth-10M v1** and **Atlas-Earth-10M-H (v2)**, the published checkpoints, unchanged (v2 reads its raw
+  guidance as in its test);
+- **Control C** (§3);
+- persistence; climatology.
+
+Any NWP model change during the test period (ECMWF and NCEP change logs) is recorded and is not a reason to exclude
+data. Any opponent not obtained is listed as "not tested".
+
+## 5. Statistics and claim rule
+
+As v2: MAE per variable (wind direction angular); families = variable × region (India: station ids `IN*`; rest of
+world) × day 1. Diebold–Mariano (Newey–West) + 10,000 site-block bootstrap. **WIN** = lower MAE, Holm p < 0.01 within
+the family and the bootstrap interval excludes 0; **LOSS** the mirror; else **TIE**. "Most accurate among the systems
+tested" only for a family won against every opponent above. Never "best in the world".
+
+## 6. Predictions (probability each holds; scored once after the test)
+
+| | Prediction | P |
+|---|---|---|
+| A-1 | India day-1 T: v3 WINs against v2 | 0.70 |
+| A-2 | India day-1 Td: v3 WINs against v2 | 0.70 |
+| A-3 | India day-1 T: v3 WINs against Control C (the fix, not the data) | 0.55 |
+| A-4 | India day-1 T: v3 WINs against v1 | 0.55 |
+| A-5 | Rest of world day-1 T: no LOSS against v2 | 0.75 |
+| A-6 | India day-1 T: \|mean error\| of v3 < 0.30 °C | 0.65 |
+| A-7 | India day-1 T: v3 WINs against bias-corrected AIFS | 0.30 |
+| A-8 | Rest of world day-1 T: v3 WINs against bias-corrected AIFS | 0.35 |
+| A-9 | Rest of world day-1 SLP: v3 still LOSES against bias-corrected IFS | 0.85 |
+| A-10 | Over the weather families v2 and v3 share, v3 has fewer LOSS cells than v2 (v2 frozen, scored once on the same test period with the same scorer, excluding cells where v2 or v3 is the opponent) | 0.65 |
+
+## 7. Order (each step dated when done)
+
+1. This file committed (before any v3 code, training or test-period scoring data).
+2. v3 code (bias-adaptive guidance, per-system dropout, Control C option, test-period scorer) committed and checked on
+   synthetic data; addendum 1 with the exact parameter counts and the v2 checkpoint SHA-256.
+3. Train and select v3 and Control C (Colab). Allowed from now, since training and validation data end 2026-11-30.
+4. Fetch the guidance for 2026-12 → 2027-02 (monthly, as each month ends) and, after 2027-02-28, the test-period
+   observations (release `earth-data-v3`).
+5. One scoring run on 2026-12-01 → 2027-02-28, only when the weather file shows at least half the stations reporting
+   on or after 2027-02-28. Then one scoring run of frozen v2 on the same period (for A-10).
+6. Publish all families with losses; grade A-1 … A-10; GitHub and Hugging Face.

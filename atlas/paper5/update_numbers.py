@@ -34,9 +34,17 @@ def main():
     if os.path.exists(v2):
         from collections import Counter
         R = json.load(open(v2))["results"]
-        c = Counter(r["verdict"].split()[0] for r in R)
-        v2txt = (f"Atlas-Earth-10M-H was scored once on 2026: {c['WIN']} WIN, {c['TIE']} TIE and {c['LOSS']} LOSS of "
-                 f"{len(R)} comparisons (all in the repository).")
+        oth = [r for r in R if not r["opponent"].startswith("Atlas-Earth-10M v1")]
+        c = Counter(r["verdict"] for r in oth)
+        c1 = Counter(r["verdict"] for r in R if r["opponent"] == "Atlas-Earth-10M v1")
+        v2txt = (f"Atlas-Earth-10M-H was scored once on 2026: against the other systems {c['WIN']} WIN, {c['TIE']} TIE "
+                 f"and {c['LOSS']} LOSS of {len(oth)} comparisons; against v1 on the same site-hours {c1['WIN']} WIN, "
+                 f"{c1['TIE']} TIE and {c1['LOSS']} LOSS (the losses: India temperature, dew point and pressure).")
+        p1 = os.path.join(os.path.dirname(v2), "results_v1_2026.json")
+        if os.path.exists(p1):
+            d = Counter(r["verdict"] for r in json.load(open(p1))["results"])
+            v2txt += (f" The frozen v1, scored once on the same 2026 data, had {d['WIN']} WIN, {d['TIE']} TIE and "
+                      f"{d['LOSS']} LOSS.")
     else:
         v2txt = ("Its training and single 2026 "
                  "scoring run are pending; no 2026 error of any system has been computed.")

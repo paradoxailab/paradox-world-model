@@ -106,3 +106,20 @@ tested" only for a family won against every opponent above. Never "best in the w
 5. One scoring run on 2026-12-01 → 2027-02-28, only when the weather file shows at least half the stations reporting
    on or after 2027-02-28. Then one scoring run of frozen v2 on the same period (for A-10).
 6. Publish all families with losses; grade A-1 … A-10; GitHub and Hugging Face.
+
+## Addendum 1 (9 Dec 2026, 01:00 IST; before any v3 or Control C training)
+
+1. **Code** (step 2), checked on synthetic data only (`train_earth_v3.py --selftest`: trailing bias equals a direct
+   computation, 30 weather channels, short v3 run with resume, short Control C run): `atlas/earth/train_earth_v3.py`
+   (reuses `train_earth_v2.py`'s loop), `colab_earth_v3.sh`. Per-system dropout acts during training only.
+2. **Exact counts** (width 448): **Atlas-Earth-10M-A 9,944,048** trainable parameters; **Control C 9,942,320** (the
+   v2 architecture). Both ≤ 10,000,000.
+3. **Checkpoints:** v1, which both start from, has SHA-256 `4eab8ad2…839b`; the Colab script refuses any other file.
+   The v2 opponent checkpoint is `earth10mH_best.pt` as published on Hugging Face (PARADOXAIlabs/atlas-earth-10m-h,
+   `SHA256SUMS`). The training log prints its SHA-256.
+4. **Training data:** weather observations 2014-2025 plus release `earth-data-v2` (2026-01-01 → 2026-11-30), appended
+   with v1's scalers. Guidance: the Stage 2 archive (2024-02 → 2025-12) plus release `earth-guidance-v2`
+   (2026-01 → 2026-11).
+5. **The test-period scorer** (2026-12-01 → 2027-02-28: v3, Control C, frozen v1 and v2, IFS, GFS, AIFS) is not
+   written yet. It will be committed and checked on synthetic data, in a dated addendum, before the test-period
+   observations are fetched (step 4) and before the scoring run (step 5).

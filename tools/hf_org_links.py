@@ -27,15 +27,15 @@ def main(a):
         print("no existing org card:", type(e).__name__)
         cur = "---\ntitle: README\nemoji: 🌍\ncolorFrom: gray\ncolorTo: blue\nsdk: static\npinned: false\n---\n\n"
     import re
-    extra = (" · 💼 [LinkedIn: Anupam Singh](https://www.linkedin.com/in/anupam16singh/)"
+    extra = (" · 💼 [LinkedIn — Anupam Singh](https://www.linkedin.com/in/anupam16singh/)"
              " · 📰 [Substack](https://paradoxailab.substack.com) · ▶️ [YouTube](https://www.youtube.com/@paradoxailab)")
-    if "LinkedIn: Anupam Singh" not in cur:
-        m = re.search(r"\[LinkedIn: Aditya Kumar\]\([^)]+\)", cur)
+    if not re.search(r"\[LinkedIn[^\]]*Anupam Singh\]", cur):
+        m = re.search(r"\[LinkedIn[^\]]*Aditya Kumar\]\([^)]+\)", cur)
         if m:
             cur_links = cur[:m.end()] + extra + cur[m.end():]
         else:
             cur_links = cur
-            print("Links line with 'LinkedIn: Aditya Kumar' not found; links block only")
+            print("Links line with the Aditya Kumar LinkedIn link not found; links block only")
     else:
         cur_links = cur
     base = cur_links

@@ -56,7 +56,7 @@ run it governs. Where we lose, it is written down in the same table as where we 
 
 ## All models
 
-**68 models in six families** — every one with its version, parameters, data, result (wins and losses) and status in **[`MODELS_ALL.md`](MODELS_ALL.md)**, generated from [`models/series/SERIES.json`](models/series/SERIES.json) and [`tools/models_extra.json`](tools/models_extra.json) by [`tools/make_models_table.py`](tools/make_models_table.py).
+**73 models in seven families** (71 trained, 2 in training) — every one with its version, parameters, data, result (wins and losses) and status in **[`MODELS_ALL.md`](MODELS_ALL.md)**, generated from [`models/series/SERIES.json`](models/series/SERIES.json) and [`tools/models_extra.json`](tools/models_extra.json) by [`tools/make_models_table.py`](tools/make_models_table.py).
 
 <!-- models:start (written by tools/make_models_table.py) -->
 | Family | Models | Parameters | What it is for | Status |
@@ -67,6 +67,7 @@ run it governs. Where we lose, it is written down in the same table as where we 
 | [Atlas India / Delhi (PM2.5, with and without weather)](MODELS_ALL.md#atlas-india--delhi-pm25-with-and-without-weather) | 18 | 14.0K – 9.95M | 24 h PM2.5 at CPCB stations, Delhi and all-India; weather-aware variants | 6 reported, 6 not adopted, 4 adopted, 2 stage |
 | [Atlas-100M (one model for weather, air quality and traffic)](MODELS_ALL.md#atlas-100m-one-model-for-weather-air-quality-and-traffic) | 6 | 98.60M – 118.97M | 24 h station forecasts of weather, PM2.5 and road traffic from one shared core with per-domain adapters | 6 released |
 | [Atlas-WX (station weather, 1–7 days, 8,791 GHCNh stations worldwide)](MODELS_ALL.md#atlas-wx-station-weather-17-days-8791-ghcnh-stations-worldwide) | 6 | 9.94M – 251.88M | 1–7 day forecasts of temperature, dew point, wind, sea-level pressure (and 6 h rain in Stage 2) at weather stations | 4 not selected, 1 selected, 1 tested |
+| [Atlas-Earth (one model of the Earth elements, ≤ 10M parameters)](MODELS_ALL.md#atlas-earth-one-model-of-the-earth-elements--10m-parameters) | 5 | 9.89M – 9.99M | one shared model of weather, air quality, ocean, sea level, sunlight and soil, rivers and slow climate indices; v2 and v3 also read issued NWP forecasts | 2 tested, 2 in training, 1 validation only |
 <!-- models:end -->
 
 ## Latest: Atlas-100M, one model for weather, air quality and traffic (2026-11-21, v1.0)

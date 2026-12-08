@@ -67,7 +67,7 @@ def main():
          "Losses and models that were not adopted are listed with the rest.",
          "",
          "Weights: [huggingface.co/PARADOXAIlabs](https://huggingface.co/PARADOXAIlabs) (one repository per series model; "
-         "Atlas-100M variants inside `atlas-100m`; Atlas-WX in `atlas-wx`). Series files are also in "
+         "Atlas-100M variants inside `atlas-100m`; Atlas-WX in `atlas-wx`; Atlas-Earth in `atlas-earth-10m` and `atlas-earth-10m-h`). Series files are also in "
          "[`models/series/`](models/series) with SHA-256 in `SHA256SUMS`.",
          "",
          "## Summary by family",

@@ -13,7 +13,7 @@ governs. Losses are listed with wins. No "best in the world" claim is made anywh
 | **Atlas-Earth-10M-H** (v2, hybrid) | 9,942,320 | v1 warm-started, plus guidance from IFS/GFS/AIFS, GFS-Wave and GFS land through a zero-initialised rank-32 layer | **2026 test: 160 WIN, 16 TIE, 24 LOSS** of 200 (frozen v1 on the same 2026 data: 138 / 21 / 41); **vs v1: 41 WIN, 3 LOSS** (losses: India T, Td, SLP); 33 of 46 families won against every system tested | [`atlas/earth/results_v2/SUMMARY.md`](atlas/earth/results_v2/SUMMARY.md) · [HF](https://huggingface.co/PARADOXAIlabs/atlas-earth-10m-h) |
 | Weather-only control | 9,989,650 | Same design, weather only (prediction E-10) | 2024 weather validation 0.25077 vs Atlas-Earth 0.25876: joint training costs weather **3.19%** (E-10 failed, limit 3%) | [`atlas/earth/results/train_wxonly10m.log`](atlas/earth/results/train_wxonly10m.log) |
 
-All 68 models: [`MODELS_ALL.md`](MODELS_ALL.md).
+All 73 models in 7 families (71 trained, 2 in training): [`MODELS_ALL.md`](MODELS_ALL.md).
 
 ## 2. Atlas-Earth-10M in detail
 

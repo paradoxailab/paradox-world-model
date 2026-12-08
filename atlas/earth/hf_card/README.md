@@ -65,6 +65,14 @@ Atlas-WX Stage 2 (the lab's NWP-reading weather model), Google DeepMind FGN2 (We
 Microsoft Aurora 1.0, NOAA STOFS (sea level), the National Water Model and GloFAS (rivers), the IRI ENSO plume.
 **No "best in the world" claim is made.**
 
+## 2026: the frozen v1 scored again, and its successor
+
+The same checkpoint, unchanged, was scored once on **2026 (Jan–Nov)** with the same scorer and opponents as its hybrid
+successor: **138 WIN · 21 TIE · 41 LOSS** (200 comparisons). The successor,
+**[Atlas-Earth-10M-H](https://huggingface.co/PARADOXAIlabs/atlas-earth-10m-h)** (v1 + NWP guidance, 9.94M
+parameters), scored **160 · 16 · 24** on the same data. It beats v1 on 41 of 44 shared comparisons and is worse only
+on India weather (T, Td, SLP), where v1 remains the better of the two. Files: GitHub `atlas/earth/results_v2/`.
+
 ## Predictions (scored once)
 
 | | Prediction | P | Outcome |

@@ -51,6 +51,22 @@ bootstrap 95% interval excludes 0; **LOSS** the mirror; otherwise **TIE**.
 - **India weather:** loses to bias-corrected NWP on T, Td and SLP, and is worse than v1 there.
 - **Wave height day 1:** bias-corrected ECMWF WAM is better.
 
+### Why v2 regressed on India weather (post-hoc diagnostic; changes no result)
+
+v2 was **17% better than v1 in India on the Sep–Dec 2025 validation** (T 0.837 vs 1.007 °C) but 9% worse in 2026,
+and **with guidance switched off it equals v1** (1.178 vs 1.176). The cause is mostly **AIFS**. Its afternoon
+temperature bias at the 112 Indian stations was −0.4 to −0.9 °C through the training window (2024-03 → 2025-08),
+which v2 learned to correct. It moved to about +0.2 °C in Jun–Sep 2026, after **AIFS Single v2 became operational on
+12 May 2026**, and v2 overshot. With AIFS guidance switched off, v2's India T MAE is 1.206 °C. Full report:
+`diag_india/DIAG_INDIA.md`.
+
+![AIFS bias shift and v2's India regression](diag_india/india_aifs_shift.png)
+
+The fix — each forecast corrected by its own trailing 30-day bias before the model reads it, plus per-system
+dropout — is pre-registered as Atlas-Earth-10M-A (v3,
+[`atlas/PREREG_EARTH_V3.md`](https://github.com/paradoxailab/paradox-world-model/blob/main/atlas/PREREG_EARTH_V3.md)),
+tested once on 2026-12-01 → 2027-02-28.
+
 ### Not tested
 
 Atlas-WX Stage 2, FGN2 (WeatherNext 2), FourCastNet v2, Aurora 1.0, STOFS, the National Water Model, GloFAS; the slow
@@ -79,7 +95,8 @@ climate indices (11 months too short). **No "best in the world" claim is made.**
 | `earth10mH_best.pt` | the tested checkpoint (step 40,000, chosen on Sep–Dec 2025 validation); weights, config, v1 scalers |
 | `earth10mH_hist.json` | validation history |
 | `results/` | `SUMMARY.md`, `RESULTS.md` (every comparison), `results.json`, `PREDICTIONS.md`, the frozen v1's 2026 run, logs |
-| `figs/` | the two figures above |
+| `figs/` | the 2026 figures |
+| `diag_india/` | the post-hoc India diagnostic: report, data, figure |
 | `SHA256SUMS` | SHA-256 of every file |
 
 Training: warm start from v1 (SHA-256 `4eab8ad2ea8d444fbe5ceb8ac34e03021c0de4ee6c4edb18d32145fb9161839b`), 40,000

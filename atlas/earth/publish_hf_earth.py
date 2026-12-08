@@ -60,7 +60,7 @@ def main(a):
     api.create_repo(RID, repo_type="model", exist_ok=True)
     ops = [CommitOperationAdd("README.md", card), CommitOperationAdd("SHA256SUMS", sp)]
     ops += [CommitOperationAdd(dst, src) for dst, src in files.items()]
-    api.create_commit(RID, ops, commit_message="Atlas-Earth-10M: tested checkpoint and the 2025 results (155 WIN, 33 TIE, 48 LOSS)")
+    api.create_commit(RID, ops, commit_message=os.environ.get("HF_MSG", "Atlas-Earth-10M: tested checkpoint and the 2025 results (155 WIN, 33 TIE, 48 LOSS)"))
     info = api.model_info(RID, files_metadata=True)
     got = {}
     for s in info.siblings:

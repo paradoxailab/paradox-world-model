@@ -33,6 +33,9 @@ def plan(runs):
             files[f"results/{os.path.basename(p)}"] = p
     for p in sorted(glob.glob(os.path.join(res, "figs", "*.png"))):
         files[f"figs/{os.path.basename(p)}"] = p
+    for p in sorted(glob.glob(os.path.join(res, "diag_india", "*"))):
+        if os.path.isfile(p) and not p.endswith(".log"):
+            files[f"diag_india/{os.path.basename(p)}"] = p
     return files, missing
 
 
@@ -60,7 +63,7 @@ def main(a):
     api.create_repo(RID, repo_type="model", exist_ok=True)
     ops = [CommitOperationAdd("README.md", card), CommitOperationAdd("SHA256SUMS", sp)]
     ops += [CommitOperationAdd(dst, src) for dst, src in files.items()]
-    api.create_commit(RID, ops, commit_message="Atlas-Earth-10M-H: tested checkpoint and the 2026 results (160 WIN, 16 TIE, 24 LOSS; 41 WIN, 3 LOSS vs v1)")
+    api.create_commit(RID, ops, commit_message=os.environ.get("HF_MSG", "Atlas-Earth-10M-H: tested checkpoint and the 2026 results (160 WIN, 16 TIE, 24 LOSS; 41 WIN, 3 LOSS vs v1)"))
     info = api.model_info(RID, files_metadata=True)
     got = {}
     for s in info.siblings:

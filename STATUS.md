@@ -10,7 +10,7 @@ governs. Losses are listed with wins. No "best in the world" claim is made anywh
 | **Atlas-100M** | 98,599,994 | 24 h station forecasts of weather, PM2.5 and road traffic from one shared core | **Weather WIN 100/100** against ten zero-shot opponents; air quality WIN against 7 of 9 foundation models; traffic a clear loss against specialists | [`atlas/m100/RESULTS.md`](atlas/m100/RESULTS.md) · [HF](https://huggingface.co/PARADOXAIlabs/atlas-100m) |
 | **Atlas-WX Stage 2** | 10,932,172 | Station weather 1–7 days at 8,791 stations; reads issued IFS, GFS, AIFS forecasts | **2025 test: 739 WIN, 40 TIE, 21 LOSS** of 810 (losses: sea-level pressure, India 6 h rain, one dew-point cell) | [`atlas/wx/results/TEST_2025.md`](atlas/wx/results/TEST_2025.md) · [HF](https://huggingface.co/PARADOXAIlabs/atlas-wx) |
 | **Atlas-Earth-10M** (flagship) | 9,889,808 | One model of seven Earth elements: weather, air, ocean, sea level, sunlight and soil, rivers, slow climate indices; no NWP input | **2025 test: 155 WIN, 33 TIE, 48 LOSS** of 236; wins every tested opponent on India next-day PM2.5, NO₂, O₃ (near zero-shot) and US soil; loses weather to bias-corrected NWP, waves to GFS-Wave and WAM | [`atlas/earth/results/SUMMARY.md`](atlas/earth/results/SUMMARY.md) · [HF](https://huggingface.co/PARADOXAIlabs/atlas-earth-10m) |
-| **Atlas-Earth-10M-H** (v2, hybrid) | 9,942,320 | v1 warm-started, plus guidance from IFS/GFS/AIFS, GFS-Wave and GFS land through a zero-initialised rank-32 layer | **2026 test: 160 WIN, 16 TIE, 24 LOSS** of 200 (frozen v1 on the same 2026 data: 138 / 21 / 41); **vs v1: 41 WIN, 3 LOSS** (losses: India T, Td, SLP); 33 of 46 families won against every system tested | [`atlas/earth/results_v2/SUMMARY.md`](atlas/earth/results_v2/SUMMARY.md) |
+| **Atlas-Earth-10M-H** (v2, hybrid) | 9,942,320 | v1 warm-started, plus guidance from IFS/GFS/AIFS, GFS-Wave and GFS land through a zero-initialised rank-32 layer | **2026 test: 160 WIN, 16 TIE, 24 LOSS** of 200 (frozen v1 on the same 2026 data: 138 / 21 / 41); **vs v1: 41 WIN, 3 LOSS** (losses: India T, Td, SLP); 33 of 46 families won against every system tested | [`atlas/earth/results_v2/SUMMARY.md`](atlas/earth/results_v2/SUMMARY.md) · [HF](https://huggingface.co/PARADOXAIlabs/atlas-earth-10m-h) |
 | Weather-only control | 9,989,650 | Same design, weather only (prediction E-10) | 2024 weather validation 0.25077 vs Atlas-Earth 0.25876: joint training costs weather **3.19%** (E-10 failed, limit 3%) | [`atlas/earth/results/train_wxonly10m.log`](atlas/earth/results/train_wxonly10m.log) |
 
 All 68 models: [`MODELS_ALL.md`](MODELS_ALL.md).
@@ -51,10 +51,11 @@ Forecasts committed publicly **before** their weather happens, on branch `wx-liv
 
 Done 7 Dec 2026: Atlas-Earth-10M published on Hugging Face ([PARADOXAIlabs/atlas-earth-10m](https://huggingface.co/PARADOXAIlabs/atlas-earth-10m)), checkpoint SHA-256 verified.
 
+Done 8 Dec 2026: Atlas-Earth-10M-H trained, scored once on 2026 and published on Hugging Face ([PARADOXAIlabs/atlas-earth-10m-h](https://huggingface.co/PARADOXAIlabs/atlas-earth-10m-h)), checkpoint SHA-256 verified.
+
 
 | Item | Who |
 |---|---|
-| Publish Atlas-Earth-10M-H on Hugging Face (`publish_hf_earth_v2.py`, Colab secret HF_TOKEN) | Lab |
 | Find why v2 regressed on India weather | Lab |
 | FGN2 (WeatherNext 2) data request form | Lab owner |
 | GitHub releases `atlas-wx-test2025`, `atlas-wx-stage1` from `releases/*.md` | Lab owner |

@@ -1,7 +1,7 @@
 # Atlas-Earth-10M-H (v2): 2026 test results
 
 **One 9.94M-parameter model, scored once on 1 Jan – 30 Nov 2026 under rules fixed before training
-([atlas/PREREG_EARTH_V2.md](../../PREREG_EARTH_V2.md)). Every comparison is published, losses included.**
+([atlas/PREREG_EARTH_V2.md](../../PREREG_EARTH_V2.md)). Checkpoint: [huggingface.co/PARADOXAIlabs/atlas-earth-10m-h](https://huggingface.co/PARADOXAIlabs/atlas-earth-10m-h) (SHA-256 verified). Every comparison is published, losses included.**
 
 | | |
 |---|---|

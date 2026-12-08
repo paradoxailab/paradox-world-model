@@ -1,0 +1,62 @@
+{
+ "station": "42182",
+ "name": "New Delhi-Safdarjung",
+ "url": "https://city.imd.gov.in/citywx/citywxnew.php?id=42182",
+ "sha256": "ff445b02dbaa1de5d3f76ad57fe791fc2dd35ebed889d543afbb170f426f3c4d",
+ "dated": "Dec 08, 2026",
+ "forecast": [
+  {
+   "date": "08-Dec",
+   "tmin": 9.0,
+   "tmax": 25.0,
+   "weather": "Partly cloudy sky"
+  },
+  {
+   "date": "09-Dec",
+   "tmin": 10.0,
+   "tmax": 24.0,
+   "weather": "Shallow Fog"
+  },
+  {
+   "date": "10-Dec",
+   "tmin": 11.0,
+   "tmax": 25.0,
+   "weather": "Moderate Fog"
+  },
+  {
+   "date": "11-Dec",
+   "tmin": 12.0,
+   "tmax": 25.0,
+   "weather": "Generally cloudy sky with Light Rain or Drizzle"
+  },
+  {
+   "date": "12-Dec",
+   "tmin": 12.0,
+   "tmax": 24.0,
+   "weather": "Moderate Fog"
+  },
+  {
+   "date": "13-Dec",
+   "tmin": 11.0,
+   "tmax": 22.0,
+   "weather": "Moderate Fog"
+  },
+  {
+   "date": "14-Dec",
+   "tmin": 9.0,
+   "tmax": 22.0,
+   "weather": "Moderate Fog"
+  }
+ ],
+ "observed": {
+  "max_temp": "25.5",
+  "max_recorded_on": "08/12/26",
+  "min_temp": "9.2",
+  "min_recorded_on": "08/12/26",
+  "rain_24h": "NIL",
+  "rh_0830": "90",
+  "rh_1730": "55"
+ },
+ "parsed_ok": true,
+ "text": "Weather Report\nLocal Weather Report and Forecast For:\nNew Delhi-Safdarjung\nDated :Dec 08, 2026\nPast 24 Hours Weather Data |\nMaximum Temp( o C) (Recorded. on 08/12/26)\n|\n25.5\n|\nDeparture from Normal( o C)\n|\n0.7\n|\nMinimum Temp ( o C) (Recorded. on 08/12/26)\n|\n9.2\n|\nDeparture from Normal( o C)\n|\n-0.4\n|\n24 Hours Rainfall (mm) (Recorded from 0830 hrs IST\nof yesterday to 0830 hrs IST of today)\n|\nNIL\n|\nR.H. at 0830 hrs (%)\n|\n90\n|\nR.H. at 1730 hrs (%) (Recorded. on 08/12/26)\n|\n55\n|\nTodays Sunset (IST)\n|\n17:24\n|\nTommorows Sunrise (IST)\n|\n07:01\n|\nMoonset (IST)\n|\n16:39\n|\nMoonrise (IST)\n|\n06:24\n|\n|\n7 Day's Forecast |\nDate |\nMin Temp |\nMax Temp |\nWeather |\n08-Dec |\n9.0 |\n25.0 |\n|\nPartly cloudy sky |\n09-Dec |\n10.0 |\n24.0 |\n|\nShallow Fog |\n10-Dec |\n11.0 |\n25.0 |\n|\nModerate Fog |\n11-Dec |\n12.0 |\n25.0 |\n|\nGenerally cloudy sky with Light Rain or Drizzle |\n12-Dec |\n12.0 |\n24.0 |\n|\nModerate Fog |\n13-Dec |\n11.0 |\n22.0 |\n|\nModerate Fog |\n14-Dec |\n9.0 |\n22.0 |\n|\nModerate Fog |\n|\nClimatological & Extreme Weather Information"
+}

@@ -25,5 +25,7 @@ for tag, dest in (("earth-data-v1", os.environ["EARTH_DATA"]), ("earth-opponents
             assert hashlib.sha256(open(f, "rb").read()).hexdigest() == want, (tag, a["name"])
 print("releases ok", flush=True)
 EOF
-python3 -u atlas/earth/diag_india_v2.py --v1 "$ATLAS_OUT/earth10m_best.pt" --v2 "$ATLAS_OUT/earth10mH_best.pt" \
+test -f "$ATLAS_OUT/diag_india/diag_india.json" || python3 -u atlas/earth/diag_india_v2.py --v1 "$ATLAS_OUT/earth10m_best.pt" --v2 "$ATLAS_OUT/earth10mH_best.pt" \
         --nwp "$NWP_DATA" --guide "$EARTH_GUIDE" --extend "$EARTH_V2" --out "$ATLAS_OUT/diag_india" 2>&1 | tee "$ATLAS_OUT/diag_india.log"
+python3 -u atlas/earth/diag_india_nwp.py --v2 "$ATLAS_OUT/earth10mH_best.pt" --nwp "$NWP_DATA" --guide "$EARTH_GUIDE" \
+        --extend "$EARTH_V2" --out "$ATLAS_OUT/diag_india" 2>&1 | tee "$ATLAS_OUT/diag_india_nwp.log"

@@ -48,4 +48,7 @@ import diag_india_v2 as D
 st = json.load(open(os.path.join(tmp, "stations.json")))
 D.main(argparse.Namespace(v1=os.path.join(T.OUT, "earth10m_best.pt"), v2=os.path.join(T.OUT, "earth10mH_best.pt"), nwp=nwp,
                           guide=gdir, extend=d2, out=os.path.join(tmp, "diag"), india_prefix=st[0]["id"][:4]))
+import diag_india_nwp as N
+N.main(argparse.Namespace(v2=os.path.join(T.OUT, "earth10mH_best.pt"), nwp=nwp, guide=gdir, extend=d2,
+                          out=os.path.join(tmp, "diag"), india_prefix=st[0]["id"][:4]))
 print("DIAG SELFTEST OK")

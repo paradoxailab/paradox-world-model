@@ -1,0 +1,253 @@
+09:24:54 weather: 8791 sites x 105192 h x 5 vars; present 0.676; split {'train': (0, 87648), 'val': (87648, 96432), 'test': (96432, 105192)}
+09:25:06 air: 1281 sites x 105192 h x 3 vars; present 0.107; split {'train': (0, 87648), 'val': (87648, 96432), 'test': (96432, 105192)}
+09:25:09 ocean: 376 sites x 105192 h x 3 vars; present 0.491; split {'train': (0, 87648), 'val': (87648, 96432), 'test': (96432, 105192)}
+09:25:10 sealevel: 4 sites left out (< 5% of training steps present): [np.str_('uhslc289'), np.str_('uhslc429'), np.str_('uhslc434'), np.str_('uhslc545')]
+09:25:10 sealevel: 200 sites x 105192 h x 1 vars; present 0.884; split {'train': (0, 87648), 'val': (87648, 96432), 'test': (96432, 105192)}
+09:25:14 uscrn: 155 sites x 105192 h x 7 vars; present 0.777; split {'train': (0, 87648), 'val': (87648, 96432), 'test': (96432, 105192)}
+09:25:15 rivers: 137 sites left out (< 5% of training steps present): [np.str_('01029100'), np.str_('011151843'), np.str_('0112779610'), np.str_('01573684'), np.str_('01576381'), np.str_('0163287828'), np.str_('01671200'), np.str_('02086799'), np.str_('02103770'), np.str_('0215329875'), np.str_('0216239615'), np.str_('021624101')]
+09:25:17 rivers: 8478 sites x 4383 D x 1 vars; present 0.933; split {'train': (0, 3652), 'val': (3652, 4018), 'test': (4018, 4383)}
+09:25:17 slow: 7 sites x 912 M x 1 vars; present 0.857; split {'train': (0, 780), 'val': (780, 816), 'test': (816, 912)}
+09:28:26 guidance weather ifs: 999 days with a run
+09:31:07 guidance weather gfs: 1034 days with a run
+09:35:07 guidance weather aifs: 991 days with a run
+09:35:07 guidance weather: 999 of 1034 days, site-days present 0.966
+09:35:08 guidance ocean: 1034 of 1034 days, site-days present 0.754
+09:35:09 guidance uscrn: 1034 of 1034 days, site-days present 1.000
+09:35:10 Atlas-Earth-10M-H: ['weather', 'air', 'ocean', 'sealevel', 'uscrn', 'rivers', 'slow']; d=448; 9,942,320 trainable parameters (limit 10,000,000); v1 /content/drive/MyDrive/PWM-EARTH/runs/earth10m_best.pt sha256 4eab8ad2ea8d444fbe5ceb8ac34e03021c0de4ee6c4edb18d32145fb9161839b
+09:35:11 function-preserving check: max |v2 - v1| at step 0 = 0
+09:35:37 step 200 weather loss 0.0952 lr 6.03e-05 0.100s/step
+09:35:55 step 400 weather loss 0.0914 lr 1.20e-04 0.091s/step
+09:36:12 step 600 air loss 0.0979 lr 1.80e-04 0.085s/step
+09:36:31 step 800 weather loss 0.0857 lr 2.40e-04 0.092s/step
+09:36:50 step 1000 air loss 0.0848 lr 3.00e-04 0.094s/step
+09:37:07 step 1200 weather loss 0.0839 lr 2.99e-04 0.085s/step
+09:37:24 step 1400 weather loss 0.0838 lr 2.99e-04 0.088s/step
+09:37:42 step 1600 uscrn loss 0.0691 lr 2.99e-04 0.089s/step
+09:37:59 step 1800 air loss 0.0909 lr 2.99e-04 0.086s/step
+09:38:16 step 2000 uscrn loss 0.0609 lr 2.98e-04 0.084s/step
+09:38:20 VAL step 2000: mean 0.20249 weather 0.2095 air 0.2594 ocean 0.2304 sealevel 0.1766 uscrn 0.1149 rivers 0.2242
+09:38:20   new best -> /content/drive/MyDrive/PWM-EARTH/runs/earth10mH_best.pt
+09:38:39 step 2200 ocean loss 0.0663 lr 2.98e-04 0.114s/step
+09:38:57 step 2400 weather loss 0.0805 lr 2.97e-04 0.090s/step
+09:39:15 step 2600 weather loss 0.0852 lr 2.97e-04 0.091s/step
+09:39:33 step 2800 weather loss 0.0830 lr 2.96e-04 0.089s/step
+09:39:51 step 3000 weather loss 0.0843 lr 2.96e-04 0.091s/step
+09:40:09 step 3200 air loss 0.0808 lr 2.95e-04 0.091s/step
+09:40:27 step 3400 air loss 0.0864 lr 2.95e-04 0.091s/step
+09:40:45 step 3600 weather loss 0.0826 lr 2.94e-04 0.089s/step
+09:41:03 step 3800 ocean loss 0.0713 lr 2.93e-04 0.090s/step
+09:41:21 step 4000 air loss 0.0927 lr 2.93e-04 0.089s/step
+09:41:25 VAL step 4000: mean 0.19777 weather 0.1984 air 0.2581 ocean 0.2150 sealevel 0.1808 uscrn 0.1096 rivers 0.2247
+09:41:25   new best -> /content/drive/MyDrive/PWM-EARTH/runs/earth10mH_best.pt
+09:41:43 step 4200 rivers loss 0.1213 lr 2.92e-04 0.110s/step
+09:42:00 step 4400 weather loss 0.0813 lr 2.91e-04 0.085s/step
+09:42:18 step 4600 weather loss 0.0815 lr 2.90e-04 0.090s/step
+09:42:36 step 4800 air loss 0.0780 lr 2.89e-04 0.091s/step
+09:42:54 step 5000 weather loss 0.0817 lr 2.89e-04 0.089s/step
+09:43:12 step 5200 ocean loss 0.0663 lr 2.88e-04 0.088s/step
+09:43:30 step 5400 weather loss 0.0808 lr 2.87e-04 0.090s/step
+09:43:47 step 5600 air loss 0.0999 lr 2.86e-04 0.086s/step
+09:44:04 step 5800 air loss 0.0835 lr 2.85e-04 0.087s/step
+09:44:23 step 6000 uscrn loss 0.0583 lr 2.84e-04 0.092s/step
+09:44:26 VAL step 6000: mean 0.19633 weather 0.1961 air 0.2592 ocean 0.2158 sealevel 0.1768 uscrn 0.1025 rivers 0.2276
+09:44:27   new best -> /content/drive/MyDrive/PWM-EARTH/runs/earth10mH_best.pt
+09:44:45 step 6200 weather loss 0.0794 lr 2.83e-04 0.111s/step
+09:45:02 step 6400 weather loss 0.0796 lr 2.81e-04 0.087s/step
+09:45:20 step 6600 weather loss 0.0837 lr 2.80e-04 0.089s/step
+09:45:37 step 6800 weather loss 0.0811 lr 2.79e-04 0.084s/step
+09:45:54 step 7000 weather loss 0.0802 lr 2.78e-04 0.088s/step
+09:46:11 step 7200 uscrn loss 0.0580 lr 2.77e-04 0.084s/step
+09:46:28 step 7400 weather loss 0.0830 lr 2.75e-04 0.084s/step
+09:46:45 step 7600 weather loss 0.0814 lr 2.74e-04 0.088s/step
+09:47:04 step 7800 air loss 0.1038 lr 2.73e-04 0.091s/step
+09:47:21 step 8000 rivers loss 0.1190 lr 2.71e-04 0.087s/step
+09:47:25 VAL step 8000: mean 0.19671 weather 0.1958 air 0.2596 ocean 0.2186 sealevel 0.1775 uscrn 0.1024 rivers 0.2264
+09:47:44 step 8200 weather loss 0.0819 lr 2.70e-04 0.114s/step
+09:48:01 step 8400 weather loss 0.0792 lr 2.69e-04 0.086s/step
+09:48:19 step 8600 weather loss 0.0839 lr 2.67e-04 0.092s/step
+09:48:37 step 8800 air loss 0.1197 lr 2.66e-04 0.087s/step
+09:48:54 step 9000 ocean loss 0.0614 lr 2.64e-04 0.086s/step
+09:49:11 step 9200 weather loss 0.0780 lr 2.63e-04 0.085s/step
+09:49:29 step 9400 rivers loss 0.1205 lr 2.61e-04 0.092s/step
+09:49:46 step 9600 weather loss 0.0823 lr 2.59e-04 0.084s/step
+09:50:03 step 9800 weather loss 0.0773 lr 2.58e-04 0.087s/step
+09:50:21 step 10000 ocean loss 0.0618 lr 2.56e-04 0.086s/step
+09:50:25 VAL step 10000: mean 0.19562 weather 0.1935 air 0.2589 ocean 0.2083 sealevel 0.1834 uscrn 0.1020 rivers 0.2276
+09:50:25   new best -> /content/drive/MyDrive/PWM-EARTH/runs/earth10mH_best.pt
+09:50:44 step 10200 weather loss 0.0810 lr 2.54e-04 0.115s/step
+09:51:01 step 10400 weather loss 0.0823 lr 2.53e-04 0.088s/step
+09:51:20 step 10600 weather loss 0.0781 lr 2.51e-04 0.095s/step
+09:51:39 step 10800 weather loss 0.0779 lr 2.49e-04 0.093s/step
+09:51:57 step 11000 weather loss 0.0815 lr 2.47e-04 0.090s/step
+09:52:15 step 11200 weather loss 0.0791 lr 2.46e-04 0.090s/step
+09:52:32 step 11400 weather loss 0.0798 lr 2.44e-04 0.087s/step
+09:52:50 step 11600 weather loss 0.0776 lr 2.42e-04 0.091s/step
+09:53:07 step 11800 air loss 0.0823 lr 2.40e-04 0.085s/step
+09:53:25 step 12000 weather loss 0.0817 lr 2.38e-04 0.086s/step
+09:53:29 VAL step 12000: mean 0.19437 weather 0.1935 air 0.2590 ocean 0.2093 sealevel 0.1801 uscrn 0.0981 rivers 0.2261
+09:53:29   new best -> /content/drive/MyDrive/PWM-EARTH/runs/earth10mH_best.pt
+09:53:47 step 12200 uscrn loss 0.0534 lr 2.36e-04 0.111s/step
+09:54:04 step 12400 weather loss 0.0791 lr 2.34e-04 0.086s/step
+09:54:22 step 12600 weather loss 0.0799 lr 2.32e-04 0.089s/step
+09:54:40 step 12800 uscrn loss 0.0553 lr 2.30e-04 0.091s/step
+09:54:57 step 13000 sealevel loss 0.0536 lr 2.28e-04 0.085s/step
+09:55:15 step 13200 uscrn loss 0.0575 lr 2.26e-04 0.089s/step
+09:55:34 step 13400 weather loss 0.0794 lr 2.24e-04 0.095s/step
+09:55:52 step 13600 weather loss 0.0810 lr 2.22e-04 0.089s/step
+09:56:10 step 13800 ocean loss 0.0590 lr 2.20e-04 0.091s/step
+09:56:28 step 14000 weather loss 0.0797 lr 2.18e-04 0.089s/step
+09:56:31 VAL step 14000: mean 0.19362 weather 0.1922 air 0.2584 ocean 0.2067 sealevel 0.1788 uscrn 0.1008 rivers 0.2247
+09:56:32   new best -> /content/drive/MyDrive/PWM-EARTH/runs/earth10mH_best.pt
+09:56:51 step 14200 air loss 0.0815 lr 2.16e-04 0.116s/step
+09:57:08 step 14400 weather loss 0.0785 lr 2.14e-04 0.087s/step
+09:57:26 step 14600 weather loss 0.0800 lr 2.12e-04 0.091s/step
+09:57:44 step 14800 weather loss 0.0803 lr 2.10e-04 0.090s/step
+09:58:03 step 15000 weather loss 0.0817 lr 2.07e-04 0.091s/step
+09:58:21 step 15200 ocean loss 0.0614 lr 2.05e-04 0.090s/step
+09:58:37 step 15400 weather loss 0.0781 lr 2.03e-04 0.083s/step
+09:58:55 step 15600 ocean loss 0.0633 lr 2.01e-04 0.088s/step
+09:59:12 step 15800 weather loss 0.0808 lr 1.99e-04 0.088s/step
+09:59:31 step 16000 weather loss 0.0787 lr 1.96e-04 0.090s/step
+09:59:34 VAL step 16000: mean 0.19249 weather 0.1916 air 0.2579 ocean 0.2053 sealevel 0.1754 uscrn 0.0991 rivers 0.2255
+09:59:35   new best -> /content/drive/MyDrive/PWM-EARTH/runs/earth10mH_best.pt
+09:59:54 step 16200 ocean loss 0.0601 lr 1.94e-04 0.116s/step
+10:00:11 step 16400 uscrn loss 0.0739 lr 1.92e-04 0.087s/step
+10:00:29 step 16600 weather loss 0.0818 lr 1.90e-04 0.091s/step
+10:00:46 step 16800 weather loss 0.0789 lr 1.87e-04 0.084s/step
+10:01:03 step 17000 ocean loss 0.0595 lr 1.85e-04 0.086s/step
+10:01:21 step 17200 rivers loss 0.1265 lr 1.83e-04 0.087s/step
+10:01:38 step 17400 sealevel loss 0.0538 lr 1.80e-04 0.087s/step
+10:01:55 step 17600 air loss 0.1024 lr 1.78e-04 0.084s/step
+10:02:12 step 17800 weather loss 0.0796 lr 1.76e-04 0.087s/step
+10:02:30 step 18000 weather loss 0.0796 lr 1.73e-04 0.088s/step
+10:02:34 VAL step 18000: mean 0.19170 weather 0.1906 air 0.2600 ocean 0.2036 sealevel 0.1740 uscrn 0.0960 rivers 0.2261
+10:02:34   new best -> /content/drive/MyDrive/PWM-EARTH/runs/earth10mH_best.pt
+10:02:52 step 18200 weather loss 0.0813 lr 1.71e-04 0.109s/step
+10:03:10 step 18400 rivers loss 0.1402 lr 1.69e-04 0.091s/step
+10:03:27 step 18600 weather loss 0.0827 lr 1.66e-04 0.086s/step
+10:03:45 step 18800 air loss 0.0929 lr 1.64e-04 0.087s/step
+10:04:02 step 19000 weather loss 0.0821 lr 1.62e-04 0.087s/step
+10:04:20 step 19200 ocean loss 0.0629 lr 1.59e-04 0.087s/step
+10:04:37 step 19400 weather loss 0.0811 lr 1.57e-04 0.087s/step
+10:04:54 step 19600 air loss 0.0824 lr 1.55e-04 0.084s/step
+10:05:11 step 19800 uscrn loss 0.0510 lr 1.52e-04 0.087s/step
+10:05:30 step 20000 weather loss 0.0794 lr 1.50e-04 0.092s/step
+10:05:34 VAL step 20000: mean 0.19082 weather 0.1899 air 0.2580 ocean 0.2034 sealevel 0.1742 uscrn 0.0949 rivers 0.2246
+10:05:34   new best -> /content/drive/MyDrive/PWM-EARTH/runs/earth10mH_best.pt
+10:05:52 step 20200 weather loss 0.0791 lr 1.48e-04 0.112s/step
+10:06:11 step 20400 air loss 0.0938 lr 1.45e-04 0.093s/step
+10:06:29 step 20600 sealevel loss 0.0544 lr 1.43e-04 0.089s/step
+10:06:47 step 20800 ocean loss 0.0611 lr 1.41e-04 0.093s/step
+10:07:04 step 21000 weather loss 0.0773 lr 1.38e-04 0.086s/step
+10:07:22 step 21200 weather loss 0.0772 lr 1.36e-04 0.087s/step
+10:07:40 step 21400 uscrn loss 0.0491 lr 1.34e-04 0.092s/step
+10:07:59 step 21600 sealevel loss 0.0556 lr 1.31e-04 0.092s/step
+10:08:17 step 21800 air loss 0.0978 lr 1.29e-04 0.090s/step
+10:08:34 step 22000 air loss 0.0950 lr 1.27e-04 0.089s/step
+10:08:38 VAL step 22000: mean 0.19001 weather 0.1899 air 0.2573 ocean 0.2031 sealevel 0.1731 uscrn 0.0944 rivers 0.2223
+10:08:38   new best -> /content/drive/MyDrive/PWM-EARTH/runs/earth10mH_best.pt
+10:08:57 step 22200 uscrn loss 0.0546 lr 1.24e-04 0.111s/step
+10:09:15 step 22400 ocean loss 0.0601 lr 1.22e-04 0.093s/step
+10:09:33 step 22600 air loss 0.0837 lr 1.20e-04 0.090s/step
+10:09:51 step 22800 weather loss 0.0781 lr 1.17e-04 0.090s/step
+10:10:08 step 23000 rivers loss 0.1213 lr 1.15e-04 0.087s/step
+10:10:26 step 23200 air loss 0.0896 lr 1.13e-04 0.089s/step
+10:10:45 step 23400 sealevel loss 0.0548 lr 1.10e-04 0.092s/step
+10:11:02 step 23600 weather loss 0.0766 lr 1.08e-04 0.089s/step
+10:11:20 step 23800 weather loss 0.0768 lr 1.06e-04 0.089s/step
+10:11:38 step 24000 weather loss 0.0799 lr 1.04e-04 0.087s/step
+10:11:41 VAL step 24000: mean 0.18998 weather 0.1887 air 0.2581 ocean 0.2030 sealevel 0.1726 uscrn 0.0944 rivers 0.2231
+10:11:42   new best -> /content/drive/MyDrive/PWM-EARTH/runs/earth10mH_best.pt
+10:11:59 step 24200 ocean loss 0.0600 lr 1.01e-04 0.109s/step
+10:12:18 step 24400 sealevel loss 0.0548 lr 9.92e-05 0.095s/step
+10:12:36 step 24600 ocean loss 0.0593 lr 9.70e-05 0.088s/step
+10:12:54 step 24800 air loss 0.0833 lr 9.48e-05 0.091s/step
+10:13:11 step 25000 weather loss 0.0786 lr 9.26e-05 0.087s/step
+10:13:29 step 25200 weather loss 0.0794 lr 9.04e-05 0.090s/step
+10:13:48 step 25400 uscrn loss 0.0549 lr 8.83e-05 0.091s/step
+10:14:05 step 25600 ocean loss 0.0616 lr 8.61e-05 0.089s/step
+10:14:24 step 25800 weather loss 0.0780 lr 8.40e-05 0.095s/step
+10:14:42 step 26000 weather loss 0.0764 lr 8.19e-05 0.089s/step
+10:14:46 VAL step 26000: mean 0.19049 weather 0.1886 air 0.2597 ocean 0.2032 sealevel 0.1739 uscrn 0.0938 rivers 0.2238
+10:15:03 step 26200 air loss 0.0837 lr 7.98e-05 0.107s/step
+10:15:21 step 26400 weather loss 0.0754 lr 7.77e-05 0.088s/step
+10:15:40 step 26600 weather loss 0.0799 lr 7.57e-05 0.093s/step
+10:15:58 step 26800 ocean loss 0.0573 lr 7.36e-05 0.090s/step
+10:16:15 step 27000 weather loss 0.0765 lr 7.16e-05 0.088s/step
+10:16:32 step 27200 weather loss 0.0786 lr 6.96e-05 0.085s/step
+10:16:50 step 27400 air loss 0.0957 lr 6.76e-05 0.090s/step
+10:17:08 step 27600 weather loss 0.0779 lr 6.57e-05 0.087s/step
+10:17:26 step 27800 air loss 0.0760 lr 6.37e-05 0.089s/step
+10:17:43 step 28000 rivers loss 0.1169 lr 6.18e-05 0.085s/step
+10:17:46 VAL step 28000: mean 0.18963 weather 0.1882 air 0.2575 ocean 0.2024 sealevel 0.1721 uscrn 0.0938 rivers 0.2238
+10:17:47   new best -> /content/drive/MyDrive/PWM-EARTH/runs/earth10mH_best.pt
+10:18:05 step 28200 weather loss 0.0765 lr 5.99e-05 0.113s/step
+10:18:23 step 28400 weather loss 0.0794 lr 5.81e-05 0.090s/step
+10:18:42 step 28600 weather loss 0.0768 lr 5.62e-05 0.093s/step
+10:19:00 step 28800 weather loss 0.0778 lr 5.44e-05 0.089s/step
+10:19:17 step 29000 weather loss 0.0771 lr 5.26e-05 0.089s/step
+10:19:35 step 29200 weather loss 0.0766 lr 5.08e-05 0.090s/step
+10:19:54 step 29400 weather loss 0.0767 lr 4.90e-05 0.095s/step
+10:20:12 step 29600 rivers loss 0.1299 lr 4.73e-05 0.089s/step
+10:20:29 step 29800 weather loss 0.0749 lr 4.56e-05 0.085s/step
+10:20:48 step 30000 air loss 0.0932 lr 4.39e-05 0.092s/step
+10:20:51 VAL step 30000: mean 0.18935 weather 0.1879 air 0.2571 ocean 0.2026 sealevel 0.1708 uscrn 0.0937 rivers 0.2239
+10:20:52   new best -> /content/drive/MyDrive/PWM-EARTH/runs/earth10mH_best.pt
+10:21:10 step 30200 ocean loss 0.0593 lr 4.23e-05 0.114s/step
+10:21:28 step 30400 weather loss 0.0767 lr 4.07e-05 0.088s/step
+10:21:46 step 30600 air loss 0.0858 lr 3.91e-05 0.092s/step
+10:22:04 step 30800 weather loss 0.0791 lr 3.75e-05 0.090s/step
+10:22:23 step 31000 sealevel loss 0.0530 lr 3.59e-05 0.092s/step
+10:22:42 step 31200 weather loss 0.0773 lr 3.44e-05 0.095s/step
+10:23:00 step 31400 weather loss 0.0770 lr 3.29e-05 0.089s/step
+10:23:18 step 31600 ocean loss 0.0613 lr 3.15e-05 0.089s/step
+10:23:35 step 31800 ocean loss 0.0595 lr 3.00e-05 0.086s/step
+10:23:53 step 32000 uscrn loss 0.0557 lr 2.86e-05 0.089s/step
+10:23:56 VAL step 32000: mean 0.18953 weather 0.1877 air 0.2591 ocean 0.2029 sealevel 0.1704 uscrn 0.0935 rivers 0.2235
+10:24:14 step 32200 ocean loss 0.0607 lr 2.73e-05 0.107s/step
+10:24:31 step 32400 weather loss 0.0782 lr 2.59e-05 0.085s/step
+10:24:49 step 32600 air loss 0.0854 lr 2.46e-05 0.091s/step
+10:25:07 step 32800 air loss 0.0870 lr 2.34e-05 0.088s/step
+10:25:24 step 33000 air loss 0.0802 lr 2.21e-05 0.088s/step
+10:25:42 step 33200 weather loss 0.0804 lr 2.09e-05 0.086s/step
+10:26:00 step 33400 weather loss 0.0780 lr 1.97e-05 0.095s/step
+10:26:18 step 33600 air loss 0.0819 lr 1.86e-05 0.090s/step
+10:26:36 step 33800 weather loss 0.0798 lr 1.74e-05 0.089s/step
+10:26:55 step 34000 weather loss 0.0807 lr 1.63e-05 0.093s/step
+10:26:59 VAL step 34000: mean 0.18905 weather 0.1877 air 0.2580 ocean 0.2022 sealevel 0.1698 uscrn 0.0934 rivers 0.2232
+10:26:59   new best -> /content/drive/MyDrive/PWM-EARTH/runs/earth10mH_best.pt
+10:27:17 step 34200 air loss 0.0836 lr 1.53e-05 0.110s/step
+10:27:34 step 34400 weather loss 0.0769 lr 1.43e-05 0.087s/step
+10:27:53 step 34600 weather loss 0.0778 lr 1.33e-05 0.092s/step
+10:28:12 step 34800 air loss 0.0831 lr 1.23e-05 0.096s/step
+10:28:30 step 35000 weather loss 0.0772 lr 1.14e-05 0.090s/step
+10:28:48 step 35200 weather loss 0.0809 lr 1.05e-05 0.091s/step
+10:29:06 step 35400 air loss 0.0892 lr 9.68e-06 0.091s/step
+10:29:24 step 35600 air loss 0.0813 lr 8.87e-06 0.086s/step
+10:29:41 step 35800 ocean loss 0.0564 lr 8.09e-06 0.086s/step
+10:29:59 step 36000 air loss 0.0831 lr 7.34e-06 0.090s/step
+10:30:03 VAL step 36000: mean 0.18910 weather 0.1874 air 0.2584 ocean 0.2024 sealevel 0.1698 uscrn 0.0932 rivers 0.2234
+10:30:22 step 36200 rivers loss 0.1266 lr 6.63e-06 0.116s/step
+10:30:39 step 36400 sealevel loss 0.0552 lr 5.96e-06 0.087s/step
+10:30:57 step 36600 weather loss 0.0781 lr 5.32e-06 0.088s/step
+10:31:16 step 36800 ocean loss 0.0587 lr 4.71e-06 0.093s/step
+10:31:34 step 37000 weather loss 0.0765 lr 4.14e-06 0.089s/step
+10:31:52 step 37200 weather loss 0.0788 lr 3.61e-06 0.091s/step
+10:32:09 step 37400 ocean loss 0.0574 lr 3.12e-06 0.088s/step
+10:32:28 step 37600 air loss 0.0890 lr 2.66e-06 0.093s/step
+10:32:46 step 37800 rivers loss 0.1227 lr 2.23e-06 0.091s/step
+10:33:04 step 38000 weather loss 0.0781 lr 1.85e-06 0.088s/step
+10:33:07 VAL step 38000: mean 0.18905 weather 0.1874 air 0.2583 ocean 0.2023 sealevel 0.1696 uscrn 0.0932 rivers 0.2235
+10:33:26 step 38200 weather loss 0.0757 lr 1.50e-06 0.112s/step
+10:33:45 step 38400 weather loss 0.0758 lr 1.18e-06 0.094s/step
+10:34:03 step 38600 rivers loss 0.1394 lr 9.06e-07 0.091s/step
+10:34:21 step 38800 weather loss 0.0773 lr 6.66e-07 0.088s/step
+10:34:38 step 39000 air loss 0.1015 lr 4.62e-07 0.089s/step
+10:34:56 step 39200 uscrn loss 0.0499 lr 2.96e-07 0.086s/step
+10:35:13 step 39400 ocean loss 0.0587 lr 1.67e-07 0.088s/step
+10:35:32 step 39600 weather loss 0.0786 lr 7.40e-08 0.096s/step
+10:35:50 step 39800 weather loss 0.0783 lr 1.85e-08 0.089s/step
+10:36:08 step 40000 weather loss 0.0796 lr 0.00e+00 0.090s/step
+10:36:12 VAL step 40000: mean 0.18904 weather 0.1874 air 0.2583 ocean 0.2023 sealevel 0.1696 uscrn 0.0932 rivers 0.2235
+10:36:12   new best -> /content/drive/MyDrive/PWM-EARTH/runs/earth10mH_best.pt
+10:36:13 done: best mean validation error 0.18904; checkpoint /content/drive/MyDrive/PWM-EARTH/runs/earth10mH_best.pt

@@ -1,0 +1,5776 @@
+{
+ "results": [
+  {
+   "element": "weather",
+   "variable": "T",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "persistence",
+   "p_holm": 0.0,
+   "verdict": "WIN",
+   "mean_diff": -2.644110223766619,
+   "mae_atlas": 1.2507939850806036,
+   "mae_opp": 3.894904348423578,
+   "n_pairs": 50151761,
+   "sites": 8135,
+   "dm_t": -43.28862585805455,
+   "p": 0.0,
+   "ci95": [
+    -2.673884359519813,
+    -2.6132809090100144
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "T",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "climatology",
+   "p_holm": 1.2327004632808956e-112,
+   "verdict": "WIN",
+   "mean_diff": -2.1648263439287447,
+   "mae_atlas": 1.2519762847047424,
+   "mae_opp": 3.4168025680338734,
+   "n_pairs": 49505266,
+   "sites": 8138,
+   "dm_t": -22.639734708705138,
+   "p": 1.7610006618298507e-113,
+   "ci95": [
+    -2.1883660224784696,
+    -2.1415933189403966
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "T",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "ifs",
+   "p_holm": 3.569252149689596e-175,
+   "verdict": "WIN",
+   "mean_diff": -0.40775083421864683,
+   "mae_atlas": 1.291509927807063,
+   "mae_opp": 1.6992607042533352,
+   "n_pairs": 17309311,
+   "sites": 8011,
+   "dm_t": -28.29098431177451,
+   "p": 4.461565187111995e-176,
+   "ci95": [
+    -0.4284216877021094,
+    -0.38861322167639784
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "T",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "ifs bc",
+   "p_holm": 0.02029523291641391,
+   "verdict": "TIE",
+   "mean_diff": 0.032961300812706255,
+   "mae_atlas": 1.2898240830526593,
+   "mae_opp": 1.2568627822399532,
+   "n_pairs": 17236486,
+   "sites": 7998,
+   "dm_t": 2.3208445909477455,
+   "p": 0.02029523291641391,
+   "ci95": [
+    0.0281427252270607,
+    0.03781250059727742
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "T",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "gfs",
+   "p_holm": 0.0,
+   "verdict": "WIN",
+   "mean_diff": -0.6855464152259199,
+   "mae_atlas": 1.2987851512550288,
+   "mae_opp": 1.9843314660524807,
+   "n_pairs": 17425338,
+   "sites": 8011,
+   "dm_t": -44.09467229185828,
+   "p": 0.0,
+   "ci95": [
+    -0.70533954882568,
+    -0.6670569925776743
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "T",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "gfs bc",
+   "p_holm": 2.1989352712788634e-16,
+   "verdict": "WIN",
+   "mean_diff": -0.13509597771896723,
+   "mae_atlas": 1.2971385649701423,
+   "mae_opp": 1.4322345282819777,
+   "n_pairs": 17352517,
+   "sites": 7998,
+   "dm_t": -8.29351857113988,
+   "p": 1.0994676356394317e-16,
+   "ci95": [
+    -0.14036042327624995,
+    -0.12986293067543606
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "T",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "aifs",
+   "p_holm": 2.273913682492862e-31,
+   "verdict": "WIN",
+   "mean_diff": -0.18858131536944642,
+   "mae_atlas": 1.351831589240767,
+   "mae_opp": 1.5404129046102135,
+   "n_pairs": 8817097,
+   "sites": 8009,
+   "dm_t": -11.744018799822085,
+   "p": 7.579712274976206e-32,
+   "ci95": [
+    -0.20934335110030533,
+    -0.16887696179972578
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "T",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "aifs bc",
+   "p_holm": 2.5182608964914387e-44,
+   "verdict": "LOSS",
+   "mean_diff": 0.21710659842974908,
+   "mae_atlas": 1.3501822266929902,
+   "mae_opp": 1.133075628263241,
+   "n_pairs": 8779998,
+   "sites": 7996,
+   "dm_t": 14.064284329435425,
+   "p": 6.295652241228597e-45,
+   "ci95": [
+    0.21216043980387336,
+    0.22201701714004418
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "T",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "Atlas-Earth-10M v1",
+   "p_holm": 6.4034996276796715e-71,
+   "verdict": "WIN",
+   "mean_diff": -0.3537683301267902,
+   "mae_atlas": 1.2549803773570938,
+   "mae_opp": 1.6087486378319444,
+   "n_pairs": 50249857,
+   "sites": 8138,
+   "dm_t": -17.905555502353206,
+   "p": 1.067249937946612e-71,
+   "ci95": [
+    -0.36097392206708695,
+    -0.3466032525055712
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "T",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "Atlas-Earth-10M v1 bc",
+   "p_holm": 1.3080282958410566e-62,
+   "verdict": "WIN",
+   "mean_diff": -0.35489313414363266,
+   "mae_atlas": 1.2535089193460496,
+   "mae_opp": 1.6084020335093594,
+   "n_pairs": 50049241,
+   "sites": 8135,
+   "dm_t": -16.79587770931371,
+   "p": 2.616056591682113e-63,
+   "ci95": [
+    -0.36290054195975757,
+    -0.3470208860149163
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "Td",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "persistence",
+   "p_holm": 4.123467132019207e-125,
+   "verdict": "WIN",
+   "mean_diff": -0.8065256355490504,
+   "mae_atlas": 1.4437947244167362,
+   "mae_opp": 2.2503203393810685,
+   "n_pairs": 48579728,
+   "sites": 7729,
+   "dm_t": -23.887575543260585,
+   "p": 4.123467132019207e-126,
+   "ci95": [
+    -0.8184701767920863,
+    -0.7945954744457909
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "Td",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "climatology",
+   "p_holm": 4.912447052288821e-100,
+   "verdict": "WIN",
+   "mean_diff": -2.2718378457512682,
+   "mae_atlas": 1.4446273377790104,
+   "mae_opp": 3.71646531894938,
+   "n_pairs": 47999137,
+   "sites": 7727,
+   "dm_t": -21.334276186585875,
+   "p": 5.4582745025431344e-101,
+   "ci95": [
+    -2.2966893480092407,
+    -2.247183975614312
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "Td",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "ifs",
+   "p_holm": 3.9348697001797794e-09,
+   "verdict": "WIN",
+   "mean_diff": -0.1368105568394544,
+   "mae_atlas": 1.4304126260382126,
+   "mae_opp": 1.5672231656472093,
+   "n_pairs": 14509191,
+   "sites": 7610,
+   "dm_t": -6.0659666795421305,
+   "p": 1.3116232333932599e-09,
+   "ci95": [
+    -0.15541704880050772,
+    -0.11894442817381069
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "Td",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "ifs bc",
+   "p_holm": 5.882786951254832e-12,
+   "verdict": "LOSS",
+   "mean_diff": 0.15269508984660074,
+   "mae_atlas": 1.4288127204232404,
+   "mae_opp": 1.2761175786369843,
+   "n_pairs": 14439834,
+   "sites": 7603,
+   "dm_t": 7.077224975677855,
+   "p": 1.470696737813708e-12,
+   "ci95": [
+    0.14655514108990778,
+    0.1585486029208099
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "Td",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "gfs",
+   "p_holm": 1.8084582433244288e-51,
+   "verdict": "WIN",
+   "mean_diff": -0.606634064520141,
+   "mae_atlas": 1.5231167626069682,
+   "mae_opp": 2.129750827127109,
+   "n_pairs": 16917291,
+   "sites": 7610,
+   "dm_t": -15.22928291526559,
+   "p": 2.260572804155536e-52,
+   "ci95": [
+    -0.6290940323214247,
+    -0.5846140460498208
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "Td",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "gfs bc",
+   "p_holm": 0.8450584438681787,
+   "verdict": "TIE",
+   "mean_diff": 0.0005181033885118283,
+   "mae_atlas": 1.5218717881692805,
+   "mae_opp": 1.5213537404257915,
+   "n_pairs": 16847868,
+   "sites": 7603,
+   "dm_t": -0.1954273031200784,
+   "p": 0.8450584438681787,
+   "ci95": [
+    -0.007113314976179894,
+    0.008012251930301867
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "Td",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "aifs",
+   "p_holm": 0.011313539428095631,
+   "verdict": "TIE",
+   "mean_diff": 0.059885385443453884,
+   "mae_atlas": 1.5286275885998584,
+   "mae_opp": 1.4687421912102703,
+   "n_pairs": 7847727,
+   "sites": 7609,
+   "dm_t": 2.7670406732030304,
+   "p": 0.0056567697140478155,
+   "ci95": [
+    0.040664546669589616,
+    0.07778195279036292
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "Td",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "aifs bc",
+   "p_holm": 7.888350654722399e-36,
+   "verdict": "LOSS",
+   "mean_diff": 0.35021814218505704,
+   "mae_atlas": 1.5277137374217047,
+   "mae_opp": 1.177495547237047,
+   "n_pairs": 7812565,
+   "sites": 7598,
+   "dm_t": 12.649429083488869,
+   "p": 1.1269072363889142e-36,
+   "ci95": [
+    0.34417426939310075,
+    0.35613071124402346
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "Td",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "Atlas-Earth-10M v1",
+   "p_holm": 1.80962295372934e-16,
+   "verdict": "WIN",
+   "mean_diff": -0.1977658185520274,
+   "mae_atlas": 1.4457016385502592,
+   "mae_opp": 1.643467477647882,
+   "n_pairs": 48672233,
+   "sites": 7731,
+   "dm_t": -8.424619455898656,
+   "p": 3.61924590745868e-17,
+   "ci95": [
+    -0.20492667796504638,
+    -0.19060084911038291
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "Td",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "Atlas-Earth-10M v1 bc",
+   "p_holm": 1.1184584317351618e-17,
+   "verdict": "WIN",
+   "mean_diff": -0.21056349151706563,
+   "mae_atlas": 1.444590890491844,
+   "mae_opp": 1.6551544335740158,
+   "n_pairs": 48482398,
+   "sites": 7729,
+   "dm_t": -8.765221534223008,
+   "p": 1.8640973862252695e-18,
+   "ci95": [
+    -0.21806629326369634,
+    -0.20318051566538325
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "WD",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "persistence",
+   "p_holm": 3.7904192459871275e-184,
+   "verdict": "WIN",
+   "mean_diff": -14.563922688693994,
+   "mae_atlas": 42.7295057129493,
+   "mae_opp": 57.29343057026845,
+   "n_pairs": 44267678,
+   "sites": 7857,
+   "dm_t": -29.006709124724665,
+   "p": 5.414884637124468e-185,
+   "ci95": [
+    -14.801401617175044,
+    -14.32072609498067
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "WD",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "climatology",
+   "p_holm": 0.0,
+   "verdict": "WIN",
+   "mean_diff": -39.2348391821066,
+   "mae_atlas": 42.690429937681266,
+   "mae_opp": 81.9252672949415,
+   "n_pairs": 43839307,
+   "sites": 7857,
+   "dm_t": -54.15901351658294,
+   "p": 0.0,
+   "ci95": [
+    -39.62971131624379,
+    -38.82388901890854
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "WD",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "ifs",
+   "p_holm": 3.0014157668579942e-36,
+   "verdict": "LOSS",
+   "mean_diff": 2.26436617787342,
+   "mae_atlas": 42.9268031046204,
+   "mae_opp": 40.66243828332056,
+   "n_pairs": 11794421,
+   "sites": 7717,
+   "dm_t": 12.62690214376055,
+   "p": 1.5007078834289971e-36,
+   "ci95": [
+    2.079125869262944,
+    2.4469819723627184
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "WD",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "ifs bc",
+   "p_holm": 1.8085648026459133e-95,
+   "verdict": "WIN",
+   "mean_diff": -5.16925588981212,
+   "mae_atlas": 42.93282002246858,
+   "mae_opp": 48.10207625359295,
+   "n_pairs": 11719474,
+   "sites": 7713,
+   "dm_t": -20.817345527739082,
+   "p": 3.0142746710765225e-96,
+   "ci95": [
+    -5.355036164520115,
+    -4.978886729968308
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "WD",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "gfs",
+   "p_holm": 1.5593581676903932e-12,
+   "verdict": "LOSS",
+   "mean_diff": 1.6148069413376263,
+   "mae_atlas": 43.944270486483276,
+   "mae_opp": 42.32946354514565,
+   "n_pairs": 14900471,
+   "sites": 7717,
+   "dm_t": 7.069105277651514,
+   "p": 1.5593581676903932e-12,
+   "ci95": [
+    1.4276912172256155,
+    1.8005811854413307
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "WD",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "gfs bc",
+   "p_holm": 8.234593526662447e-75,
+   "verdict": "WIN",
+   "mean_diff": -5.014166548405251,
+   "mae_atlas": 43.95198028964424,
+   "mae_opp": 48.96614629845368,
+   "n_pairs": 14825912,
+   "sites": 7713,
+   "dm_t": -18.387743967577485,
+   "p": 1.6469187053324892e-75,
+   "ci95": [
+    -5.197918385844574,
+    -4.827308972461104
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "WD",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "aifs",
+   "p_holm": 8.346174922151059e-42,
+   "verdict": "LOSS",
+   "mean_diff": 3.2971081569467273,
+   "mae_atlas": 44.62478409412507,
+   "mae_opp": 41.3276753089743,
+   "n_pairs": 6367358,
+   "sites": 7716,
+   "dm_t": 13.647594045957863,
+   "p": 2.0865437305377648e-42,
+   "ci95": [
+    3.094814107999725,
+    3.4957784249807804
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "WD",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "aifs bc",
+   "p_holm": 2.4406084967350426e-41,
+   "verdict": "WIN",
+   "mean_diff": -3.898948688396575,
+   "mae_atlas": 44.633574911363624,
+   "mae_opp": 48.53252296771547,
+   "n_pairs": 6328666,
+   "sites": 7711,
+   "dm_t": -13.54805840590572,
+   "p": 8.135361655783475e-42,
+   "ci95": [
+    -4.10294203536692,
+    -3.699051608751573
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "WD",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "Atlas-Earth-10M v1",
+   "p_holm": 0.0,
+   "verdict": "WIN",
+   "mean_diff": -12.320648915210892,
+   "mae_atlas": 42.77860147849643,
+   "mae_opp": 55.099248951328946,
+   "n_pairs": 44371159,
+   "sites": 7861,
+   "dm_t": -40.870497924218995,
+   "p": 0.0,
+   "ci95": [
+    -12.470273091920971,
+    -12.169454427740744
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "WD",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "Atlas-Earth-10M v1 bc",
+   "p_holm": 0.0,
+   "verdict": "WIN",
+   "mean_diff": -14.562542230332971,
+   "mae_atlas": 42.78949181748849,
+   "mae_opp": 57.35203042569353,
+   "n_pairs": 44172929,
+   "sites": 7857,
+   "dm_t": -40.18189451608279,
+   "p": 0.0,
+   "ci95": [
+    -14.737190874250148,
+    -14.381962186937121
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "WS",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "persistence",
+   "p_holm": 0.0,
+   "verdict": "WIN",
+   "mean_diff": -0.7407086371523455,
+   "mae_atlas": 1.073784800695292,
+   "mae_opp": 1.814493416964991,
+   "n_pairs": 47886651,
+   "sites": 7996,
+   "dm_t": -62.04756910054181,
+   "p": 0.0,
+   "ci95": [
+    -0.7483144501797144,
+    -0.7330573144350231
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "WS",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "climatology",
+   "p_holm": 1.216268990895694e-190,
+   "verdict": "WIN",
+   "mean_diff": -0.49963401742853125,
+   "mae_atlas": 1.0778453021665169,
+   "mae_opp": 1.5774793301454408,
+   "n_pairs": 47391601,
+   "sites": 7997,
+   "dm_t": -29.511875920300817,
+   "p": 2.0271149848261567e-191,
+   "ci95": [
+    -0.5073662612747596,
+    -0.49204062345176497
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "WS",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "ifs",
+   "p_holm": 0.0,
+   "verdict": "WIN",
+   "mean_diff": -0.3856592720512801,
+   "mae_atlas": 1.0487840224863396,
+   "mae_opp": 1.4344433141190196,
+   "n_pairs": 12767218,
+   "sites": 7856,
+   "dm_t": -102.75195266450503,
+   "p": 0.0,
+   "ci95": [
+    -0.3972893718047063,
+    -0.37458674460938884
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "WS",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "ifs bc",
+   "p_holm": 2.68530670634137e-69,
+   "verdict": "WIN",
+   "mean_diff": -0.09640612560583799,
+   "mae_atlas": 1.048429385324617,
+   "mae_opp": 1.1448355010813527,
+   "n_pairs": 12691512,
+   "sites": 7852,
+   "dm_t": -17.634335491698028,
+   "p": 1.342653353170685e-69,
+   "ci95": [
+    -0.10017689695216929,
+    -0.09274721425916882
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "WS",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "gfs",
+   "p_holm": 0.0,
+   "verdict": "WIN",
+   "mean_diff": -0.43543616313684474,
+   "mae_atlas": 1.0776122737425358,
+   "mae_opp": 1.513048452385176,
+   "n_pairs": 16123004,
+   "sites": 7856,
+   "dm_t": -82.15393494665945,
+   "p": 0.0,
+   "ci95": [
+    -0.4480390309830804,
+    -0.42302976304993223
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "WS",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "gfs bc",
+   "p_holm": 2.243999373482475e-93,
+   "verdict": "WIN",
+   "mean_diff": -0.13253483837185195,
+   "mae_atlas": 1.077420826669048,
+   "mae_opp": 1.2099556650408998,
+   "n_pairs": 16047607,
+   "sites": 7852,
+   "dm_t": -20.55138403073946,
+   "p": 7.47999791160825e-94,
+   "ci95": [
+    -0.13690751629040718,
+    -0.12813908190356726
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "WS",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "aifs",
+   "p_holm": 0.0,
+   "verdict": "WIN",
+   "mean_diff": -0.3650063426439125,
+   "mae_atlas": 1.0869276010720927,
+   "mae_opp": 1.451933925565124,
+   "n_pairs": 6886718,
+   "sites": 7855,
+   "dm_t": -67.57792016233641,
+   "p": 0.0,
+   "ci95": [
+    -0.37667115399096757,
+    -0.35395386414748237
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "WS",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "aifs bc",
+   "p_holm": 1.994670512162498e-09,
+   "verdict": "WIN",
+   "mean_diff": -0.04387249685109801,
+   "mae_atlas": 1.0867399463317573,
+   "mae_opp": 1.1306124660009857,
+   "n_pairs": 6847625,
+   "sites": 7852,
+   "dm_t": -5.998240423173995,
+   "p": 1.994670512162498e-09,
+   "ci95": [
+    -0.04773313422112822,
+    -0.04007509695182575
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "WS",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "Atlas-Earth-10M v1",
+   "p_holm": 9.460928171483375e-147,
+   "verdict": "WIN",
+   "mean_diff": -0.21867892708209566,
+   "mae_atlas": 1.0746932829754063,
+   "mae_opp": 1.2933722413138014,
+   "n_pairs": 47990326,
+   "sites": 7999,
+   "dm_t": -25.85971031279753,
+   "p": 1.892185634296675e-147,
+   "ci95": [
+    -0.22221919167779378,
+    -0.215095915699311
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "WS",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "Atlas-Earth-10M v1 bc",
+   "p_holm": 5.335690892024217e-113,
+   "verdict": "WIN",
+   "mean_diff": -0.23871569141058116,
+   "mae_atlas": 1.0745152254350714,
+   "mae_opp": 1.313230906383133,
+   "n_pairs": 47789636,
+   "sites": 7996,
+   "dm_t": -22.651976229593373,
+   "p": 1.3339227230060542e-113,
+   "ci95": [
+    -0.24248603536753374,
+    -0.23497642841072908
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "SLP",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "persistence",
+   "p_holm": 3.3384324012212758e-25,
+   "verdict": "WIN",
+   "mean_diff": -0.738286195973258,
+   "mae_atlas": 1.9627587355195986,
+   "mae_opp": 2.7010450105543087,
+   "n_pairs": 25296778,
+   "sites": 4988,
+   "dm_t": -10.579498847507304,
+   "p": 3.7093693346903065e-26,
+   "ci95": [
+    -0.7524565730698812,
+    -0.7244233089928742
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "SLP",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "climatology",
+   "p_holm": 5.253757656958994e-31,
+   "verdict": "WIN",
+   "mean_diff": -2.9154551388443823,
+   "mae_atlas": 2.4106160285355043,
+   "mae_opp": 5.326071146909184,
+   "n_pairs": 24425151,
+   "sites": 4931,
+   "dm_t": -11.774967128709555,
+   "p": 5.253757656958994e-32,
+   "ci95": [
+    -2.9779227777758113,
+    -2.8520743150754164
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "SLP",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "ifs",
+   "p_holm": 9.141503420718586e-13,
+   "verdict": "LOSS",
+   "mean_diff": 1.5482523187701254,
+   "mae_atlas": 2.5156291664460606,
+   "mae_opp": 0.9673767123040417,
+   "n_pairs": 8310440,
+   "sites": 5007,
+   "dm_t": 7.330943746964983,
+   "p": 2.2853758551796466e-13,
+   "ci95": [
+    1.4943282221765661,
+    1.6003884362880616
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "SLP",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "ifs bc",
+   "p_holm": 1.1891634899071802e-19,
+   "verdict": "LOSS",
+   "mean_diff": 1.8472799440464582,
+   "mae_atlas": 2.416005149245955,
+   "mae_opp": 0.5687252732775968,
+   "n_pairs": 8262569,
+   "sites": 4957,
+   "dm_t": 9.293964913565965,
+   "p": 1.4864543623839752e-20,
+   "ci95": [
+    1.8160084120304694,
+    1.879116991329855
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "SLP",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "gfs",
+   "p_holm": 3.5312121547358926e-11,
+   "verdict": "LOSS",
+   "mean_diff": 1.5183774640318013,
+   "mae_atlas": 2.5566224003611735,
+   "mae_opp": 1.0382449624076464,
+   "n_pairs": 9586524,
+   "sites": 5008,
+   "dm_t": 6.72419931918726,
+   "p": 1.7656060773679463e-11,
+   "ci95": [
+    1.466194703544564,
+    1.5679142637084458
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "SLP",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "gfs bc",
+   "p_holm": 2.965318388627852e-17,
+   "verdict": "LOSS",
+   "mean_diff": 1.8121674662014828,
+   "mae_atlas": 2.457142872119159,
+   "mae_opp": 0.6449753862612801,
+   "n_pairs": 9538880,
+   "sites": 4965,
+   "dm_t": 8.67226270991289,
+   "p": 4.2361691266112165e-18,
+   "ci95": [
+    1.781163847155825,
+    1.8446623282233572
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "SLP",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "aifs",
+   "p_holm": 1.2659957417250762e-10,
+   "verdict": "LOSS",
+   "mean_diff": 1.8516257494152037,
+   "mae_atlas": 2.821924647413247,
+   "mae_opp": 0.9702988838506598,
+   "n_pairs": 4417778,
+   "sites": 4987,
+   "dm_t": 6.431201050126342,
+   "p": 1.2659957417250762e-10,
+   "ci95": [
+    1.793104226022098,
+    1.910588155482631
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "SLP",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "aifs bc",
+   "p_holm": 1.0887408311333337e-15,
+   "verdict": "LOSS",
+   "mean_diff": 2.1442156077420695,
+   "mae_atlas": 2.6939014609082585,
+   "mae_opp": 0.5496858175989605,
+   "n_pairs": 4393089,
+   "sites": 4954,
+   "dm_t": 8.2337403262437,
+   "p": 1.8145680518888895e-16,
+   "ci95": [
+    2.107413358954792,
+    2.1826563216519137
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "SLP",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "Atlas-Earth-10M v1",
+   "p_holm": 1.8300994559081852e-13,
+   "verdict": "WIN",
+   "mean_diff": -0.1865739610014914,
+   "mae_atlas": 2.4222632799954944,
+   "mae_opp": 2.6088372015848864,
+   "n_pairs": 25372919,
+   "sites": 5047,
+   "dm_t": -7.572531689018841,
+   "p": 3.660198911816371e-14,
+   "ci95": [
+    -0.19447651322584308,
+    -0.17880103771420017
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "SLP",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "Atlas-Earth-10M v1 bc",
+   "p_holm": 1.3613111649037055e-12,
+   "verdict": "WIN",
+   "mean_diff": -0.726273974944678,
+   "mae_atlas": 2.3379226808219724,
+   "mae_opp": 3.0641965963775246,
+   "n_pairs": 25257149,
+   "sites": 5008,
+   "dm_t": -7.238471245025356,
+   "p": 4.537703883012352e-13,
+   "ci95": [
+    -0.7661468586311241,
+    -0.686938154404344
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "T",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "persistence",
+   "p_holm": 1.1213490534574375e-65,
+   "verdict": "WIN",
+   "mean_diff": -2.805310607769315,
+   "mae_atlas": 1.2849271084546385,
+   "mae_opp": 4.090237987317175,
+   "n_pairs": 461096,
+   "sites": 112,
+   "dm_t": -17.249878509971413,
+   "p": 1.1213490534574375e-66,
+   "ci95": [
+    -2.9957732586979513,
+    -2.6198892944129177
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "T",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "climatology",
+   "p_holm": 1.152422576474905e-16,
+   "verdict": "WIN",
+   "mean_diff": -0.4338861137961959,
+   "mae_atlas": 1.2863402888545101,
+   "mae_opp": 1.7202264708385246,
+   "n_pairs": 458293,
+   "sites": 112,
+   "dm_t": -8.498491428995997,
+   "p": 1.9207042941248418e-17,
+   "ci95": [
+    -0.506876735149724,
+    -0.36258926851553325
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "T",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "ifs",
+   "p_holm": 1.0343418714270492e-10,
+   "verdict": "WIN",
+   "mean_diff": -0.20437784768853792,
+   "mae_atlas": 1.291952886222316,
+   "mae_opp": 1.49633082212921,
+   "n_pairs": 265676,
+   "sites": 112,
+   "dm_t": -6.668412315294075,
+   "p": 2.585854678567623e-11,
+   "ci95": [
+    -0.28705530050114947,
+    -0.12888813900659649
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "T",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "ifs bc",
+   "p_holm": 2.4170839683140235e-32,
+   "verdict": "LOSS",
+   "mean_diff": 0.2428441089416968,
+   "mae_atlas": 1.2911990942535334,
+   "mae_opp": 1.0483549115405244,
+   "n_pairs": 264754,
+   "sites": 112,
+   "dm_t": 12.00236237247713,
+   "p": 3.452977097591462e-33,
+   "ci95": [
+    0.22184241695840784,
+    0.2640066386745081
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "T",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "gfs",
+   "p_holm": 5.737008030905301e-47,
+   "verdict": "WIN",
+   "mean_diff": -0.531370439873051,
+   "mae_atlas": 1.305071862068192,
+   "mae_opp": 1.8364421851227435,
+   "n_pairs": 267509,
+   "sites": 112,
+   "dm_t": -14.535949152862132,
+   "p": 7.171260038631627e-48,
+   "ci95": [
+    -0.6171697409263043,
+    -0.4494007061660863
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "T",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "gfs bc",
+   "p_holm": 0.0002376685363011833,
+   "verdict": "LOSS",
+   "mean_diff": 0.09497504400516903,
+   "mae_atlas": 1.3043697109397272,
+   "mae_opp": 1.2093947401983585,
+   "n_pairs": 266588,
+   "sites": 112,
+   "dm_t": 3.8485186152869386,
+   "p": 0.00011883426815059165,
+   "ci95": [
+    0.06443770887832274,
+    0.1253818210243644
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "T",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "aifs",
+   "p_holm": 0.22719781451669172,
+   "verdict": "TIE",
+   "mean_diff": 0.0328123270870534,
+   "mae_atlas": 1.4032545616193748,
+   "mae_opp": 1.370442249185961,
+   "n_pairs": 133286,
+   "sites": 112,
+   "dm_t": 1.2076086913301538,
+   "p": 0.22719781451669172,
+   "ci95": [
+    -0.03973035252405331,
+    0.09530236049097256
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "T",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "aifs bc",
+   "p_holm": 2.9465622551761533e-58,
+   "verdict": "LOSS",
+   "mean_diff": 0.372829717332711,
+   "mae_atlas": 1.4025218522255014,
+   "mae_opp": 1.0296921348927905,
+   "n_pairs": 132824,
+   "sites": 112,
+   "dm_t": 16.226541140009076,
+   "p": 3.273958061306837e-59,
+   "ci95": [
+    0.350656907358027,
+    0.39523444452078005
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "T",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "Atlas-Earth-10M v1",
+   "p_holm": 1.0706492380908854e-06,
+   "verdict": "LOSS",
+   "mean_diff": 0.10946216407441177,
+   "mae_atlas": 1.2856252761365998,
+   "mae_opp": 1.1761631036021207,
+   "n_pairs": 461728,
+   "sites": 112,
+   "dm_t": 5.090626132714959,
+   "p": 3.568830793636285e-07,
+   "ci95": [
+    0.08309248966709086,
+    0.1336816380120104
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "T",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "Atlas-Earth-10M v1 bc",
+   "p_holm": 5.563257556483335e-12,
+   "verdict": "LOSS",
+   "mean_diff": 0.15286530059737963,
+   "mae_atlas": 1.284567937801217,
+   "mae_opp": 1.1317025862537473,
+   "n_pairs": 460009,
+   "sites": 112,
+   "dm_t": 7.1158004857508095,
+   "p": 1.1126515112966669e-12,
+   "ci95": [
+    0.12710140781600235,
+    0.17813435133354702
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "Td",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "persistence",
+   "p_holm": 0.001832439752220523,
+   "verdict": "WIN",
+   "mean_diff": -0.16478379529707324,
+   "mae_atlas": 1.4156758977989026,
+   "mae_opp": 1.5804596422049624,
+   "n_pairs": 460543,
+   "sites": 112,
+   "dm_t": -3.3150644807326324,
+   "p": 0.0009162198761102615,
+   "ci95": [
+    -0.22704534782662175,
+    -0.10561857725940858
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "Td",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "climatology",
+   "p_holm": 1.4256103332534836e-11,
+   "verdict": "WIN",
+   "mean_diff": -0.5298211636813279,
+   "mae_atlas": 1.416681413125878,
+   "mae_opp": 1.946502713348495,
+   "n_pairs": 457737,
+   "sites": 112,
+   "dm_t": -7.031955599112774,
+   "p": 2.0365861903621194e-12,
+   "ci95": [
+    -0.626595440275759,
+    -0.4319637696790077
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "Td",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "ifs",
+   "p_holm": 1.3234382020883558e-12,
+   "verdict": "WIN",
+   "mean_diff": -0.4467624568664279,
+   "mae_atlas": 1.3508861492093998,
+   "mae_opp": 1.7976485378265048,
+   "n_pairs": 228940,
+   "sites": 112,
+   "dm_t": -7.374123506674455,
+   "p": 1.6542977526104448e-13,
+   "ci95": [
+    -0.5821489990400011,
+    -0.3230225010533157
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "Td",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "ifs bc",
+   "p_holm": 6.332104486351477e-07,
+   "verdict": "LOSS",
+   "mean_diff": 0.14633926731075375,
+   "mae_atlas": 1.3506285550141872,
+   "mae_opp": 1.2042892877034335,
+   "n_pairs": 228023,
+   "sites": 112,
+   "dm_t": 5.2836398704494005,
+   "p": 1.2664208972702954e-07,
+   "ci95": [
+    0.10023256263938249,
+    0.19101726372056996
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "Td",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "gfs",
+   "p_holm": 7.288662077117552e-49,
+   "verdict": "WIN",
+   "mean_diff": -2.8800215731953047,
+   "mae_atlas": 1.4198011314691497,
+   "mae_opp": 4.299822470580304,
+   "n_pairs": 266998,
+   "sites": 112,
+   "dm_t": -14.846876274033063,
+   "p": 7.288662077117552e-50,
+   "ci95": [
+    -3.259167644896783,
+    -2.501131426975511
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "Td",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "gfs bc",
+   "p_holm": 2.242799151325064e-06,
+   "verdict": "WIN",
+   "mean_diff": -0.3360997826756916,
+   "mae_atlas": 1.4197867299691442,
+   "mae_opp": 1.7558865713684384,
+   "n_pairs": 266077,
+   "sites": 112,
+   "dm_t": -4.948571906182525,
+   "p": 7.475997171083547e-07,
+   "ci95": [
+    -0.4670297454945546,
+    -0.20812919048745904
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "Td",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "aifs",
+   "p_holm": 0.31857861351476224,
+   "verdict": "TIE",
+   "mean_diff": 0.018828580014724997,
+   "mae_atlas": 1.4333339160263898,
+   "mae_opp": 1.4145053038778566,
+   "n_pairs": 121562,
+   "sites": 112,
+   "dm_t": 0.9973830542048706,
+   "p": 0.31857861351476224,
+   "ci95": [
+    -0.08415462488655971,
+    0.10587173210222775
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "Td",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "aifs bc",
+   "p_holm": 1.706438082342944e-40,
+   "verdict": "LOSS",
+   "mean_diff": 0.35108058938893477,
+   "mae_atlas": 1.433681358381503,
+   "mae_opp": 1.082600768992568,
+   "n_pairs": 121100,
+   "sites": 112,
+   "dm_t": 13.485797471861696,
+   "p": 1.896042313714382e-41,
+   "ci95": [
+    0.3133051250528764,
+    0.38759820294070163
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "Td",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "Atlas-Earth-10M v1",
+   "p_holm": 1.019409941082135e-06,
+   "verdict": "LOSS",
+   "mean_diff": 0.19691338047409643,
+   "mae_atlas": 1.4173353434293496,
+   "mae_opp": 1.220422098479526,
+   "n_pairs": 461172,
+   "sites": 112,
+   "dm_t": 5.154099587936297,
+   "p": 2.5485248527053374e-07,
+   "ci95": [
+    0.1672976347595415,
+    0.2267492284876381
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "Td",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "Atlas-Earth-10M v1 bc",
+   "p_holm": 1.3175444316975682e-09,
+   "verdict": "LOSS",
+   "mean_diff": 0.2380655128217685,
+   "mae_atlas": 1.4170889078969993,
+   "mae_opp": 1.179023344063484,
+   "n_pairs": 459453,
+   "sites": 112,
+   "dm_t": 6.346974340839167,
+   "p": 2.1959073861626136e-10,
+   "ci95": [
+    0.20778180915471708,
+    0.26950139310613286
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "WD",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "persistence",
+   "p_holm": 1.121927979368133e-07,
+   "verdict": "WIN",
+   "mean_diff": -5.433734877773723,
+   "mae_atlas": 49.30986398570985,
+   "mae_opp": 54.74359783452738,
+   "n_pairs": 364447,
+   "sites": 112,
+   "dm_t": -5.430817755953647,
+   "p": 5.609639896840665e-08,
+   "ci95": [
+    -8.924245529354147,
+    -1.6291050909116143
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "WD",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "climatology",
+   "p_holm": 3.2723599736813197e-43,
+   "verdict": "WIN",
+   "mean_diff": -17.441306137734855,
+   "mae_atlas": 49.47142617177066,
+   "mae_opp": 66.91273230950551,
+   "n_pairs": 363147,
+   "sites": 112,
+   "dm_t": -13.947192319011732,
+   "p": 3.2723599736813197e-44,
+   "ci95": [
+    -19.855104148430847,
+    -14.833730766992575
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "WD",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "ifs",
+   "p_holm": 1.055090162158308e-27,
+   "verdict": "LOSS",
+   "mean_diff": 5.832796815449031,
+   "mae_atlas": 53.6980581351656,
+   "mae_opp": 47.86526383595469,
+   "n_pairs": 149032,
+   "sites": 112,
+   "dm_t": 11.09552303402882,
+   "p": 1.318862702697885e-28,
+   "ci95": [
+    4.705188633247141,
+    7.001770193876924
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "WD",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "ifs bc",
+   "p_holm": 1.0143836252308703e-13,
+   "verdict": "WIN",
+   "mean_diff": -4.337624351137796,
+   "mae_atlas": 53.57976769716601,
+   "mae_opp": 57.917392895382406,
+   "n_pairs": 147566,
+   "sites": 112,
+   "dm_t": -7.648791595989279,
+   "p": 2.0287672504617405e-14,
+   "ci95": [
+    -5.559364238567205,
+    -3.0380636177541036
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "WD",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "gfs",
+   "p_holm": 3.1417679325490257e-11,
+   "verdict": "LOSS",
+   "mean_diff": 4.079403732694667,
+   "mae_atlas": 54.539512184760156,
+   "mae_opp": 50.46010546495388,
+   "n_pairs": 188309,
+   "sites": 112,
+   "dm_t": 6.799853490799394,
+   "p": 1.0472559775163419e-11,
+   "ci95": [
+    2.785559353018036,
+    5.432606113702504
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "WD",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "gfs bc",
+   "p_holm": 3.0095952717300177e-11,
+   "verdict": "WIN",
+   "mean_diff": -4.611282045793847,
+   "mae_atlas": 54.445722144038186,
+   "mae_opp": 59.057004189832035,
+   "n_pairs": 186881,
+   "sites": 112,
+   "dm_t": -6.84733216492893,
+   "p": 7.523988179325044e-12,
+   "ci95": [
+    -5.884456685272168,
+    -3.278428476487755
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "WD",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "aifs",
+   "p_holm": 2.8616612119144584e-34,
+   "verdict": "LOSS",
+   "mean_diff": 7.666306244723612,
+   "mae_atlas": 55.876718370021294,
+   "mae_opp": 48.21041291281831,
+   "n_pairs": 79363,
+   "sites": 112,
+   "dm_t": 12.384270649168233,
+   "p": 3.1796235687938425e-35,
+   "ci95": [
+    6.281466608705781,
+    9.201822109559336
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "WD",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "aifs bc",
+   "p_holm": 0.0009481612453117875,
+   "verdict": "WIN",
+   "mean_diff": -2.6592287860462154,
+   "mae_atlas": 55.74909924247247,
+   "mae_opp": 58.40832643707429,
+   "n_pairs": 78545,
+   "sites": 112,
+   "dm_t": -3.3054733379831243,
+   "p": 0.0009481612453117875,
+   "ci95": [
+    -4.039643483680391,
+    -1.2595005997567768
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "WD",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "Atlas-Earth-10M v1",
+   "p_holm": 6.879441957225873e-20,
+   "verdict": "WIN",
+   "mean_diff": -3.402128226136829,
+   "mae_atlas": 49.4719650416496,
+   "mae_opp": 52.87408985388502,
+   "n_pairs": 366150,
+   "sites": 112,
+   "dm_t": -9.321545905637565,
+   "p": 1.1465736595376455e-20,
+   "ci95": [
+    -4.364505169782071,
+    -2.320845099113598
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "WD",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "Atlas-Earth-10M v1 bc",
+   "p_holm": 2.3809119121084944e-24,
+   "verdict": "WIN",
+   "mean_diff": -4.195114813827668,
+   "mae_atlas": 49.39813209429104,
+   "mae_opp": 53.59324278652624,
+   "n_pairs": 363937,
+   "sites": 112,
+   "dm_t": -10.369829729069366,
+   "p": 3.4013027315835635e-25,
+   "ci95": [
+    -5.406995997173398,
+    -2.8081486590213034
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "WS",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "persistence",
+   "p_holm": 0.0,
+   "verdict": "WIN",
+   "mean_diff": -0.4772955098329807,
+   "mae_atlas": 0.8120830306738297,
+   "mae_opp": 1.2893785405068106,
+   "n_pairs": 410252,
+   "sites": 112,
+   "dm_t": -50.14881729864599,
+   "p": 0.0,
+   "ci95": [
+    -0.5232032809766065,
+    -0.42882628759175495
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "WS",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "climatology",
+   "p_holm": 1.2958070414120274e-78,
+   "verdict": "WIN",
+   "mean_diff": -0.19386156341821745,
+   "mae_atlas": 0.8128758570029383,
+   "mae_opp": 1.0067374204211557,
+   "n_pairs": 408400,
+   "sites": 112,
+   "dm_t": -18.88770192572911,
+   "p": 1.4397856015689194e-79,
+   "ci95": [
+    -0.2233518628164178,
+    -0.16377782525824028
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "WS",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "ifs",
+   "p_holm": 1.1596329438196248e-52,
+   "verdict": "WIN",
+   "mean_diff": -0.8995216579233258,
+   "mae_atlas": 0.7456920528550929,
+   "mae_opp": 1.6452137107784188,
+   "n_pairs": 172131,
+   "sites": 112,
+   "dm_t": -15.399217511027889,
+   "p": 1.6566184911708925e-53,
+   "ci95": [
+    -1.0562408963712626,
+    -0.7527071645395788
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "WS",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "ifs bc",
+   "p_holm": 3.186875564425862e-41,
+   "verdict": "WIN",
+   "mean_diff": -0.19680628287585375,
+   "mae_atlas": 0.7465241472779671,
+   "mae_opp": 0.9433305216790262,
+   "n_pairs": 170718,
+   "sites": 112,
+   "dm_t": -13.549591859574326,
+   "p": 7.967188911064655e-42,
+   "ci95": [
+    -0.23398010117880605,
+    -0.1610706712232083
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "WS",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "gfs",
+   "p_holm": 4.686653908297328e-56,
+   "verdict": "WIN",
+   "mean_diff": -1.56497475704735,
+   "mae_atlas": 0.7549538217658005,
+   "mae_opp": 2.3199285788131503,
+   "n_pairs": 217635,
+   "sites": 112,
+   "dm_t": -15.904914561141151,
+   "p": 5.85831738537166e-57,
+   "ci95": [
+    -1.7935397971230749,
+    -1.3529698099459693
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "WS",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "gfs bc",
+   "p_holm": 1.0964173891105315e-47,
+   "verdict": "WIN",
+   "mean_diff": -0.3415965778770965,
+   "mae_atlas": 0.755645710886886,
+   "mae_opp": 1.097242324890983,
+   "n_pairs": 216251,
+   "sites": 112,
+   "dm_t": -14.629270385473204,
+   "p": 1.8273623151842193e-48,
+   "ci95": [
+    -0.38824883927672776,
+    -0.2971437059855364
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "WS",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "aifs",
+   "p_holm": 1.7799617854930055e-46,
+   "verdict": "WIN",
+   "mean_diff": -0.904628776360693,
+   "mae_atlas": 0.7705664335951172,
+   "mae_opp": 1.675195380862793,
+   "n_pairs": 91424,
+   "sites": 112,
+   "dm_t": -14.425824075331326,
+   "p": 3.559923570986011e-47,
+   "ci95": [
+    -1.0642476555542422,
+    -0.7583093028616857
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "WS",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "aifs bc",
+   "p_holm": 8.292417185435853e-25,
+   "verdict": "WIN",
+   "mean_diff": -0.15848256160407861,
+   "mae_atlas": 0.7711307093435151,
+   "mae_opp": 0.9296132709475937,
+   "n_pairs": 90619,
+   "sites": 112,
+   "dm_t": -10.350888288156812,
+   "p": 4.1462085927179265e-25,
+   "ci95": [
+    -0.1959185465441704,
+    -0.12354243048880047
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "WS",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "Atlas-Earth-10M v1",
+   "p_holm": 2.797199691885174e-38,
+   "verdict": "WIN",
+   "mean_diff": -0.04661778295383349,
+   "mae_atlas": 0.8131473231631503,
+   "mae_opp": 0.8597650634300812,
+   "n_pairs": 411792,
+   "sites": 112,
+   "dm_t": -13.020758580297802,
+   "p": 9.323998972950579e-39,
+   "ci95": [
+    -0.054765918249289114,
+    -0.03813551218304618
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "WS",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "Atlas-Earth-10M v1 bc",
+   "p_holm": 1.489170467388207e-17,
+   "verdict": "WIN",
+   "mean_diff": -0.035196522683162035,
+   "mae_atlas": 0.8136953443519446,
+   "mae_opp": 0.848891933790679,
+   "n_pairs": 409610,
+   "sites": 112,
+   "dm_t": -8.527986397385547,
+   "p": 1.489170467388207e-17,
+   "ci95": [
+    -0.043278885928350726,
+    -0.026185614538833012
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "SLP",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "persistence",
+   "p_holm": 5.771269877866989e-10,
+   "verdict": "WIN",
+   "mean_diff": -0.22198861109160287,
+   "mae_atlas": 1.285723628766065,
+   "mae_opp": 1.507712093545895,
+   "n_pairs": 213585,
+   "sites": 94,
+   "dm_t": -6.549544871189976,
+   "p": 5.771269877866988e-11,
+   "ci95": [
+    -0.2612003295599648,
+    -0.183944455403496
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "SLP",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "climatology",
+   "p_holm": 0.7080851380421949,
+   "verdict": "TIE",
+   "mean_diff": -0.16746179266913452,
+   "mae_atlas": 1.9388207509064384,
+   "mae_opp": 2.1062822837021655,
+   "n_pairs": 210439,
+   "sites": 92,
+   "dm_t": 0.37442904379092384,
+   "p": 0.7080851380421949,
+   "ci95": [
+    -0.4008374829025183,
+    0.0976418358497008
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "SLP",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "ifs",
+   "p_holm": 0.018197594110939363,
+   "verdict": "TIE",
+   "mean_diff": 1.0459945782872673,
+   "mae_atlas": 1.922610847199905,
+   "mae_opp": 0.8766162689126379,
+   "n_pairs": 185458,
+   "sites": 95,
+   "dm_t": 2.9045900535343696,
+   "p": 0.0036773439907036624,
+   "ci95": [
+    0.8403755797606837,
+    1.2694502947131043
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "SLP",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "ifs bc",
+   "p_holm": 0.00212766657033426,
+   "verdict": "LOSS",
+   "mean_diff": 1.4164694806882991,
+   "mae_atlas": 1.875637426948096,
+   "mae_opp": 0.4591677770014461,
+   "n_pairs": 184629,
+   "sites": 94,
+   "dm_t": 3.657862775946852,
+   "p": 0.00025432714116488305,
+   "ci95": [
+    1.2106907231563464,
+    1.655064937941385
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "SLP",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "gfs",
+   "p_holm": 0.018197594110939363,
+   "verdict": "TIE",
+   "mean_diff": 0.9982417124202231,
+   "mae_atlas": 1.9549765162868655,
+   "mae_opp": 0.9567347309177323,
+   "n_pairs": 214191,
+   "sites": 95,
+   "dm_t": 2.76552019362956,
+   "p": 0.005683208620193716,
+   "ci95": [
+    0.7841746053070588,
+    1.2392209675831112
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "SLP",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "gfs bc",
+   "p_holm": 0.0027983066785314797,
+   "verdict": "LOSS",
+   "mean_diff": 1.3755495200779873,
+   "mae_atlas": 1.9101228569888644,
+   "mae_opp": 0.5345732270654456,
+   "n_pairs": 213368,
+   "sites": 94,
+   "dm_t": 3.540243444172854,
+   "p": 0.0003997580969330685,
+   "ci95": [
+    1.1665743275340845,
+    1.614413544648761
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "SLP",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "aifs",
+   "p_holm": 0.018197594110939363,
+   "verdict": "TIE",
+   "mean_diff": 1.1003249828930985,
+   "mae_atlas": 1.960512962658078,
+   "mae_opp": 0.8601878189858309,
+   "n_pairs": 97183,
+   "sites": 94,
+   "dm_t": 2.9078250528380893,
+   "p": 0.0036395188221878725,
+   "ci95": [
+    0.9049909094343064,
+    1.3156226591983837
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "SLP",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "aifs bc",
+   "p_holm": 0.00212766657033426,
+   "verdict": "LOSS",
+   "mean_diff": 1.4618227444191816,
+   "mae_atlas": 1.8896325315212898,
+   "mae_opp": 0.42780982747261265,
+   "n_pairs": 96760,
+   "sites": 94,
+   "dm_t": 3.6765523089582524,
+   "p": 0.00023640739670380666,
+   "ci95": [
+    1.293064377632106,
+    1.661510842345712
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "SLP",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "Atlas-Earth-10M v1",
+   "p_holm": 0.008692588675027917,
+   "verdict": "LOSS",
+   "mean_diff": 0.18773682642523332,
+   "mae_atlas": 1.95496190935278,
+   "mae_opp": 1.767225119401661,
+   "n_pairs": 214193,
+   "sites": 95,
+   "dm_t": 3.1847552573227187,
+   "p": 0.0014487647791713194,
+   "ci95": [
+    0.1599318257348409,
+    0.21507985689954415
+   ]
+  },
+  {
+   "element": "weather",
+   "variable": "SLP",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "Atlas-Earth-10M v1 bc",
+   "p_holm": 0.2742807935706689,
+   "verdict": "TIE",
+   "mean_diff": -0.3230929441739155,
+   "mae_atlas": 1.9101228569888644,
+   "mae_opp": 2.233215764547636,
+   "n_pairs": 213368,
+   "sites": 94,
+   "dm_t": -1.4865246687369955,
+   "p": 0.13714039678533446,
+   "ci95": [
+    -0.5867382432857736,
+    -0.09855800128033104
+   ]
+  },
+  {
+   "element": "air",
+   "variable": "PM2.5",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "persistence",
+   "p_holm": 3.752768443294267e-20,
+   "verdict": "WIN",
+   "mean_diff": -4.590324548883949,
+   "mae_atlas": 14.214233036391708,
+   "mae_opp": 18.804557938988136,
+   "n_pairs": 2827155,
+   "sites": 470,
+   "dm_t": -9.312301131671083,
+   "p": 1.2509228144314224e-20,
+   "ci95": [
+    -5.0138878224854135,
+    -4.164408443231164
+   ]
+  },
+  {
+   "element": "air",
+   "variable": "PM2.5",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "climatology",
+   "p_holm": 1.0568584531730538e-36,
+   "verdict": "WIN",
+   "mean_diff": -15.301981277206773,
+   "mae_atlas": 16.11512660833986,
+   "mae_opp": 31.41710788554663,
+   "n_pairs": 1610123,
+   "sites": 295,
+   "dm_t": -12.762889663485948,
+   "p": 2.6421461329326346e-37,
+   "ci95": [
+    -16.97246962795916,
+    -13.741925262026935
+   ]
+  },
+  {
+   "element": "air",
+   "variable": "PM2.5",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "Atlas-Earth-10M v1",
+   "p_holm": 8.087412245891516e-14,
+   "verdict": "WIN",
+   "mean_diff": -1.6243263069828542,
+   "mae_atlas": 14.396187748346808,
+   "mae_opp": 16.0205137048358,
+   "n_pairs": 2853117,
+   "sites": 471,
+   "dm_t": -7.559580743898548,
+   "p": 4.043706122945758e-14,
+   "ci95": [
+    -1.7163027378580362,
+    -1.5321942162142363
+   ]
+  },
+  {
+   "element": "air",
+   "variable": "PM2.5",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "Atlas-Earth-10M v1 bc",
+   "p_holm": 1.169432351064106e-10,
+   "verdict": "WIN",
+   "mean_diff": -1.2110019559220504,
+   "mae_atlas": 14.287907782992631,
+   "mae_opp": 15.498910795028099,
+   "n_pairs": 2840604,
+   "sites": 470,
+   "dm_t": -6.443248173937366,
+   "p": 1.169432351064106e-10,
+   "ci95": [
+    -1.4611313100125403,
+    -1.0121039820796067
+   ]
+  },
+  {
+   "element": "air",
+   "variable": "PM2.5",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "CAMS (day 1)",
+   "p_holm": 5.842444345808918e-47,
+   "verdict": "WIN",
+   "mean_diff": -12.61250344798338,
+   "mae_atlas": 14.396187748346808,
+   "mae_opp": 27.008692598305643,
+   "n_pairs": 2853117,
+   "sites": 471,
+   "dm_t": -14.502480998015175,
+   "p": 1.1684888691617835e-47,
+   "ci95": [
+    -13.656612556953618,
+    -11.662571486367865
+   ]
+  },
+  {
+   "element": "air",
+   "variable": "PM2.5",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "CAMS (day 1) bc",
+   "p_holm": 9.439417306119188e-61,
+   "verdict": "WIN",
+   "mean_diff": -7.475239068874084,
+   "mae_atlas": 14.287907782992631,
+   "mae_opp": 21.76314755594233,
+   "n_pairs": 2840604,
+   "sites": 470,
+   "dm_t": -16.551054165960085,
+   "p": 1.5732362176865313e-61,
+   "ci95": [
+    -8.129917934638552,
+    -6.85415401302064
+   ]
+  },
+  {
+   "element": "air",
+   "variable": "PM2.5",
+   "region": "India",
+   "band": "days 2-3",
+   "opponent": "persistence",
+   "p_holm": 4.424561448461377e-12,
+   "verdict": "WIN",
+   "mean_diff": -4.507220732495147,
+   "mae_atlas": 18.25690643982711,
+   "mae_opp": 22.76412753182202,
+   "n_pairs": 5563286,
+   "sites": 469,
+   "dm_t": -6.922910879900452,
+   "p": 4.424561448461377e-12,
+   "ci95": [
+    -5.062891688239481,
+    -3.9785609186335122
+   ]
+  },
+  {
+   "element": "air",
+   "variable": "PM2.5",
+   "region": "India",
+   "band": "days 2-3",
+   "opponent": "climatology",
+   "p_holm": 1.0730441647947186e-21,
+   "verdict": "WIN",
+   "mean_diff": -10.694723479326873,
+   "mae_atlas": 20.70965897157863,
+   "mae_opp": 31.404382450905505,
+   "n_pairs": 3213955,
+   "sites": 295,
+   "dm_t": -9.641019943919574,
+   "p": 5.365220823973593e-22,
+   "ci95": [
+    -12.355804885907714,
+    -9.17004139113251
+   ]
+  },
+  {
+   "element": "air",
+   "variable": "PM2.5",
+   "region": "India",
+   "band": "days 2-3",
+   "opponent": "Atlas-Earth-10M v1",
+   "p_holm": 1.9761553926958265e-28,
+   "verdict": "WIN",
+   "mean_diff": -4.959386443373424,
+   "mae_atlas": 18.647326259118927,
+   "mae_opp": 23.606711649067744,
+   "n_pairs": 5695709,
+   "sites": 471,
+   "dm_t": -11.157425103728139,
+   "p": 6.587184642319422e-29,
+   "ci95": [
+    -5.267866940601585,
+    -4.652308970244205
+   ]
+  },
+  {
+   "element": "air",
+   "variable": "PM2.5",
+   "region": "India",
+   "band": "days 2-3",
+   "opponent": "Atlas-Earth-10M v1 bc",
+   "p_holm": 9.269376509602773e-32,
+   "verdict": "WIN",
+   "mean_diff": -2.23886637952142,
+   "mae_atlas": 18.301802003203594,
+   "mae_opp": 20.540667673023464,
+   "n_pairs": 5636172,
+   "sites": 469,
+   "dm_t": -11.843791623629027,
+   "p": 2.3173441274006932e-32,
+   "ci95": [
+    -2.5235521244581527,
+    -2.0003132018313994
+   ]
+  },
+  {
+   "element": "air",
+   "variable": "PM2.5",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "persistence",
+   "p_holm": 1.560584712002987e-59,
+   "verdict": "WIN",
+   "mean_diff": -0.7196714566047112,
+   "mae_atlas": 4.163972935163775,
+   "mae_opp": 4.883644238004986,
+   "n_pairs": 3251747,
+   "sites": 536,
+   "dm_t": -16.339094761915423,
+   "p": 5.201949040009957e-60,
+   "ci95": [
+    -0.797632377269601,
+    -0.6477103024892676
+   ]
+  },
+  {
+   "element": "air",
+   "variable": "PM2.5",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "climatology",
+   "p_holm": 7.290086561205941e-82,
+   "verdict": "WIN",
+   "mean_diff": -2.343913854868616,
+   "mae_atlas": 3.3887713097588343,
+   "mae_opp": 5.732685464659254,
+   "n_pairs": 1666490,
+   "sites": 345,
+   "dm_t": -19.236759493727856,
+   "p": 1.8225216403014852e-82,
+   "ci95": [
+    -2.5965648162213966,
+    -2.1159282706904867
+   ]
+  },
+  {
+   "element": "air",
+   "variable": "PM2.5",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "Atlas-Earth-10M v1",
+   "p_holm": 1.677153662407251e-28,
+   "verdict": "WIN",
+   "mean_diff": -0.32262983223756353,
+   "mae_atlas": 4.178454665494983,
+   "mae_opp": 4.501084574413429,
+   "n_pairs": 3260265,
+   "sites": 538,
+   "dm_t": -11.135937798826397,
+   "p": 8.385768312036254e-29,
+   "ci95": [
+    -0.37639723001054726,
+    -0.28203181195049537
+   ]
+  },
+  {
+   "element": "air",
+   "variable": "PM2.5",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "Atlas-Earth-10M v1 bc",
+   "p_holm": 9.984455504775424e-09,
+   "verdict": "WIN",
+   "mean_diff": -0.3270405360946184,
+   "mae_atlas": 4.161216837562973,
+   "mae_opp": 4.488257720214723,
+   "n_pairs": 3246218,
+   "sites": 535,
+   "dm_t": -5.730992715392303,
+   "p": 9.984455504775424e-09,
+   "ci95": [
+    -0.5032524204789652,
+    -0.21762174016803476
+   ]
+  },
+  {
+   "element": "air",
+   "variable": "PM2.5",
+   "region": "rest of world",
+   "band": "days 2-3",
+   "opponent": "persistence",
+   "p_holm": 1.2536621370787353e-46,
+   "verdict": "WIN",
+   "mean_diff": -1.3196952592011129,
+   "mae_atlas": 5.371562688544225,
+   "mae_opp": 6.691258102329381,
+   "n_pairs": 6468973,
+   "sites": 535,
+   "dm_t": -14.434609546483387,
+   "p": 3.134155342696838e-47,
+   "ci95": [
+    -1.4215284673969955,
+    -1.2268202989005708
+   ]
+  },
+  {
+   "element": "air",
+   "variable": "PM2.5",
+   "region": "rest of world",
+   "band": "days 2-3",
+   "opponent": "climatology",
+   "p_holm": 3.2157546129920493e-23,
+   "verdict": "WIN",
+   "mean_diff": -1.2191083018323767,
+   "mae_atlas": 4.507073962117308,
+   "mae_opp": 5.726182263949685,
+   "n_pairs": 3335613,
+   "sites": 344,
+   "dm_t": -10.034785783788992,
+   "p": 1.0719182043306831e-23,
+   "ci95": [
+    -1.4271648014401945,
+    -1.0289517278552123
+   ]
+  },
+  {
+   "element": "air",
+   "variable": "PM2.5",
+   "region": "rest of world",
+   "band": "days 2-3",
+   "opponent": "Atlas-Earth-10M v1",
+   "p_holm": 5.743044672274245e-15,
+   "verdict": "WIN",
+   "mean_diff": -0.963254901081636,
+   "mae_atlas": 5.412674497914947,
+   "mae_opp": 6.375929398996583,
+   "n_pairs": 6512542,
+   "sites": 537,
+   "dm_t": -7.896366186595783,
+   "p": 2.8715223361371226e-15,
+   "ci95": [
+    -1.1167020510161314,
+    -0.8283776698270388
+   ]
+  },
+  {
+   "element": "air",
+   "variable": "PM2.5",
+   "region": "rest of world",
+   "band": "days 2-3",
+   "opponent": "Atlas-Earth-10M v1 bc",
+   "p_holm": 2.540330410778565e-14,
+   "verdict": "WIN",
+   "mean_diff": -0.9105309082291458,
+   "mae_atlas": 5.380130459570809,
+   "mae_opp": 6.290661367799955,
+   "n_pairs": 6447668,
+   "sites": 535,
+   "dm_t": -7.619818303780636,
+   "p": 2.540330410778565e-14,
+   "ci95": [
+    -1.2054119985937697,
+    -0.7141772142075854
+   ]
+  },
+  {
+   "element": "air",
+   "variable": "NO2",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "persistence",
+   "p_holm": 2.1323283760517747e-42,
+   "verdict": "WIN",
+   "mean_diff": -3.7681554148075884,
+   "mae_atlas": 9.988649925471806,
+   "mae_opp": 13.756805340279394,
+   "n_pairs": 2827118,
+   "sites": 466,
+   "dm_t": -13.696446062385473,
+   "p": 1.0661641880258874e-42,
+   "ci95": [
+    -4.145022546418307,
+    -3.397816412681045
+   ]
+  },
+  {
+   "element": "air",
+   "variable": "NO2",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "climatology",
+   "p_holm": 2.0449734719294944e-290,
+   "verdict": "WIN",
+   "mean_diff": -19.227355504674822,
+   "mae_atlas": 10.805696833845634,
+   "mae_opp": 30.03305110554629,
+   "n_pairs": 1622094,
+   "sites": 297,
+   "dm_t": -36.46924842666234,
+   "p": 3.4082891198824904e-291,
+   "ci95": [
+    -21.003870895962518,
+    -17.53448356410567
+   ]
+  },
+  {
+   "element": "air",
+   "variable": "NO2",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "Atlas-Earth-10M v1",
+   "p_holm": 4.028536601979975e-87,
+   "verdict": "WIN",
+   "mean_diff": -0.5405136979100963,
+   "mae_atlas": 10.141116857995879,
+   "mae_opp": 10.681630293091123,
+   "n_pairs": 2853720,
+   "sites": 467,
+   "dm_t": -19.840065167427923,
+   "p": 1.342845533993325e-87,
+   "ci95": [
+    -0.7041469549533964,
+    -0.4192212455808773
+   ]
+  },
+  {
+   "element": "air",
+   "variable": "NO2",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "Atlas-Earth-10M v1 bc",
+   "p_holm": 3.00404002696555e-15,
+   "verdict": "WIN",
+   "mean_diff": -0.5178768220437864,
+   "mae_atlas": 10.135178199780437,
+   "mae_opp": 10.653055549787073,
+   "n_pairs": 2841109,
+   "sites": 466,
+   "dm_t": -7.890738301530372,
+   "p": 3.00404002696555e-15,
+   "ci95": [
+    -0.6482106289561339,
+    -0.40609135300530086
+   ]
+  },
+  {
+   "element": "air",
+   "variable": "NO2",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "CAMS (day 1)",
+   "p_holm": 2.6394115012586142e-248,
+   "verdict": "WIN",
+   "mean_diff": -19.2783076125198,
+   "mae_atlas": 10.141116857995879,
+   "mae_opp": 29.41942447051568,
+   "n_pairs": 2853720,
+   "sites": 467,
+   "dm_t": -33.702692398884246,
+   "p": 5.278823002517229e-249,
+   "ci95": [
+    -20.674545388911625,
+    -17.97284204193165
+   ]
+  },
+  {
+   "element": "air",
+   "variable": "NO2",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "CAMS (day 1) bc",
+   "p_holm": 2.8660536827674715e-147,
+   "verdict": "WIN",
+   "mean_diff": -4.219582212438875,
+   "mae_atlas": 10.135178199780437,
+   "mae_opp": 14.354760764194545,
+   "n_pairs": 2841109,
+   "sites": 466,
+   "dm_t": -25.897179615114506,
+   "p": 7.165134206918679e-148,
+   "ci95": [
+    -4.548834019135021,
+    -3.9200375677388637
+   ]
+  },
+  {
+   "element": "air",
+   "variable": "NO2",
+   "region": "India",
+   "band": "days 2-3",
+   "opponent": "persistence",
+   "p_holm": 1.1943362349998998e-48,
+   "verdict": "WIN",
+   "mean_diff": -3.545972295734619,
+   "mae_atlas": 12.298173952064804,
+   "mae_opp": 15.84414732651394,
+   "n_pairs": 5562176,
+   "sites": 466,
+   "dm_t": -14.705174471138069,
+   "p": 5.971681174999499e-49,
+   "ci95": [
+    -3.9240611071198237,
+    -3.180375993750385
+   ]
+  },
+  {
+   "element": "air",
+   "variable": "NO2",
+   "region": "India",
+   "band": "days 2-3",
+   "opponent": "climatology",
+   "p_holm": 0.0,
+   "verdict": "WIN",
+   "mean_diff": -16.4332679700214,
+   "mae_atlas": 13.616157810709907,
+   "mae_opp": 30.0494270159435,
+   "n_pairs": 3238310,
+   "sites": 297,
+   "dm_t": -39.89357091065308,
+   "p": 0.0,
+   "ci95": [
+    -18.08368333639175,
+    -14.850037712330138
+   ]
+  },
+  {
+   "element": "air",
+   "variable": "NO2",
+   "region": "India",
+   "band": "days 2-3",
+   "opponent": "Atlas-Earth-10M v1",
+   "p_holm": 4.787410581562228e-106,
+   "verdict": "WIN",
+   "mean_diff": -1.6486977272535799,
+   "mae_atlas": 12.631743749455895,
+   "mae_opp": 14.280441125673638,
+   "n_pairs": 5697424,
+   "sites": 467,
+   "dm_t": -21.92219338948891,
+   "p": 1.5958035271874092e-106,
+   "ci95": [
+    -1.9313079908115076,
+    -1.4243795784739886
+   ]
+  },
+  {
+   "element": "air",
+   "variable": "NO2",
+   "region": "India",
+   "band": "days 2-3",
+   "opponent": "Atlas-Earth-10M v1 bc",
+   "p_holm": 1.433693929511083e-26,
+   "verdict": "WIN",
+   "mean_diff": -1.1214655540453606,
+   "mae_atlas": 12.602281988734612,
+   "mae_opp": 13.723746655937049,
+   "n_pairs": 5637977,
+   "sites": 466,
+   "dm_t": -10.66820486999394,
+   "p": 1.433693929511083e-26,
+   "ci95": [
+    -1.2760013082498043,
+    -0.9812872677421939
+   ]
+  },
+  {
+   "element": "air",
+   "variable": "NO2",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "persistence",
+   "p_holm": 1.6590506474914242e-237,
+   "verdict": "WIN",
+   "mean_diff": -2.189845731284607,
+   "mae_atlas": 5.8697518581570245,
+   "mae_opp": 8.059597406624135,
+   "n_pairs": 2734968,
+   "sites": 481,
+   "dm_t": -32.95059927049516,
+   "p": 4.1476266187285605e-238,
+   "ci95": [
+    -2.3335900450754345,
+    -2.050226400771114
+   ]
+  },
+  {
+   "element": "air",
+   "variable": "NO2",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "climatology",
+   "p_holm": 9.4271009854526e-79,
+   "verdict": "WIN",
+   "mean_diff": -2.0870574862194387,
+   "mae_atlas": 5.576697338892457,
+   "mae_opp": 7.663754302725187,
+   "n_pairs": 1435718,
+   "sites": 328,
+   "dm_t": -18.846449758228694,
+   "p": 3.1423669951508665e-79,
+   "ci95": [
+    -2.4909170698918186,
+    -1.7618336800413807
+   ]
+  },
+  {
+   "element": "air",
+   "variable": "NO2",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "Atlas-Earth-10M v1",
+   "p_holm": 3.7919270601011966e-33,
+   "verdict": "WIN",
+   "mean_diff": -0.21087052741807294,
+   "mae_atlas": 5.881117651714626,
+   "mae_opp": 6.0919878599849655,
+   "n_pairs": 2741677,
+   "sites": 481,
+   "dm_t": -12.051871181056875,
+   "p": 1.8959635300505983e-33,
+   "ci95": [
+    -0.23446795291300054,
+    -0.18916707901160346
+   ]
+  },
+  {
+   "element": "air",
+   "variable": "NO2",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "Atlas-Earth-10M v1 bc",
+   "p_holm": 1.6199486754536244e-07,
+   "verdict": "WIN",
+   "mean_diff": -0.20610608639297612,
+   "mae_atlas": 5.873402578893716,
+   "mae_opp": 6.079509169306202,
+   "n_pairs": 2728069,
+   "sites": 481,
+   "dm_t": -5.238377019855666,
+   "p": 1.6199486754536244e-07,
+   "ci95": [
+    -0.2270745846336004,
+    -0.18491194839463324
+   ]
+  },
+  {
+   "element": "air",
+   "variable": "NO2",
+   "region": "rest of world",
+   "band": "days 2-3",
+   "opponent": "persistence",
+   "p_holm": 6.210843825949045e-159,
+   "verdict": "WIN",
+   "mean_diff": -2.7849529628302223,
+   "mae_atlas": 6.840525117767709,
+   "mae_opp": 9.625478080597931,
+   "n_pairs": 5435276,
+   "sites": 481,
+   "dm_t": -26.91286887537726,
+   "p": 1.5527109564872614e-159,
+   "ci95": [
+    -2.960867651928519,
+    -2.6122483934153102
+   ]
+  },
+  {
+   "element": "air",
+   "variable": "NO2",
+   "region": "rest of world",
+   "band": "days 2-3",
+   "opponent": "climatology",
+   "p_holm": 1.1423316170163117e-38,
+   "verdict": "WIN",
+   "mean_diff": -1.1268909672581924,
+   "mae_atlas": 6.534903062340859,
+   "mae_opp": 7.6617941167042725,
+   "n_pairs": 2870092,
+   "sites": 328,
+   "dm_t": -13.088961729731697,
+   "p": 3.807772056721039e-39,
+   "ci95": [
+    -1.5008407982294574,
+    -0.8372884370825369
+   ]
+  },
+  {
+   "element": "air",
+   "variable": "NO2",
+   "region": "rest of world",
+   "band": "days 2-3",
+   "opponent": "Atlas-Earth-10M v1",
+   "p_holm": 2.7065085217424002e-15,
+   "verdict": "WIN",
+   "mean_diff": -0.579340170903928,
+   "mae_atlas": 6.860805710834882,
+   "mae_opp": 7.440146338681636,
+   "n_pairs": 5471144,
+   "sites": 481,
+   "dm_t": -7.989647229352979,
+   "p": 1.3532542608712001e-15,
+   "ci95": [
+    -0.6442616472057576,
+    -0.5193411789887844
+   ]
+  },
+  {
+   "element": "air",
+   "variable": "NO2",
+   "region": "rest of world",
+   "band": "days 2-3",
+   "opponent": "Atlas-Earth-10M v1 bc",
+   "p_holm": 3.258223730189071e-09,
+   "verdict": "WIN",
+   "mean_diff": -0.4055247989942414,
+   "mae_atlas": 6.841354285653047,
+   "mae_opp": 7.2468787151004594,
+   "n_pairs": 5412034,
+   "sites": 479,
+   "dm_t": -5.918029078483822,
+   "p": 3.258223730189071e-09,
+   "ci95": [
+    -0.44220862337760813,
+    -0.3686751822735638
+   ]
+  },
+  {
+   "element": "air",
+   "variable": "O3",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "persistence",
+   "p_holm": 8.261416342264305e-63,
+   "verdict": "WIN",
+   "mean_diff": -6.0352127631528845,
+   "mae_atlas": 8.07622975549886,
+   "mae_opp": 14.111441786349296,
+   "n_pairs": 2731112,
+   "sites": 449,
+   "dm_t": -16.768755354331073,
+   "p": 4.1307081711321525e-63,
+   "ci95": [
+    -6.5601134193068615,
+    -5.532295104293764
+   ]
+  },
+  {
+   "element": "air",
+   "variable": "O3",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "climatology",
+   "p_holm": 1.2565139045249415e-234,
+   "verdict": "WIN",
+   "mean_diff": -12.76964607354926,
+   "mae_atlas": 7.934639989523235,
+   "mae_opp": 20.704286063072495,
+   "n_pairs": 1519553,
+   "sites": 280,
+   "dm_t": -32.75576920831814,
+   "p": 2.513027809049883e-235,
+   "ci95": [
+    -13.830668664470247,
+    -11.785716818959362
+   ]
+  },
+  {
+   "element": "air",
+   "variable": "O3",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "Atlas-Earth-10M v1",
+   "p_holm": 2.006048239601324e-73,
+   "verdict": "WIN",
+   "mean_diff": -0.38750455410420953,
+   "mae_atlas": 8.1502861646677,
+   "mae_opp": 8.537790718771909,
+   "n_pairs": 2755756,
+   "sites": 450,
+   "dm_t": -18.185803450854852,
+   "p": 6.686827465337747e-74,
+   "ci95": [
+    -0.41215068958062395,
+    -0.3620571812533519
+   ]
+  },
+  {
+   "element": "air",
+   "variable": "O3",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "Atlas-Earth-10M v1 bc",
+   "p_holm": 0.0027459429655583216,
+   "verdict": "WIN",
+   "mean_diff": -0.12380267509706352,
+   "mae_atlas": 8.143789610885694,
+   "mae_opp": 8.26759208095747,
+   "n_pairs": 2743564,
+   "sites": 449,
+   "dm_t": -2.9948339350372386,
+   "p": 0.0027459429655583216,
+   "ci95": [
+    -0.19381639319416688,
+    -0.03905541575795628
+   ]
+  },
+  {
+   "element": "air",
+   "variable": "O3",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "CAMS (day 1)",
+   "p_holm": 0.0,
+   "verdict": "WIN",
+   "mean_diff": -55.339337735271194,
+   "mae_atlas": 8.1502861646677,
+   "mae_opp": 63.48962099692426,
+   "n_pairs": 2755756,
+   "sites": 450,
+   "dm_t": -49.662067854191704,
+   "p": 0.0,
+   "ci95": [
+    -57.05430909594022,
+    -53.64471796899547
+   ]
+  },
+  {
+   "element": "air",
+   "variable": "O3",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "CAMS (day 1) bc",
+   "p_holm": 1.181511169087208e-165,
+   "verdict": "WIN",
+   "mean_diff": -10.478428788247696,
+   "mae_atlas": 8.143789610885694,
+   "mae_opp": 18.62221839913339,
+   "n_pairs": 2743564,
+   "sites": 449,
+   "dm_t": -27.481100080035517,
+   "p": 2.95377792271802e-166,
+   "ci95": [
+    -10.896882593939269,
+    -10.054502540113077
+   ]
+  },
+  {
+   "element": "air",
+   "variable": "O3",
+   "region": "India",
+   "band": "days 2-3",
+   "opponent": "persistence",
+   "p_holm": 1.389279913653654e-58,
+   "verdict": "WIN",
+   "mean_diff": -5.456547612625366,
+   "mae_atlas": 9.690711492964391,
+   "mae_opp": 15.147259105589757,
+   "n_pairs": 5375654,
+   "sites": 448,
+   "dm_t": -16.180292198155115,
+   "p": 6.94639956826827e-59,
+   "ci95": [
+    -5.932606799216749,
+    -4.995300931479194
+   ]
+  },
+  {
+   "element": "air",
+   "variable": "O3",
+   "region": "India",
+   "band": "days 2-3",
+   "opponent": "climatology",
+   "p_holm": 3.5144008309287796e-201,
+   "verdict": "WIN",
+   "mean_diff": -11.128891713765029,
+   "mae_atlas": 9.592296747377832,
+   "mae_opp": 20.721189120475987,
+   "n_pairs": 3033368,
+   "sites": 280,
+   "dm_t": -30.308768201923627,
+   "p": 8.786002077321949e-202,
+   "ci95": [
+    -12.21459601856138,
+    -10.11022299718027
+   ]
+  },
+  {
+   "element": "air",
+   "variable": "O3",
+   "region": "India",
+   "band": "days 2-3",
+   "opponent": "Atlas-Earth-10M v1",
+   "p_holm": 6.286539310413917e-82,
+   "verdict": "WIN",
+   "mean_diff": -1.2791358590658144,
+   "mae_atlas": 9.874877211912425,
+   "mae_opp": 11.154012434770532,
+   "n_pairs": 5501348,
+   "sites": 450,
+   "dm_t": -19.229521826178104,
+   "p": 2.0955131034713055e-82,
+   "ci95": [
+    -1.3571497669111046,
+    -1.201123167542963
+   ]
+  },
+  {
+   "element": "air",
+   "variable": "O3",
+   "region": "India",
+   "band": "days 2-3",
+   "opponent": "Atlas-Earth-10M v1 bc",
+   "p_holm": 1.100465142534443e-18,
+   "verdict": "WIN",
+   "mean_diff": -0.5630383093284662,
+   "mae_atlas": 9.868976189111622,
+   "mae_opp": 10.43201413105614,
+   "n_pairs": 5443896,
+   "sites": 448,
+   "dm_t": -8.824401733550909,
+   "p": 1.100465142534443e-18,
+   "ci95": [
+    -0.6551258536618377,
+    -0.45660987618698773
+   ]
+  },
+  {
+   "element": "air",
+   "variable": "O3",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "persistence",
+   "p_holm": 9.514749625132477e-137,
+   "verdict": "WIN",
+   "mean_diff": -8.552960828103469,
+   "mae_atlas": 13.030684256311474,
+   "mae_opp": 21.58364554130466,
+   "n_pairs": 2188712,
+   "sites": 381,
+   "dm_t": -24.934165094952593,
+   "p": 3.1715832083774927e-137,
+   "ci95": [
+    -9.024918475260293,
+    -8.097363058651476
+   ]
+  },
+  {
+   "element": "air",
+   "variable": "O3",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "climatology",
+   "p_holm": 4.346616151285887e-184,
+   "verdict": "WIN",
+   "mean_diff": -4.948512038484598,
+   "mae_atlas": 12.141576037271324,
+   "mae_opp": 17.090088430099968,
+   "n_pairs": 1411058,
+   "sites": 257,
+   "dm_t": -28.982714707516042,
+   "p": 1.0866540378214717e-184,
+   "ci95": [
+    -5.178328966861347,
+    -4.724888767292891
+   ]
+  },
+  {
+   "element": "air",
+   "variable": "O3",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "Atlas-Earth-10M v1",
+   "p_holm": 1.388869521010539e-67,
+   "verdict": "WIN",
+   "mean_diff": -0.7236637087989314,
+   "mae_atlas": 13.057707351053812,
+   "mae_opp": 13.7813714015482,
+   "n_pairs": 2194937,
+   "sites": 381,
+   "dm_t": -17.409868312130417,
+   "p": 6.944347605052695e-68,
+   "ci95": [
+    -0.7904558413152821,
+    -0.6564570280982488
+   ]
+  },
+  {
+   "element": "air",
+   "variable": "O3",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "Atlas-Earth-10M v1 bc",
+   "p_holm": 1.4541640208449675e-05,
+   "verdict": "WIN",
+   "mean_diff": -0.23249488214102423,
+   "mae_atlas": 13.057812635200065,
+   "mae_opp": 13.290307073827648,
+   "n_pairs": 2184263,
+   "sites": 381,
+   "dm_t": -4.335519318393856,
+   "p": 1.4541640208449675e-05,
+   "ci95": [
+    -0.28018839693037945,
+    -0.1846519425517912
+   ]
+  },
+  {
+   "element": "air",
+   "variable": "O3",
+   "region": "rest of world",
+   "band": "days 2-3",
+   "opponent": "persistence",
+   "p_holm": 2.64602987786293e-214,
+   "verdict": "WIN",
+   "mean_diff": -9.119050970456216,
+   "mae_atlas": 16.356040637997797,
+   "mae_opp": 25.475091608454015,
+   "n_pairs": 4347852,
+   "sites": 381,
+   "dm_t": -31.288859729118574,
+   "p": 6.615074694657325e-215,
+   "ci95": [
+    -9.555198871049068,
+    -8.697495007627959
+   ]
+  },
+  {
+   "element": "air",
+   "variable": "O3",
+   "region": "rest of world",
+   "band": "days 2-3",
+   "opponent": "climatology",
+   "p_holm": 2.935210486873343e-32,
+   "verdict": "WIN",
+   "mean_diff": -1.6979786787769435,
+   "mae_atlas": 15.388412804658614,
+   "mae_opp": 17.086392193243903,
+   "n_pairs": 2817662,
+   "sites": 257,
+   "dm_t": -11.882029350337554,
+   "p": 1.4676052434366714e-32,
+   "ci95": [
+    -1.8764374742390164,
+    -1.528205585121559
+   ]
+  },
+  {
+   "element": "air",
+   "variable": "O3",
+   "region": "rest of world",
+   "band": "days 2-3",
+   "opponent": "Atlas-Earth-10M v1",
+   "p_holm": 4.3990752368905737e-35,
+   "verdict": "WIN",
+   "mean_diff": -2.2151018482570866,
+   "mae_atlas": 16.391468332629216,
+   "mae_opp": 18.606569496169122,
+   "n_pairs": 4381371,
+   "sites": 381,
+   "dm_t": -12.446214995747603,
+   "p": 1.466358412296858e-35,
+   "ci95": [
+    -2.4701270587200637,
+    -1.968456449477502
+   ]
+  },
+  {
+   "element": "air",
+   "variable": "O3",
+   "region": "rest of world",
+   "band": "days 2-3",
+   "opponent": "Atlas-Earth-10M v1 bc",
+   "p_holm": 1.5542289589041913e-05,
+   "verdict": "WIN",
+   "mean_diff": -0.41387774033524793,
+   "mae_atlas": 16.398400052784048,
+   "mae_opp": 16.81227819684343,
+   "n_pairs": 4334643,
+   "sites": 379,
+   "dm_t": -4.320859103274125,
+   "p": 1.5542289589041913e-05,
+   "ci95": [
+    -0.48239835246513807,
+    -0.3430544330879938
+   ]
+  },
+  {
+   "element": "ocean",
+   "variable": "WVHT",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "persistence",
+   "p_holm": 3.6420033442753237e-62,
+   "verdict": "WIN",
+   "mean_diff": -0.12204121533805157,
+   "mae_atlas": 0.15370397306702158,
+   "mae_opp": 0.2757451884050731,
+   "n_pairs": 1121042,
+   "sites": 179,
+   "dm_t": -16.745866579199106,
+   "p": 6.070005573792207e-63,
+   "ci95": [
+    -0.13437922097816388,
+    -0.11015501391276399
+   ]
+  },
+  {
+   "element": "ocean",
+   "variable": "WVHT",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "climatology",
+   "p_holm": 2.4534007027592167e-81,
+   "verdict": "WIN",
+   "mean_diff": -0.30330791602981044,
+   "mae_atlas": 0.153182195034195,
+   "mae_opp": 0.45649011106400544,
+   "n_pairs": 1075596,
+   "sites": 173,
+   "dm_t": -19.20282713453971,
+   "p": 3.504858146798881e-82,
+   "ci95": [
+    -0.3272334371150948,
+    -0.2800455094209194
+   ]
+  },
+  {
+   "element": "ocean",
+   "variable": "WVHT",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "Atlas-Earth-10M v1",
+   "p_holm": 8.655663826582465e-57,
+   "verdict": "WIN",
+   "mean_diff": -0.08876412368490467,
+   "mae_atlas": 0.15386200365900823,
+   "mae_opp": 0.24262612038190565,
+   "n_pairs": 1122162,
+   "sites": 179,
+   "dm_t": -15.967167578746709,
+   "p": 2.1639159566456162e-57,
+   "ci95": [
+    -0.09802712048494631,
+    -0.07980489865649042
+   ]
+  },
+  {
+   "element": "ocean",
+   "variable": "WVHT",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "Atlas-Earth-10M v1 bc",
+   "p_holm": 2.3074035777673237e-60,
+   "verdict": "WIN",
+   "mean_diff": -0.09697892992085175,
+   "mae_atlas": 0.153710572450821,
+   "mae_opp": 0.25068950936495205,
+   "n_pairs": 1117144,
+   "sites": 179,
+   "dm_t": -16.486143452872753,
+   "p": 4.614807155534647e-61,
+   "ci95": [
+    -0.10700709302746007,
+    -0.08716912007533911
+   ]
+  },
+  {
+   "element": "ocean",
+   "variable": "WVHT",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "GFS-Wave",
+   "p_holm": 1.4523733755430227e-121,
+   "verdict": "WIN",
+   "mean_diff": -0.054868997044930826,
+   "mae_atlas": 0.15644000524436893,
+   "mae_opp": 0.2113090134990487,
+   "n_pairs": 348469,
+   "sites": 162,
+   "dm_t": -23.53435737935433,
+   "p": 1.8154667194287784e-122,
+   "ci95": [
+    -0.0670065463850329,
+    -0.04354499419389661
+   ]
+  },
+  {
+   "element": "ocean",
+   "variable": "WVHT",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "GFS-Wave bc",
+   "p_holm": 1.3074991393342053e-16,
+   "verdict": "WIN",
+   "mean_diff": -0.014465850205489962,
+   "mae_atlas": 0.15630290794683666,
+   "mae_opp": 0.1707687511166954,
+   "n_pairs": 347006,
+   "sites": 162,
+   "dm_t": -8.402833332539865,
+   "p": 4.358330464447351e-17,
+   "ci95": [
+    -0.018377131436986986,
+    -0.01094507988750446
+   ]
+  },
+  {
+   "element": "ocean",
+   "variable": "WVHT",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "ECMWF WAM (day 1)",
+   "p_holm": 3.414678866348934e-05,
+   "verdict": "WIN",
+   "mean_diff": -0.024328041945185962,
+   "mae_atlas": 0.15432403457151708,
+   "mae_opp": 0.17865205892630698,
+   "n_pairs": 1110336,
+   "sites": 177,
+   "dm_t": -4.143887110688094,
+   "p": 3.414678866348934e-05,
+   "ci95": [
+    -0.03885703380997953,
+    -0.011324333449401756
+   ]
+  },
+  {
+   "element": "ocean",
+   "variable": "WVHT",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "ECMWF WAM (day 1) bc",
+   "p_holm": 9.023547866391997e-06,
+   "verdict": "LOSS",
+   "mean_diff": 0.012510984413194363,
+   "mae_atlas": 0.15417141810947685,
+   "mae_opp": 0.1416604319293338,
+   "n_pairs": 1105366,
+   "sites": 177,
+   "dm_t": 4.586296662303635,
+   "p": 4.511773933195998e-06,
+   "ci95": [
+    0.007490921637196526,
+    0.017513988353256446
+   ]
+  },
+  {
+   "element": "ocean",
+   "variable": "WVHT",
+   "region": "rest of world",
+   "band": "days 2-3",
+   "opponent": "persistence",
+   "p_holm": 4.343832182093432e-68,
+   "verdict": "WIN",
+   "mean_diff": -0.31278410406170204,
+   "mae_atlas": 0.19987837435728936,
+   "mae_opp": 0.5126625065119471,
+   "n_pairs": 2224757,
+   "sites": 179,
+   "dm_t": -17.538834345907258,
+   "p": 7.239720303489053e-69,
+   "ci95": [
+    -0.3409400735748667,
+    -0.2851173541759581
+   ]
+  },
+  {
+   "element": "ocean",
+   "variable": "WVHT",
+   "region": "rest of world",
+   "band": "days 2-3",
+   "opponent": "climatology",
+   "p_holm": 1.4685579321274944e-63,
+   "verdict": "WIN",
+   "mean_diff": -0.2563570025047554,
+   "mae_atlas": 0.19991144490026314,
+   "mae_opp": 0.45626849099529504,
+   "n_pairs": 2150709,
+   "sites": 173,
+   "dm_t": -16.895023444271033,
+   "p": 4.895193107091648e-64,
+   "ci95": [
+    -0.27920919085229845,
+    -0.23401223325372958
+   ]
+  },
+  {
+   "element": "ocean",
+   "variable": "WVHT",
+   "region": "rest of world",
+   "band": "days 2-3",
+   "opponent": "Atlas-Earth-10M v1",
+   "p_holm": 1.8578468872860816e-66,
+   "verdict": "WIN",
+   "mean_diff": -0.21314012339652938,
+   "mae_atlas": 0.20107995087229427,
+   "mae_opp": 0.41422006033868297,
+   "n_pairs": 2243337,
+   "sites": 179,
+   "dm_t": -17.300730544386294,
+   "p": 4.644617218215204e-67,
+   "ci95": [
+    -0.23331278797392094,
+    -0.19343544887924835
+   ]
+  },
+  {
+   "element": "ocean",
+   "variable": "WVHT",
+   "region": "rest of world",
+   "band": "days 2-3",
+   "opponent": "Atlas-Earth-10M v1 bc",
+   "p_holm": 1.262173978412592e-66,
+   "verdict": "WIN",
+   "mean_diff": -0.23110295509552847,
+   "mae_atlas": 0.20045906461412263,
+   "mae_opp": 0.43156203379441205,
+   "n_pairs": 2218710,
+   "sites": 179,
+   "dm_t": -17.335821405983527,
+   "p": 2.5243479568251838e-67,
+   "ci95": [
+    -0.25253602148722215,
+    -0.21003658460201355
+   ]
+  },
+  {
+   "element": "ocean",
+   "variable": "WVHT",
+   "region": "rest of world",
+   "band": "days 2-3",
+   "opponent": "GFS-Wave",
+   "p_holm": 2.818101730175465e-33,
+   "verdict": "WIN",
+   "mean_diff": -0.030984705901933873,
+   "mae_atlas": 0.20038633339123518,
+   "mae_opp": 0.23137106452803047,
+   "n_pairs": 696581,
+   "sites": 162,
+   "dm_t": -12.076308345732537,
+   "p": 1.4090508650877325e-33,
+   "ci95": [
+    -0.04131765239117568,
+    -0.021371441607475724
+   ]
+  },
+  {
+   "element": "ocean",
+   "variable": "WVHT",
+   "region": "rest of world",
+   "band": "days 2-3",
+   "opponent": "GFS-Wave bc",
+   "p_holm": 0.7514950002164518,
+   "verdict": "TIE",
+   "mean_diff": -0.00033911851407503614,
+   "mae_atlas": 0.19974916809427587,
+   "mae_opp": 0.20008830838824976,
+   "n_pairs": 689381,
+   "sites": 162,
+   "dm_t": 0.31666870124496227,
+   "p": 0.7514950002164518,
+   "ci95": [
+    -0.0033566386473589302,
+    0.0024340867343005984
+   ]
+  },
+  {
+   "element": "ocean",
+   "variable": "DPD",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "persistence",
+   "p_holm": 3.579805215848656e-243,
+   "verdict": "WIN",
+   "mean_diff": -0.4338187633345487,
+   "mae_atlas": 1.2160705478565073,
+   "mae_opp": 1.6498892824899178,
+   "n_pairs": 1088807,
+   "sites": 178,
+   "dm_t": -33.36459583924284,
+   "p": 4.47475651981082e-244,
+   "ci95": [
+    -0.45955496097933063,
+    -0.40807385171298327
+   ]
+  },
+  {
+   "element": "ocean",
+   "variable": "DPD",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "climatology",
+   "p_holm": 1.4241191942726468e-156,
+   "verdict": "WIN",
+   "mean_diff": -0.8034159930644152,
+   "mae_atlas": 1.2195097750429889,
+   "mae_opp": 2.0229258278804387,
+   "n_pairs": 1045622,
+   "sites": 172,
+   "dm_t": -26.725593436241798,
+   "p": 2.3735319904544114e-157,
+   "ci95": [
+    -0.8497012460609884,
+    -0.7556802134578413
+   ]
+  },
+  {
+   "element": "ocean",
+   "variable": "DPD",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "Atlas-Earth-10M v1",
+   "p_holm": 1.1177652931313306e-103,
+   "verdict": "WIN",
+   "mean_diff": -0.1736772465244476,
+   "mae_atlas": 1.2169908483080236,
+   "mae_opp": 1.390668066178992,
+   "n_pairs": 1090618,
+   "sites": 178,
+   "dm_t": -21.68578630790631,
+   "p": 2.7944132328283266e-104,
+   "ci95": [
+    -0.18853152852070554,
+    -0.15886149965743696
+   ]
+  },
+  {
+   "element": "ocean",
+   "variable": "DPD",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "Atlas-Earth-10M v1 bc",
+   "p_holm": 7.477151969480348e-115,
+   "verdict": "WIN",
+   "mean_diff": -0.24184847064729778,
+   "mae_atlas": 1.2163230363212632,
+   "mae_opp": 1.4581715933271309,
+   "n_pairs": 1085590,
+   "sites": 178,
+   "dm_t": -22.848994150698843,
+   "p": 1.4954303938960696e-115,
+   "ci95": [
+    -0.2599504374202257,
+    -0.2243652364406444
+   ]
+  },
+  {
+   "element": "ocean",
+   "variable": "DPD",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "GFS-Wave",
+   "p_holm": 4.051225818194806e-83,
+   "verdict": "WIN",
+   "mean_diff": -0.22997947072356117,
+   "mae_atlas": 1.230736147472305,
+   "mae_opp": 1.4607157767475842,
+   "n_pairs": 344919,
+   "sites": 161,
+   "dm_t": -19.37121207820865,
+   "p": 1.3504086060649352e-83,
+   "ci95": [
+    -0.29934803261974874,
+    -0.1768069529504766
+   ]
+  },
+  {
+   "element": "ocean",
+   "variable": "DPD",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "GFS-Wave bc",
+   "p_holm": 4.051225818194806e-83,
+   "verdict": "WIN",
+   "mean_diff": -0.2791999247371624,
+   "mae_atlas": 1.2300192269618562,
+   "mae_opp": 1.5092191516990185,
+   "n_pairs": 343463,
+   "sites": 161,
+   "dm_t": -19.364262463884103,
+   "p": 1.5455231451428593e-83,
+   "ci95": [
+    -0.31849372147096283,
+    -0.24266343187349276
+   ]
+  },
+  {
+   "element": "ocean",
+   "variable": "DPD",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "ECMWF WAM (day 1)",
+   "p_holm": 1.5218607319540842e-207,
+   "verdict": "WIN",
+   "mean_diff": -0.783746484493767,
+   "mae_atlas": 1.2172272319409116,
+   "mae_opp": 2.0009737743698506,
+   "n_pairs": 1078792,
+   "sites": 176,
+   "dm_t": -30.806055802127542,
+   "p": 2.174086759934406e-208,
+   "ci95": [
+    -0.8691370484870411,
+    -0.7004222887224477
+   ]
+  },
+  {
+   "element": "ocean",
+   "variable": "DPD",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "ECMWF WAM (day 1) bc",
+   "p_holm": 3.109729838086883e-75,
+   "verdict": "WIN",
+   "mean_diff": -0.32901883663062065,
+   "mae_atlas": 1.2165363909138658,
+   "mae_opp": 1.5455553439522003,
+   "n_pairs": 1073812,
+   "sites": 176,
+   "dm_t": -18.353245017300043,
+   "p": 3.109729838086883e-75,
+   "ci95": [
+    -0.363202526522357,
+    -0.29441650051855783
+   ]
+  },
+  {
+   "element": "ocean",
+   "variable": "DPD",
+   "region": "rest of world",
+   "band": "days 2-3",
+   "opponent": "persistence",
+   "p_holm": 2.270481384751048e-275,
+   "verdict": "WIN",
+   "mean_diff": -1.0624206780785244,
+   "mae_atlas": 1.3920826995299511,
+   "mae_opp": 2.45450326181005,
+   "n_pairs": 2158924,
+   "sites": 178,
+   "dm_t": -35.507361073171126,
+   "p": 3.7841356412517465e-276,
+   "ci95": [
+    -1.1164435234484933,
+    -1.0072271788718539
+   ]
+  },
+  {
+   "element": "ocean",
+   "variable": "DPD",
+   "region": "rest of world",
+   "band": "days 2-3",
+   "opponent": "climatology",
+   "p_holm": 5.028374469223479e-91,
+   "verdict": "WIN",
+   "mean_diff": -0.6196023353688372,
+   "mae_atlas": 1.400688949591026,
+   "mae_opp": 2.0202911055957307,
+   "n_pairs": 2090719,
+   "sites": 172,
+   "dm_t": -20.286969889273486,
+   "p": 1.6761248230744933e-91,
+   "ci95": [
+    -0.6617137490158697,
+    -0.5755986772765881
+   ]
+  },
+  {
+   "element": "ocean",
+   "variable": "DPD",
+   "region": "rest of world",
+   "band": "days 2-3",
+   "opponent": "Atlas-Earth-10M v1",
+   "p_holm": 1.106798654262287e-154,
+   "verdict": "WIN",
+   "mean_diff": -0.5070560354791837,
+   "mae_atlas": 1.3985585320299714,
+   "mae_opp": 1.9056147395110925,
+   "n_pairs": 2180208,
+   "sites": 178,
+   "dm_t": -26.54719561550149,
+   "p": 2.7669966356557175e-155,
+   "ci95": [
+    -0.5411186566258537,
+    -0.47116876328942087
+   ]
+  },
+  {
+   "element": "ocean",
+   "variable": "DPD",
+   "region": "rest of world",
+   "band": "days 2-3",
+   "opponent": "Atlas-Earth-10M v1 bc",
+   "p_holm": 2.647920665934183e-162,
+   "verdict": "WIN",
+   "mean_diff": -0.5801226982624221,
+   "mae_atlas": 1.398085969263625,
+   "mae_opp": 1.978208725508705,
+   "n_pairs": 2155817,
+   "sites": 178,
+   "dm_t": -27.20749228404294,
+   "p": 5.295841331868366e-163,
+   "ci95": [
+    -0.6158739647332574,
+    -0.5434638573002423
+   ]
+  },
+  {
+   "element": "ocean",
+   "variable": "DPD",
+   "region": "rest of world",
+   "band": "days 2-3",
+   "opponent": "GFS-Wave",
+   "p_holm": 4.361969130215225e-24,
+   "verdict": "WIN",
+   "mean_diff": -0.09500654667377306,
+   "mae_atlas": 1.398143636152686,
+   "mae_opp": 1.4931502168174962,
+   "n_pairs": 689520,
+   "sites": 161,
+   "dm_t": -10.123139099967494,
+   "p": 4.361969130215225e-24,
+   "ci95": [
+    -0.15330209776266754,
+    -0.04990706411738942
+   ]
+  },
+  {
+   "element": "ocean",
+   "variable": "DPD",
+   "region": "rest of world",
+   "band": "days 2-3",
+   "opponent": "GFS-Wave bc",
+   "p_holm": 2.1588746567459284e-31,
+   "verdict": "WIN",
+   "mean_diff": -0.1635791189651332,
+   "mae_atlas": 1.398138632673279,
+   "mae_opp": 1.5617177974348153,
+   "n_pairs": 682368,
+   "sites": 161,
+   "dm_t": -11.714090222195859,
+   "p": 1.0794373283729642e-31,
+   "ci95": [
+    -0.1937908960010724,
+    -0.13511656844293574
+   ]
+  },
+  {
+   "element": "ocean",
+   "variable": "WTMP",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "persistence",
+   "p_holm": 4.3445491489273223e-44,
+   "verdict": "WIN",
+   "mean_diff": -0.08219229618823497,
+   "mae_atlas": 0.3339009605672507,
+   "mae_opp": 0.4160932704910611,
+   "n_pairs": 2275114,
+   "sites": 357,
+   "dm_t": -14.005226000362299,
+   "p": 1.4481830496424408e-44,
+   "ci95": [
+    -0.09486924152618335,
+    -0.07045632373135086
+   ]
+  },
+  {
+   "element": "ocean",
+   "variable": "WTMP",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "climatology",
+   "p_holm": 1.604041393512325e-83,
+   "verdict": "WIN",
+   "mean_diff": -1.0780762725451807,
+   "mae_atlas": 0.3356477780562876,
+   "mae_opp": 1.413724022374123,
+   "n_pairs": 2214165,
+   "sites": 351,
+   "dm_t": -19.433625705017402,
+   "p": 4.0101034837808124e-84,
+   "ci95": [
+    -1.1361099159083827,
+    -1.0208658796615024
+   ]
+  },
+  {
+   "element": "ocean",
+   "variable": "WTMP",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "Atlas-Earth-10M v1",
+   "p_holm": 3.2582207310195423e-24,
+   "verdict": "WIN",
+   "mean_diff": -0.011133338700070954,
+   "mae_atlas": 0.33682424659675475,
+   "mae_opp": 0.34795756986070886,
+   "n_pairs": 2277532,
+   "sites": 358,
+   "dm_t": -10.219061142468657,
+   "p": 1.6291103655097712e-24,
+   "ci95": [
+    -0.012925649827029657,
+    -0.009383100392869768
+   ]
+  },
+  {
+   "element": "ocean",
+   "variable": "WTMP",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "Atlas-Earth-10M v1 bc",
+   "p_holm": 2.258437397069559e-06,
+   "verdict": "WIN",
+   "mean_diff": -0.010496609925383139,
+   "mae_atlas": 0.3356857061219162,
+   "mae_opp": 0.34618231260240967,
+   "n_pairs": 2267852,
+   "sites": 357,
+   "dm_t": -4.728806278723357,
+   "p": 2.258437397069559e-06,
+   "ci95": [
+    -0.012955064908436075,
+    -0.008059886084129168
+   ]
+  },
+  {
+   "element": "ocean",
+   "variable": "WTMP",
+   "region": "rest of world",
+   "band": "days 2-3",
+   "opponent": "persistence",
+   "p_holm": 5.494342170120778e-46,
+   "verdict": "WIN",
+   "mean_diff": -0.1020156618630192,
+   "mae_atlas": 0.5687522503949402,
+   "mae_opp": 0.6707678845778248,
+   "n_pairs": 4515874,
+   "sites": 357,
+   "dm_t": -14.332366709875147,
+   "p": 1.3735855425301946e-46,
+   "ci95": [
+    -0.11522909065068118,
+    -0.08956251866896885
+   ]
+  },
+  {
+   "element": "ocean",
+   "variable": "WTMP",
+   "region": "rest of world",
+   "band": "days 2-3",
+   "opponent": "climatology",
+   "p_holm": 3.2882562834303635e-40,
+   "verdict": "WIN",
+   "mean_diff": -0.8219955339773818,
+   "mae_atlas": 0.5952378533013861,
+   "mae_opp": 1.4172332743749703,
+   "n_pairs": 4428549,
+   "sites": 351,
+   "dm_t": -13.355776921412033,
+   "p": 1.0960854278101212e-40,
+   "ci95": [
+    -0.8740367355109461,
+    -0.7722735773287367
+   ]
+  },
+  {
+   "element": "ocean",
+   "variable": "WTMP",
+   "region": "rest of world",
+   "band": "days 2-3",
+   "opponent": "Atlas-Earth-10M v1",
+   "p_holm": 2.8978491652621163e-07,
+   "verdict": "WIN",
+   "mean_diff": -0.036034958155775954,
+   "mae_atlas": 0.5979017290313968,
+   "mae_opp": 0.63393670090947,
+   "n_pairs": 4554631,
+   "sites": 358,
+   "dm_t": -5.258934532191947,
+   "p": 1.4489245826310582e-07,
+   "ci95": [
+    -0.04213454451617877,
+    -0.030080703982255177
+   ]
+  },
+  {
+   "element": "ocean",
+   "variable": "WTMP",
+   "region": "rest of world",
+   "band": "days 2-3",
+   "opponent": "Atlas-Earth-10M v1 bc",
+   "p_holm": 1.4726207215880125e-05,
+   "verdict": "WIN",
+   "mean_diff": -0.10307198369310175,
+   "mae_atlas": 0.5939521540952405,
+   "mae_opp": 0.6970241585896554,
+   "n_pairs": 4506927,
+   "sites": 357,
+   "dm_t": -4.33274435637054,
+   "p": 1.4726207215880125e-05,
+   "ci95": [
+    -0.11296187164342006,
+    -0.0932553973511563
+   ]
+  },
+  {
+   "element": "sealevel",
+   "variable": "level",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "persistence",
+   "p_holm": 1.9167477177248814e-154,
+   "verdict": "WIN",
+   "mean_diff": -226.33268509840676,
+   "mae_atlas": 31.265701148078726,
+   "mae_opp": 257.5983833177132,
+   "n_pairs": 21340,
+   "sites": 4,
+   "dm_t": -26.547588984170762,
+   "p": 2.7382110253212592e-155,
+   "ci95": [
+    -309.4418519063742,
+    -172.02154056652614
+   ]
+  },
+  {
+   "element": "sealevel",
+   "variable": "level",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "climatology",
+   "p_holm": 2.380156083125699e-192,
+   "verdict": "WIN",
+   "mean_diff": -154.35746344623357,
+   "mae_atlas": 33.35323257912271,
+   "mae_opp": 187.710704701092,
+   "n_pairs": 21612,
+   "sites": 4,
+   "dm_t": -29.654412053309514,
+   "p": 2.9751951039071237e-193,
+   "ci95": [
+    -253.34938200632365,
+    -108.26029260402882
+   ]
+  },
+  {
+   "element": "sealevel",
+   "variable": "level",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "Atlas-Earth-10M v1",
+   "p_holm": 1.309852776032048e-05,
+   "verdict": "WIN",
+   "mean_diff": -0.9911769049558606,
+   "mae_atlas": 33.35743379090405,
+   "mae_opp": 34.3486088001479,
+   "n_pairs": 21636,
+   "sites": 4,
+   "dm_t": -4.507834468326003,
+   "p": 6.54926388016024e-06,
+   "ci95": [
+    -2.071400705006337,
+    -0.3711444749836316
+   ]
+  },
+  {
+   "element": "sealevel",
+   "variable": "level",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "Atlas-Earth-10M v1 bc",
+   "p_holm": 0.19322963995848835,
+   "verdict": "TIE",
+   "mean_diff": -0.8778974033163621,
+   "mae_atlas": 32.78009485283861,
+   "mae_opp": 33.65799216534152,
+   "n_pairs": 21507,
+   "sites": 4,
+   "dm_t": -1.3010841865073275,
+   "p": 0.19322963995848835,
+   "ci95": [
+    -2.705938715225845,
+    0.4393333381754282
+   ]
+  },
+  {
+   "element": "sealevel",
+   "variable": "level",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "tide + surge persistence",
+   "p_holm": 4.103190082653252e-22,
+   "verdict": "TIE",
+   "mean_diff": -13.457281845073027,
+   "mae_atlas": 33.35743379090405,
+   "mae_opp": 46.81471563597707,
+   "n_pairs": 21636,
+   "sites": 4,
+   "dm_t": -9.831890212938678,
+   "p": 8.206380165306504e-23,
+   "ci95": [
+    -23.320910831509845,
+    1.5337982415188298
+   ]
+  },
+  {
+   "element": "sealevel",
+   "variable": "level",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "tide + surge persistence bc",
+   "p_holm": 1.0658498173678485e-10,
+   "verdict": "TIE",
+   "mean_diff": -7.742088331705956,
+   "mae_atlas": 32.78009485283861,
+   "mae_opp": 40.52218463755987,
+   "n_pairs": 21507,
+   "sites": 4,
+   "dm_t": -6.621620064820104,
+   "p": 3.552832724559495e-11,
+   "ci95": [
+    -15.56556553911205,
+    6.618971999921154
+   ]
+  },
+  {
+   "element": "sealevel",
+   "variable": "level",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "tide",
+   "p_holm": 5.175443724962877e-69,
+   "verdict": "WIN",
+   "mean_diff": -45.87821801626918,
+   "mae_atlas": 33.35743379090405,
+   "mae_opp": 79.23566047328526,
+   "n_pairs": 21636,
+   "sites": 4,
+   "dm_t": -17.6593300469996,
+   "p": 8.625739541604796e-70,
+   "ci95": [
+    -82.64165082382763,
+    -24.776557725883894
+   ]
+  },
+  {
+   "element": "sealevel",
+   "variable": "level",
+   "region": "India",
+   "band": "day 1",
+   "opponent": "tide bc",
+   "p_holm": 3.2727127729874013e-13,
+   "verdict": "TIE",
+   "mean_diff": -13.680060561677593,
+   "mae_atlas": 32.78009485283861,
+   "mae_opp": 46.4601554145162,
+   "n_pairs": 21507,
+   "sites": 4,
+   "dm_t": -7.4673630275964396,
+   "p": 8.181781932468503e-14,
+   "ci95": [
+    -21.86863130021914,
+    0.6606774497889216
+   ]
+  },
+  {
+   "element": "sealevel",
+   "variable": "level",
+   "region": "India",
+   "band": "days 2-3",
+   "opponent": "persistence",
+   "p_holm": 2.057995776831222e-164,
+   "verdict": "WIN",
+   "mean_diff": -215.24631125216115,
+   "mae_atlas": 47.02772185775525,
+   "mae_opp": 262.2740212680293,
+   "n_pairs": 42223,
+   "sites": 4,
+   "dm_t": -27.402332651070388,
+   "p": 2.5724947210390276e-165,
+   "ci95": [
+    -293.67201895235587,
+    -161.10941764767162
+   ]
+  },
+  {
+   "element": "sealevel",
+   "variable": "level",
+   "region": "India",
+   "band": "days 2-3",
+   "opponent": "climatology",
+   "p_holm": 1.7730787884769684e-157,
+   "verdict": "WIN",
+   "mean_diff": -136.95362696712917,
+   "mae_atlas": 50.3362685073098,
+   "mae_opp": 187.28990129434771,
+   "n_pairs": 42956,
+   "sites": 4,
+   "dm_t": -26.80907063298452,
+   "p": 2.5329696978242406e-158,
+   "ci95": [
+    -228.28746282730108,
+    -91.84559394051358
+   ]
+  },
+  {
+   "element": "sealevel",
+   "variable": "level",
+   "region": "India",
+   "band": "days 2-3",
+   "opponent": "Atlas-Earth-10M v1",
+   "p_holm": 0.000741029796672921,
+   "verdict": "WIN",
+   "mean_diff": -1.2244777557029578,
+   "mae_atlas": 50.33786391963538,
+   "mae_opp": 51.56234303785694,
+   "n_pairs": 43004,
+   "sites": 4,
+   "dm_t": -3.7940564451808783,
+   "p": 0.0001482059593345842,
+   "ci95": [
+    -2.105427831182933,
+    -0.677853691770829
+   ]
+  },
+  {
+   "element": "sealevel",
+   "variable": "level",
+   "region": "India",
+   "band": "days 2-3",
+   "opponent": "Atlas-Earth-10M v1 bc",
+   "p_holm": 0.31834708614582696,
+   "verdict": "TIE",
+   "mean_diff": -1.2937647280766786,
+   "mae_atlas": 49.65828214361364,
+   "mae_opp": 50.95204641201252,
+   "n_pairs": 42489,
+   "sites": 4,
+   "dm_t": -1.6159011110388009,
+   "p": 0.10611569538194232,
+   "ci95": [
+    -2.170826632053884,
+    -0.39383761630027464
+   ]
+  },
+  {
+   "element": "sealevel",
+   "variable": "level",
+   "region": "India",
+   "band": "days 2-3",
+   "opponent": "tide + surge persistence",
+   "p_holm": 0.0201269801566916,
+   "verdict": "TIE",
+   "mean_diff": -3.601568313412706,
+   "mae_atlas": 50.33786391963538,
+   "mae_opp": 53.93943586643103,
+   "n_pairs": 43004,
+   "sites": 4,
+   "dm_t": -2.8049944228876784,
+   "p": 0.0050317450391729,
+   "ci95": [
+    -13.93750353133946,
+    18.684344364845412
+   ]
+  },
+  {
+   "element": "sealevel",
+   "variable": "level",
+   "region": "India",
+   "band": "days 2-3",
+   "opponent": "tide + surge persistence bc",
+   "p_holm": 1.0,
+   "verdict": "TIE",
+   "mean_diff": -0.23078188251665138,
+   "mae_atlas": 49.65828214361364,
+   "mae_opp": 49.88906540516369,
+   "n_pairs": 42489,
+   "sites": 4,
+   "dm_t": -0.5133375657902175,
+   "p": 0.6077152106521349,
+   "ci95": [
+    -9.217393944300518,
+    20.919416908094522
+   ]
+  },
+  {
+   "element": "sealevel",
+   "variable": "level",
+   "region": "India",
+   "band": "days 2-3",
+   "opponent": "tide",
+   "p_holm": 5.407209756556136e-24,
+   "verdict": "WIN",
+   "mean_diff": -28.93381720305088,
+   "mae_atlas": 50.33786391963538,
+   "mae_opp": 79.27168402939262,
+   "n_pairs": 43004,
+   "sites": 4,
+   "dm_t": -10.276301050808605,
+   "p": 9.012016260926894e-25,
+   "ci95": [
+    -62.42993500894226,
+    -7.904093890981334
+   ]
+  },
+  {
+   "element": "sealevel",
+   "variable": "level",
+   "region": "India",
+   "band": "days 2-3",
+   "opponent": "tide bc",
+   "p_holm": 1.0,
+   "verdict": "TIE",
+   "mean_diff": 0.9098737320247593,
+   "mae_atlas": 49.65828214361364,
+   "mae_opp": 48.7484113535268,
+   "n_pairs": 42489,
+   "sites": 4,
+   "dm_t": -0.14078812165508675,
+   "p": 0.8880373271410247,
+   "ci95": [
+    -9.256454808260678,
+    18.754512920692562
+   ]
+  },
+  {
+   "element": "sealevel",
+   "variable": "level",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "persistence",
+   "p_holm": 0.0,
+   "verdict": "WIN",
+   "mean_diff": -429.4557543938522,
+   "mae_atlas": 43.88232972274821,
+   "mae_opp": 473.33806887670545,
+   "n_pairs": 1312345,
+   "sites": 193,
+   "dm_t": -39.73995854989492,
+   "p": 0.0,
+   "ci95": [
+    -479.26052846714765,
+    -383.8550023046832
+   ]
+  },
+  {
+   "element": "sealevel",
+   "variable": "level",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "climatology",
+   "p_holm": 0.0,
+   "verdict": "WIN",
+   "mean_diff": -286.79926540118174,
+   "mae_atlas": 44.6371804722487,
+   "mae_opp": 331.4364366254386,
+   "n_pairs": 1297579,
+   "sites": 193,
+   "dm_t": -60.177738679817914,
+   "p": 0.0,
+   "ci95": [
+    -320.63241365086253,
+    -256.1016036964553
+   ]
+  },
+  {
+   "element": "sealevel",
+   "variable": "level",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "Atlas-Earth-10M v1",
+   "p_holm": 3.5869087851200586e-75,
+   "verdict": "WIN",
+   "mean_diff": -0.7643954732175385,
+   "mae_atlas": 44.35798073771084,
+   "mae_opp": 45.1223755454264,
+   "n_pairs": 1314797,
+   "sites": 193,
+   "dm_t": -18.420678310226794,
+   "p": 8.967271962800147e-76,
+   "ci95": [
+    -0.9189163186123517,
+    -0.6360296965655308
+   ]
+  },
+  {
+   "element": "sealevel",
+   "variable": "level",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "Atlas-Earth-10M v1 bc",
+   "p_holm": 0.005515913653694393,
+   "verdict": "WIN",
+   "mean_diff": -0.6750449166251249,
+   "mae_atlas": 44.25106131868417,
+   "mae_opp": 44.9261035156921,
+   "n_pairs": 1309927,
+   "sites": 193,
+   "dm_t": -2.7752508981082973,
+   "p": 0.005515913653694393,
+   "ci95": [
+    -1.1593443540792305,
+    -0.2817578351398287
+   ]
+  },
+  {
+   "element": "sealevel",
+   "variable": "level",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "tide + surge persistence",
+   "p_holm": 2.837012877606309e-66,
+   "verdict": "WIN",
+   "mean_diff": -26.109174055848065,
+   "mae_atlas": 44.47610111229644,
+   "mae_opp": 70.5852721092337,
+   "n_pairs": 1307655,
+   "sites": 192,
+   "dm_t": -17.259720781733886,
+   "p": 9.45670959202103e-67,
+   "ci95": [
+    -29.596385667846295,
+    -22.88268238776449
+   ]
+  },
+  {
+   "element": "sealevel",
+   "variable": "level",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "tide + surge persistence bc",
+   "p_holm": 9.60359803697236e-61,
+   "verdict": "WIN",
+   "mean_diff": -19.308661515233624,
+   "mae_atlas": 44.36867107918352,
+   "mae_opp": 63.677324918694914,
+   "n_pairs": 1302809,
+   "sites": 192,
+   "dm_t": -16.483742717670175,
+   "p": 4.80179901848618e-61,
+   "ci95": [
+    -21.961440359939278,
+    -16.848440021817957
+   ]
+  },
+  {
+   "element": "sealevel",
+   "variable": "level",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "tide",
+   "p_holm": 9.048056899154752e-213,
+   "verdict": "WIN",
+   "mean_diff": -59.43575025522787,
+   "mae_atlas": 44.47610111229644,
+   "mae_opp": 103.9118605442567,
+   "n_pairs": 1307655,
+   "sites": 192,
+   "dm_t": -31.183034534376493,
+   "p": 1.8096113798309503e-213,
+   "ci95": [
+    -64.74611744750217,
+    -54.33290002985071
+   ]
+  },
+  {
+   "element": "sealevel",
+   "variable": "level",
+   "region": "rest of world",
+   "band": "day 1",
+   "opponent": "tide bc",
+   "p_holm": 0.0,
+   "verdict": "WIN",
+   "mean_diff": -28.942465088896377,
+   "mae_atlas": 44.36867107918352,
+   "mae_opp": 73.31113002750212,
+   "n_pairs": 1302809,
+   "sites": 192,
+   "dm_t": -38.80219823696943,
+   "p": 0.0,
+   "ci95": [
+    -31.585408513523234,
+    -26.340465923129692
+   ]
+  },
+  {
+   "element": "sealevel",
+   "variable": "level",
+   "region": "rest of world",
+   "band": "days 2-3",
+   "opponent": "persistence",
+   "p_holm": 0.0,
+   "verdict": "WIN",
+   "mean_diff": -409.01004970765393,
+   "mae_atlas": 70.09189509759318,
+   "mae_opp": 479.1019570806363,
+   "n_pairs": 2606842,
+   "sites": 193,
+   "dm_t": -41.71405763402753,
+   "p": 0.0,
+   "ci95": [
+    -458.1231690102532,
+    -364.3556461081099
+   ]
+  },
+  {
+   "element": "sealevel",
+   "variable": "level",
+   "region": "rest of world",
+   "band": "days 2-3",
+   "opponent": "climatology",
+   "p_holm": 0.0,
+   "verdict": "WIN",
+   "mean_diff": -259.78222890329914,
+   "mae_atlas": 71.34574185898643,
+   "mae_opp": 331.12797695802925,
+   "n_pairs": 2582418,
+   "sites": 193,
+   "dm_t": -57.32382492677453,
+   "p": 0.0,
+   "ci95": [
+    -292.34563066305105,
+    -230.34364666157586
+   ]
+  },
+  {
+   "element": "sealevel",
+   "variable": "level",
+   "region": "rest of world",
+   "band": "days 2-3",
+   "opponent": "Atlas-Earth-10M v1",
+   "p_holm": 6.718935086951922e-42,
+   "verdict": "WIN",
+   "mean_diff": -1.5926386077969334,
+   "mae_atlas": 70.89305943350973,
+   "mae_opp": 72.48569326353972,
+   "n_pairs": 2616285,
+   "sites": 193,
+   "dm_t": -13.663392000800604,
+   "p": 1.6797337717379805e-42,
+   "ci95": [
+    -1.8921223439687616,
+    -1.3308849611342293
+   ]
+  },
+  {
+   "element": "sealevel",
+   "variable": "level",
+   "region": "rest of world",
+   "band": "days 2-3",
+   "opponent": "Atlas-Earth-10M v1 bc",
+   "p_holm": 0.00024743827457354565,
+   "verdict": "WIN",
+   "mean_diff": -2.08246635325266,
+   "mae_atlas": 70.69620184808318,
+   "mae_opp": 72.77866357264195,
+   "n_pairs": 2592524,
+   "sites": 193,
+   "dm_t": -3.664896864784452,
+   "p": 0.00024743827457354565,
+   "ci95": [
+    -2.754695064759861,
+    -1.4544756263577343
+   ]
+  },
+  {
+   "element": "sealevel",
+   "variable": "level",
+   "region": "rest of world",
+   "band": "days 2-3",
+   "opponent": "tide + surge persistence",
+   "p_holm": 1.85026313610012e-49,
+   "verdict": "WIN",
+   "mean_diff": -17.18123665246901,
+   "mae_atlas": 71.0586613058127,
+   "mae_opp": 88.23989795828173,
+   "n_pairs": 2602073,
+   "sites": 192,
+   "dm_t": -14.892258892290222,
+   "p": 3.70052627220024e-50,
+   "ci95": [
+    -19.897662347210137,
+    -14.49123338259041
+   ]
+  },
+  {
+   "element": "sealevel",
+   "variable": "level",
+   "region": "rest of world",
+   "band": "days 2-3",
+   "opponent": "tide + surge persistence bc",
+   "p_holm": 1.583607975325082e-31,
+   "verdict": "WIN",
+   "mean_diff": -14.130057337172358,
+   "mae_atlas": 70.86046713661636,
+   "mae_opp": 84.99051826846704,
+   "n_pairs": 2578432,
+   "sites": 192,
+   "dm_t": -11.774567836444966,
+   "p": 5.278693251083607e-32,
+   "ci95": [
+    -16.536319314519126,
+    -11.690552091870293
+   ]
+  },
+  {
+   "element": "sealevel",
+   "variable": "level",
+   "region": "rest of world",
+   "band": "days 2-3",
+   "opponent": "tide",
+   "p_holm": 3.3362783916872327e-84,
+   "verdict": "WIN",
+   "mean_diff": -32.855840708542765,
+   "mae_atlas": 71.0586613058127,
+   "mae_opp": 103.91450201435548,
+   "n_pairs": 2602073,
+   "sites": 192,
+   "dm_t": -19.534761882820735,
+   "p": 5.560463986145388e-85,
+   "ci95": [
+    -38.37172309517917,
+    -27.637563156873487
+   ]
+  },
+  {
+   "element": "sealevel",
+   "variable": "level",
+   "region": "rest of world",
+   "band": "days 2-3",
+   "opponent": "tide bc",
+   "p_holm": 1.1275299497093117e-09,
+   "verdict": "WIN",
+   "mean_diff": -5.358740505857823,
+   "mae_atlas": 70.86046713661636,
+   "mae_opp": 76.21920298848292,
+   "n_pairs": 2578432,
+   "sites": 192,
+   "dm_t": -6.200241746563703,
+   "p": 5.637649748546558e-10,
+   "ci95": [
+    -7.380940893116715,
+    -3.030851031147093
+   ]
+  },
+  {
+   "element": "sunlight (3-h mean)",
+   "variable": "SOLARAD",
+   "region": "USA",
+   "band": "day 1",
+   "opponent": "GFS DSWRF",
+   "p_holm": 7.616406328353994e-150,
+   "verdict": "WIN",
+   "mean_diff": -33.377111058569206,
+   "mae_atlas": 31.936530320430542,
+   "mae_opp": 65.31364137899975,
+   "n_pairs": 355272,
+   "sites": 139,
+   "dm_t": -26.11384129777068,
+   "p": 2.538802109451331e-150,
+   "ci95": [
+    -34.98039644898659,
+    -31.762436863723206
+   ]
+  },
+  {
+   "element": "sunlight (3-h mean)",
+   "variable": "SOLARAD",
+   "region": "USA",
+   "band": "day 1",
+   "opponent": "GFS DSWRF bc",
+   "p_holm": 1.0546713589468503e-84,
+   "verdict": "WIN",
+   "mean_diff": -6.27442633412966,
+   "mae_atlas": 31.97195913318988,
+   "mae_opp": 38.24638687924637,
+   "n_pairs": 354126,
+   "sites": 139,
+   "dm_t": -19.52292929719026,
+   "p": 7.010163745632361e-85,
+   "ci95": [
+    -6.777584196491613,
+    -5.765024603300013
+   ]
+  },
+  {
+   "element": "sunlight (3-h mean)",
+   "variable": "SOLARAD",
+   "region": "USA",
+   "band": "day 1",
+   "opponent": "persistence",
+   "p_holm": 1.0546713589468503e-84,
+   "verdict": "WIN",
+   "mean_diff": -151.53569890354274,
+   "mae_atlas": 31.929415738877083,
+   "mae_opp": 183.4651315326474,
+   "n_pairs": 355235,
+   "sites": 139,
+   "dm_t": -19.537468490820903,
+   "p": 5.273356794734252e-85,
+   "ci95": [
+    -158.21155073183616,
+    -145.2411335236716
+   ]
+  },
+  {
+   "element": "sunlight (3-h mean)",
+   "variable": "SOLARAD",
+   "region": "USA",
+   "band": "days 2-3",
+   "opponent": "GFS DSWRF",
+   "p_holm": 2.9103569151324808e-151,
+   "verdict": "WIN",
+   "mean_diff": -32.82969438459666,
+   "mae_atlas": 35.180691219661156,
+   "mae_opp": 68.01038560425782,
+   "n_pairs": 710599,
+   "sites": 139,
+   "dm_t": -26.23837738247864,
+   "p": 9.701189717108269e-152,
+   "ci95": [
+    -34.49161754992799,
+    -31.15380608727203
+   ]
+  },
+  {
+   "element": "sunlight (3-h mean)",
+   "variable": "SOLARAD",
+   "region": "USA",
+   "band": "days 2-3",
+   "opponent": "GFS DSWRF bc",
+   "p_holm": 9.151768783321148e-106,
+   "verdict": "WIN",
+   "mean_diff": -7.67833020039014,
+   "mae_atlas": 35.2838787018975,
+   "mae_opp": 42.9622103209789,
+   "n_pairs": 704875,
+   "sites": 139,
+   "dm_t": -21.874187622783833,
+   "p": 4.575884391660574e-106,
+   "ci95": [
+    -8.215549534608181,
+    -7.112306856978561
+   ]
+  },
+  {
+   "element": "sunlight (3-h mean)",
+   "variable": "SOLARAD",
+   "region": "USA",
+   "band": "days 2-3",
+   "opponent": "persistence",
+   "p_holm": 3.0333970997827208e-83,
+   "verdict": "WIN",
+   "mean_diff": -150.45665371402828,
+   "mae_atlas": 35.16551782395675,
+   "mae_opp": 185.6221659064031,
+   "n_pairs": 710280,
+   "sites": 139,
+   "dm_t": -19.329500613832565,
+   "p": 3.0333970997827208e-83,
+   "ci95": [
+    -157.4168474852786,
+    -144.0047099546739
+   ]
+  },
+  {
+   "element": "uscrn",
+   "variable": "SOLARAD",
+   "region": "USA",
+   "band": "day 1",
+   "opponent": "persistence",
+   "p_holm": 1.2110160549953775e-82,
+   "verdict": "WIN",
+   "mean_diff": -149.93270886903343,
+   "mae_atlas": 36.19080283168953,
+   "mae_opp": 186.12351921382862,
+   "n_pairs": 1064806,
+   "sites": 139,
+   "dm_t": -19.293803212954977,
+   "p": 6.055080274976888e-83,
+   "ci95": [
+    -156.89225934933182,
+    -143.40562886036068
+   ]
+  },
+  {
+   "element": "uscrn",
+   "variable": "SOLARAD",
+   "region": "USA",
+   "band": "day 1",
+   "opponent": "climatology",
+   "p_holm": 1.0012892812070247e-99,
+   "verdict": "WIN",
+   "mean_diff": -19.213583074039274,
+   "mae_atlas": 36.23116533596483,
+   "mae_opp": 55.44474841000411,
+   "n_pairs": 1058965,
+   "sites": 139,
+   "dm_t": -21.24941997176188,
+   "p": 3.337630937356749e-100,
+   "ci95": [
+    -20.266800851888455,
+    -18.190085173460194
+   ]
+  },
+  {
+   "element": "uscrn",
+   "variable": "SOLARAD",
+   "region": "USA",
+   "band": "day 1",
+   "opponent": "Atlas-Earth-10M v1",
+   "p_holm": 6.374949629601663e-82,
+   "verdict": "WIN",
+   "mean_diff": -12.605085157990915,
+   "mae_atlas": 36.196423524020496,
+   "mae_opp": 48.80150774295875,
+   "n_pairs": 1064903,
+   "sites": 139,
+   "dm_t": -19.17173287513704,
+   "p": 6.374949629601663e-82,
+   "ci95": [
+    -13.419734291956656,
+    -11.834185353265237
+   ]
+  },
+  {
+   "element": "uscrn",
+   "variable": "SOLARAD",
+   "region": "USA",
+   "band": "day 1",
+   "opponent": "Atlas-Earth-10M v1 bc",
+   "p_holm": 5.476918750793862e-110,
+   "verdict": "WIN",
+   "mean_diff": -12.914980008817977,
+   "mae_atlas": 36.23977736493234,
+   "mae_opp": 49.15475548956728,
+   "n_pairs": 1061468,
+   "sites": 139,
+   "dm_t": -22.344384196343867,
+   "p": 1.3692296876984656e-110,
+   "ci95": [
+    -13.867538816709725,
+    -11.981405543152537
+   ]
+  },
+  {
+   "element": "uscrn",
+   "variable": "SOLARAD",
+   "region": "USA",
+   "band": "days 2-3",
+   "opponent": "persistence",
+   "p_holm": 6.111444310478323e-81,
+   "verdict": "WIN",
+   "mean_diff": -149.10607565767998,
+   "mae_atlas": 39.338303655596405,
+   "mae_opp": 188.4444093738155,
+   "n_pairs": 2129037,
+   "sites": 139,
+   "dm_t": -19.090033702725066,
+   "p": 3.0557221552391617e-81,
+   "ci95": [
+    -156.34341238728524,
+    -142.4203528135172
+   ]
+  },
+  {
+   "element": "uscrn",
+   "variable": "SOLARAD",
+   "region": "USA",
+   "band": "days 2-3",
+   "opponent": "climatology",
+   "p_holm": 4.2636257271444984e-88,
+   "verdict": "WIN",
+   "mean_diff": -16.038145091085568,
+   "mae_atlas": 39.382638696117695,
+   "mae_opp": 55.42078001046158,
+   "n_pairs": 2118228,
+   "sites": 139,
+   "dm_t": -19.952660495467164,
+   "p": 1.4212085757148328e-88,
+   "ci95": [
+    -17.026058588039625,
+    -15.052843617077409
+   ]
+  },
+  {
+   "element": "uscrn",
+   "variable": "SOLARAD",
+   "region": "USA",
+   "band": "days 2-3",
+   "opponent": "Atlas-Earth-10M v1",
+   "p_holm": 2.0299034285437205e-80,
+   "verdict": "WIN",
+   "mean_diff": -14.319817273563823,
+   "mae_atlas": 39.352701459182335,
+   "mae_opp": 53.672519671730925,
+   "n_pairs": 2129960,
+   "sites": 139,
+   "dm_t": -18.990856560399376,
+   "p": 2.0299034285437205e-80,
+   "ci95": [
+    -15.084871073054838,
+    -13.559861045620817
+   ]
+  },
+  {
+   "element": "uscrn",
+   "variable": "SOLARAD",
+   "region": "USA",
+   "band": "days 2-3",
+   "opponent": "Atlas-Earth-10M v1 bc",
+   "p_holm": 1.5043600458751102e-128,
+   "verdict": "WIN",
+   "mean_diff": -15.891018140924427,
+   "mae_atlas": 39.47254627999349,
+   "mae_opp": 55.36356442091791,
+   "n_pairs": 2112792,
+   "sites": 139,
+   "dm_t": -24.178331916191233,
+   "p": 3.7609001146877755e-129,
+   "ci95": [
+    -16.886098449175535,
+    -14.882145119022276
+   ]
+  },
+  {
+   "element": "uscrn",
+   "variable": "SM5",
+   "region": "USA",
+   "band": "day 1",
+   "opponent": "persistence",
+   "p_holm": 1.2180738537383213e-113,
+   "verdict": "WIN",
+   "mean_diff": -0.0015226051181538016,
+   "mae_atlas": 0.006629230900749121,
+   "mae_opp": 0.008151836307647684,
+   "n_pairs": 845524,
+   "sites": 125,
+   "dm_t": -22.68649365423004,
+   "p": 6.090369268691607e-114,
+   "ci95": [
+    -0.001765679078632512,
+    -0.0012929093640060296
+   ]
+  },
+  {
+   "element": "uscrn",
+   "variable": "SM5",
+   "region": "USA",
+   "band": "day 1",
+   "opponent": "climatology",
+   "p_holm": 0.0,
+   "verdict": "WIN",
+   "mean_diff": -0.047504709002360916,
+   "mae_atlas": 0.0064442837033621275,
+   "mae_opp": 0.053948994671826955,
+   "n_pairs": 745049,
+   "sites": 110,
+   "dm_t": -41.53303279422995,
+   "p": 0.0,
+   "ci95": [
+    -0.052471146645329494,
+    -0.042832986761221964
+   ]
+  },
+  {
+   "element": "uscrn",
+   "variable": "SM5",
+   "region": "USA",
+   "band": "day 1",
+   "opponent": "Atlas-Earth-10M v1",
+   "p_holm": 1.2093539018173043e-53,
+   "verdict": "WIN",
+   "mean_diff": -0.00032252188564376317,
+   "mae_atlas": 0.006712931006409113,
+   "mae_opp": 0.007035453252621776,
+   "n_pairs": 846373,
+   "sites": 125,
+   "dm_t": -15.419554681877509,
+   "p": 1.2093539018173043e-53,
+   "ci95": [
+    -0.00042191054008348483,
+    -0.0002315512951272429
+   ]
+  },
+  {
+   "element": "uscrn",
+   "variable": "SM5",
+   "region": "USA",
+   "band": "day 1",
+   "opponent": "Atlas-Earth-10M v1 bc",
+   "p_holm": 2.078920232462399e-164,
+   "verdict": "WIN",
+   "mean_diff": -0.0013378926179397651,
+   "mae_atlas": 0.006674579479513098,
+   "mae_opp": 0.008012471807781385,
+   "n_pairs": 842819,
+   "sites": 125,
+   "dm_t": -27.3661940445264,
+   "p": 6.929734108207996e-165,
+   "ci95": [
+    -0.0015422495217254193,
+    -0.0011429243274107088
+   ]
+  },
+  {
+   "element": "uscrn",
+   "variable": "SM5",
+   "region": "USA",
+   "band": "day 1",
+   "opponent": "GFS soil",
+   "p_holm": 0.0,
+   "verdict": "WIN",
+   "mean_diff": -0.06342518688036142,
+   "mae_atlas": 0.010169416633340951,
+   "mae_opp": 0.07359460694698354,
+   "n_pairs": 35555,
+   "sites": 125,
+   "dm_t": -68.34501695685624,
+   "p": 0.0,
+   "ci95": [
+    -0.07013131269395052,
+    -0.05715236416742418
+   ]
+  },
+  {
+   "element": "uscrn",
+   "variable": "SM5",
+   "region": "USA",
+   "band": "day 1",
+   "opponent": "GFS soil bc",
+   "p_holm": 0.0,
+   "verdict": "WIN",
+   "mean_diff": -0.018032806575756184,
+   "mae_atlas": 0.0100756169873775,
+   "mae_opp": 0.028108423563133686,
+   "n_pairs": 35408,
+   "sites": 125,
+   "dm_t": -38.85518887064296,
+   "p": 0.0,
+   "ci95": [
+    -0.01923933650365995,
+    -0.016881512045789148
+   ]
+  },
+  {
+   "element": "uscrn",
+   "variable": "SM5",
+   "region": "USA",
+   "band": "days 2-3",
+   "opponent": "persistence",
+   "p_holm": 1.2062422951727243e-96,
+   "verdict": "WIN",
+   "mean_diff": -0.004860676620082125,
+   "mae_atlas": 0.014969443950309823,
+   "mae_opp": 0.019830121149455957,
+   "n_pairs": 1686450,
+   "sites": 125,
+   "dm_t": -20.894317884029217,
+   "p": 6.031211475863621e-97,
+   "ci95": [
+    -0.005338110441907861,
+    -0.004378971914637247
+   ]
+  },
+  {
+   "element": "uscrn",
+   "variable": "SM5",
+   "region": "USA",
+   "band": "days 2-3",
+   "opponent": "climatology",
+   "p_holm": 7.860867665066871e-231,
+   "verdict": "WIN",
+   "mean_diff": -0.039311417127451606,
+   "mae_atlas": 0.014619395029055439,
+   "mae_opp": 0.05393081477619097,
+   "n_pairs": 1491115,
+   "sites": 110,
+   "dm_t": -32.48119934525949,
+   "p": 1.9652169162667178e-231,
+   "ci95": [
+    -0.043804628303266153,
+    -0.035077781878798404
+   ]
+  },
+  {
+   "element": "uscrn",
+   "variable": "SM5",
+   "region": "USA",
+   "band": "days 2-3",
+   "opponent": "Atlas-Earth-10M v1",
+   "p_holm": 7.137027112497305e-33,
+   "verdict": "WIN",
+   "mean_diff": -0.0016550295762177067,
+   "mae_atlas": 0.015264039638754312,
+   "mae_opp": 0.016919069935670435,
+   "n_pairs": 1693778,
+   "sites": 125,
+   "dm_t": -11.94213169645152,
+   "p": 7.137027112497305e-33,
+   "ci95": [
+    -0.001889205132374908,
+    -0.0014330635415260248
+   ]
+  },
+  {
+   "element": "uscrn",
+   "variable": "SM5",
+   "region": "USA",
+   "band": "days 2-3",
+   "opponent": "Atlas-Earth-10M v1 bc",
+   "p_holm": 1.0959243690799355e-178,
+   "verdict": "WIN",
+   "mean_diff": -0.0045069398935296484,
+   "mae_atlas": 0.0151338971362458,
+   "mae_opp": 0.019640835283006718,
+   "n_pairs": 1677204,
+   "sites": 125,
+   "dm_t": -28.54080624519229,
+   "p": 3.653081230266452e-179,
+   "ci95": [
+    -0.005016994549661448,
+    -0.0040281783029845735
+   ]
+  },
+  {
+   "element": "uscrn",
+   "variable": "SM5",
+   "region": "USA",
+   "band": "days 2-3",
+   "opponent": "GFS soil",
+   "p_holm": 0.0,
+   "verdict": "WIN",
+   "mean_diff": -0.05628907498906452,
+   "mae_atlas": 0.017749575152218366,
+   "mae_opp": 0.0740386467102212,
+   "n_pairs": 71156,
+   "sites": 125,
+   "dm_t": -53.393123854931765,
+   "p": 0.0,
+   "ci95": [
+    -0.062897923244348,
+    -0.0500751757763202
+   ]
+  },
+  {
+   "element": "uscrn",
+   "variable": "SM5",
+   "region": "USA",
+   "band": "days 2-3",
+   "opponent": "GFS soil bc",
+   "p_holm": 1.3370797381749022e-232,
+   "verdict": "WIN",
+   "mean_diff": -0.012886419909232696,
+   "mae_atlas": 0.017583857009336675,
+   "mae_opp": 0.030470280384113105,
+   "n_pairs": 70448,
+   "sites": 125,
+   "dm_t": -32.61310313550667,
+   "p": 2.6741594763498044e-233,
+   "ci95": [
+    -0.013987665796982577,
+    -0.011818788399517728
+   ]
+  },
+  {
+   "element": "uscrn",
+   "variable": "SM10",
+   "region": "USA",
+   "band": "day 1",
+   "opponent": "persistence",
+   "p_holm": 4.508720993397944e-89,
+   "verdict": "WIN",
+   "mean_diff": -0.000901233637658162,
+   "mae_atlas": 0.00497328009254613,
+   "mae_opp": 0.005874513658140151,
+   "n_pairs": 846956,
+   "sites": 124,
+   "dm_t": -20.044499852967526,
+   "p": 2.254360496698972e-89,
+   "ci95": [
+    -0.001050778680469325,
+    -0.0007576434135416842
+   ]
+  },
+  {
+   "element": "uscrn",
+   "variable": "SM10",
+   "region": "USA",
+   "band": "day 1",
+   "opponent": "climatology",
+   "p_holm": 0.0,
+   "verdict": "WIN",
+   "mean_diff": -0.043823478618035254,
+   "mae_atlas": 0.004794525247642284,
+   "mae_opp": 0.048618003211198545,
+   "n_pairs": 746061,
+   "sites": 110,
+   "dm_t": -46.47088816757614,
+   "p": 0.0,
+   "ci95": [
+    -0.04787289351768494,
+    -0.03991535892905374
+   ]
+  },
+  {
+   "element": "uscrn",
+   "variable": "SM10",
+   "region": "USA",
+   "band": "day 1",
+   "opponent": "Atlas-Earth-10M v1",
+   "p_holm": 2.151993381240374e-53,
+   "verdict": "WIN",
+   "mean_diff": -0.00026890086308280865,
+   "mae_atlas": 0.005038226010296517,
+   "mae_opp": 0.0053071271614029405,
+   "n_pairs": 847641,
+   "sites": 125,
+   "dm_t": -15.38229011729349,
+   "p": 2.151993381240374e-53,
+   "ci95": [
+    -0.0003493824363514976,
+    -0.00019510660357630077
+   ]
+  },
+  {
+   "element": "uscrn",
+   "variable": "SM10",
+   "region": "USA",
+   "band": "day 1",
+   "opponent": "Atlas-Earth-10M v1 bc",
+   "p_holm": 1.4778036519389852e-97,
+   "verdict": "WIN",
+   "mean_diff": -0.0010423591216266743,
+   "mae_atlas": 0.004996722676143559,
+   "mae_opp": 0.0060390810747256675,
+   "n_pairs": 844141,
+   "sites": 124,
+   "dm_t": -21.01359542773879,
+   "p": 4.926012173129951e-98,
+   "ci95": [
+    -0.0011946624549516345,
+    -0.0008938808381598088
+   ]
+  },
+  {
+   "element": "uscrn",
+   "variable": "SM10",
+   "region": "USA",
+   "band": "day 1",
+   "opponent": "GFS soil",
+   "p_holm": 0.0,
+   "verdict": "WIN",
+   "mean_diff": -0.06516538885373781,
+   "mae_atlas": 0.007804447634693034,
+   "mae_opp": 0.07296983390671705,
+   "n_pairs": 35462,
+   "sites": 124,
+   "dm_t": -64.61336876167141,
+   "p": 0.0,
+   "ci95": [
+    -0.07205055220797281,
+    -0.05864933161768335
+   ]
+  },
+  {
+   "element": "uscrn",
+   "variable": "SM10",
+   "region": "USA",
+   "band": "day 1",
+   "opponent": "GFS soil bc",
+   "p_holm": 0.0,
+   "verdict": "WIN",
+   "mean_diff": -0.01995156617199445,
+   "mae_atlas": 0.007702334982007227,
+   "mae_opp": 0.02765389942584164,
+   "n_pairs": 35318,
+   "sites": 124,
+   "dm_t": -44.930491672713025,
+   "p": 0.0,
+   "ci95": [
+    -0.02105369680042607,
+    -0.018838001947520666
+   ]
+  },
+  {
+   "element": "uscrn",
+   "variable": "SM10",
+   "region": "USA",
+   "band": "days 2-3",
+   "opponent": "persistence",
+   "p_holm": 9.087182842579518e-77,
+   "verdict": "WIN",
+   "mean_diff": -0.003054737128244043,
+   "mae_atlas": 0.011550314957647606,
+   "mae_opp": 0.014605051507958865,
+   "n_pairs": 1689751,
+   "sites": 124,
+   "dm_t": -18.581415742849153,
+   "p": 4.543591421289759e-77,
+   "ci95": [
+    -0.0034316845568086716,
+    -0.002672055454176798
+   ]
+  },
+  {
+   "element": "uscrn",
+   "variable": "SM10",
+   "region": "USA",
+   "band": "days 2-3",
+   "opponent": "climatology",
+   "p_holm": 2.504557e-318,
+   "verdict": "WIN",
+   "mean_diff": -0.037350762328384,
+   "mae_atlas": 0.01129384576206043,
+   "mae_opp": 0.04864460416534085,
+   "n_pairs": 1492795,
+   "sites": 110,
+   "dm_t": -38.179090654563296,
+   "p": 6.2614e-319,
+   "ci95": [
+    -0.041020592135319583,
+    -0.03381907138569826
+   ]
+  },
+  {
+   "element": "uscrn",
+   "variable": "SM10",
+   "region": "USA",
+   "band": "days 2-3",
+   "opponent": "Atlas-Earth-10M v1",
+   "p_holm": 1.475367747364606e-24,
+   "verdict": "WIN",
+   "mean_diff": -0.0009549586057215634,
+   "mae_atlas": 0.01179783335156308,
+   "mae_opp": 0.01275279217321778,
+   "n_pairs": 1695946,
+   "sites": 125,
+   "dm_t": -10.228666558108372,
+   "p": 1.475367747364606e-24,
+   "ci95": [
+    -0.001141729912459213,
+    -0.0007775970736381718
+   ]
+  },
+  {
+   "element": "uscrn",
+   "variable": "SM10",
+   "region": "USA",
+   "band": "days 2-3",
+   "opponent": "Atlas-Earth-10M v1 bc",
+   "p_holm": 1.4320815972092206e-111,
+   "verdict": "WIN",
+   "mean_diff": -0.003366747573592563,
+   "mae_atlas": 0.011644972148913562,
+   "mae_opp": 0.015011719722506126,
+   "n_pairs": 1678974,
+   "sites": 124,
+   "dm_t": -22.493796075453073,
+   "p": 4.773605324030735e-112,
+   "ci95": [
+    -0.003767211149584737,
+    -0.002967766041194664
+   ]
+  },
+  {
+   "element": "uscrn",
+   "variable": "SM10",
+   "region": "USA",
+   "band": "days 2-3",
+   "opponent": "GFS soil",
+   "p_holm": 0.0,
+   "verdict": "WIN",
+   "mean_diff": -0.05956886733119107,
+   "mae_atlas": 0.013818587161131312,
+   "mae_opp": 0.07338746137407862,
+   "n_pairs": 70953,
+   "sites": 124,
+   "dm_t": -56.20822331048896,
+   "p": 0.0,
+   "ci95": [
+    -0.06632715284361958,
+    -0.05315792985620948
+   ]
+  },
+  {
+   "element": "uscrn",
+   "variable": "SM10",
+   "region": "USA",
+   "band": "days 2-3",
+   "opponent": "GFS soil bc",
+   "p_holm": 0.0,
+   "verdict": "WIN",
+   "mean_diff": -0.016276454052673906,
+   "mae_atlas": 0.013629358118492271,
+   "mae_opp": 0.029905810433584687,
+   "n_pairs": 70253,
+   "sites": 124,
+   "dm_t": -39.941505930744526,
+   "p": 0.0,
+   "ci95": [
+    -0.01736076654531852,
+    -0.015163362326096228
+   ]
+  },
+  {
+   "element": "uscrn",
+   "variable": "ST5",
+   "region": "USA",
+   "band": "day 1",
+   "opponent": "persistence",
+   "p_holm": 1.0507900065127975e-92,
+   "verdict": "WIN",
+   "mean_diff": -1.8291133636811236,
+   "mae_atlas": 0.6410539252736052,
+   "mae_opp": 2.4701668840535893,
+   "n_pairs": 926152,
+   "sites": 127,
+   "dm_t": -20.49031328582961,
+   "p": 2.6269750162819937e-93,
+   "ci95": [
+    -2.1095226913730523,
+    -1.567873879510806
+   ]
+  },
+  {
+   "element": "uscrn",
+   "variable": "ST5",
+   "region": "USA",
+   "band": "day 1",
+   "opponent": "climatology",
+   "p_holm": 8.847497804883778e-68,
+   "verdict": "WIN",
+   "mean_diff": -1.8027743908351352,
+   "mae_atlas": 0.641703249687297,
+   "mae_opp": 2.444477337515635,
+   "n_pairs": 825064,
+   "sites": 112,
+   "dm_t": -17.45883001771209,
+   "p": 2.9491659349612594e-68,
+   "ci95": [
+    -1.9002909892363227,
+    -1.7062684868023834
+   ]
+  },
+  {
+   "element": "uscrn",
+   "variable": "ST5",
+   "region": "USA",
+   "band": "day 1",
+   "opponent": "Atlas-Earth-10M v1",
+   "p_holm": 2.399158727062404e-126,
+   "verdict": "WIN",
+   "mean_diff": -0.15191647847367204,
+   "mae_atlas": 0.6424636262163277,
+   "mae_opp": 0.7943800372211919,
+   "n_pairs": 926354,
+   "sites": 127,
+   "dm_t": -23.977298044738465,
+   "p": 4.798317454124808e-127,
+   "ci95": [
+    -0.17801407127584853,
+    -0.12876199743099837
+   ]
+  },
+  {
+   "element": "uscrn",
+   "variable": "ST5",
+   "region": "USA",
+   "band": "day 1",
+   "opponent": "Atlas-Earth-10M v1 bc",
+   "p_holm": 3.594578591565287e-09,
+   "verdict": "WIN",
+   "mean_diff": -0.045048292857050004,
+   "mae_atlas": 0.6419927537016895,
+   "mae_opp": 0.6870410127051259,
+   "n_pairs": 923092,
+   "sites": 127,
+   "dm_t": -5.901845432569742,
+   "p": 3.594578591565287e-09,
+   "ci95": [
+    -0.058888082979478555,
+    -0.030971152343127924
+   ]
+  },
+  {
+   "element": "uscrn",
+   "variable": "ST5",
+   "region": "USA",
+   "band": "day 1",
+   "opponent": "GFS soil",
+   "p_holm": 3.1548502274107014e-197,
+   "verdict": "WIN",
+   "mean_diff": -2.08248792699956,
+   "mae_atlas": 0.7814937933949213,
+   "mae_opp": 2.863981972925448,
+   "n_pairs": 38671,
+   "sites": 127,
+   "dm_t": -30.02076929221202,
+   "p": 5.258083712351169e-198,
+   "ci95": [
+    -2.3073153063662346,
+    -1.8831247145573042
+   ]
+  },
+  {
+   "element": "uscrn",
+   "variable": "ST5",
+   "region": "USA",
+   "band": "day 1",
+   "opponent": "GFS soil bc",
+   "p_holm": 4.7102366165057174e-40,
+   "verdict": "WIN",
+   "mean_diff": -0.9039260169326586,
+   "mae_atlas": 0.780105291861295,
+   "mae_opp": 1.6840313594783962,
+   "n_pairs": 38535,
+   "sites": 127,
+   "dm_t": -13.298705064028859,
+   "p": 2.3551183082528587e-40,
+   "ci95": [
+    -0.9996838977439544,
+    -0.810407911410045
+   ]
+  },
+  {
+   "element": "uscrn",
+   "variable": "ST5",
+   "region": "USA",
+   "band": "days 2-3",
+   "opponent": "persistence",
+   "p_holm": 1.6839400013613635e-141,
+   "verdict": "WIN",
+   "mean_diff": -1.8498684268838277,
+   "mae_atlas": 0.9713866979552527,
+   "mae_opp": 2.821254854612923,
+   "n_pairs": 1850302,
+   "sites": 127,
+   "dm_t": -25.388625866379357,
+   "p": 3.367880002722727e-142,
+   "ci95": [
+    -2.113802478902747,
+    -1.6028066751014625
+   ]
+  },
+  {
+   "element": "uscrn",
+   "variable": "ST5",
+   "region": "USA",
+   "band": "days 2-3",
+   "opponent": "climatology",
+   "p_holm": 2.081631852981961e-45,
+   "verdict": "WIN",
+   "mean_diff": -1.4756162912078252,
+   "mae_atlas": 0.9687435970335094,
+   "mae_opp": 2.444359964016086,
+   "n_pairs": 1649626,
+   "sites": 112,
+   "dm_t": -14.219458539909207,
+   "p": 6.9387728432732036e-46,
+   "ci95": [
+    -1.5644986379884658,
+    -1.385960224517178
+   ]
+  },
+  {
+   "element": "uscrn",
+   "variable": "ST5",
+   "region": "USA",
+   "band": "days 2-3",
+   "opponent": "Atlas-Earth-10M v1",
+   "p_holm": 1.9953346637431574e-60,
+   "verdict": "WIN",
+   "mean_diff": -0.43355464475269034,
+   "mae_atlas": 0.9767960770361604,
+   "mae_opp": 1.4103506880465244,
+   "n_pairs": 1852273,
+   "sites": 127,
+   "dm_t": -16.481438886097646,
+   "p": 4.9883366593578935e-61,
+   "ci95": [
+    -0.4667995940519501,
+    -0.40200619367771123
+   ]
+  },
+  {
+   "element": "uscrn",
+   "variable": "ST5",
+   "region": "USA",
+   "band": "days 2-3",
+   "opponent": "Atlas-Earth-10M v1 bc",
+   "p_holm": 4.562923205339154e-36,
+   "verdict": "WIN",
+   "mean_diff": -0.387996249974811,
+   "mae_atlas": 0.9749315268438191,
+   "mae_opp": 1.362927742779479,
+   "n_pairs": 1836121,
+   "sites": 127,
+   "dm_t": -12.593890217316632,
+   "p": 2.281461602669577e-36,
+   "ci95": [
+    -0.4194440102689509,
+    -0.35756142181321776
+   ]
+  },
+  {
+   "element": "uscrn",
+   "variable": "ST5",
+   "region": "USA",
+   "band": "days 2-3",
+   "opponent": "GFS soil",
+   "p_holm": 1.1922968005839525e-174,
+   "verdict": "WIN",
+   "mean_diff": -1.8824699005522003,
+   "mae_atlas": 1.0384819702367867,
+   "mae_opp": 2.9209517697570058,
+   "n_pairs": 77327,
+   "sites": 127,
+   "dm_t": -28.238199904520766,
+   "p": 1.9871613343065877e-175,
+   "ci95": [
+    -2.10377390623406,
+    -1.6866628370755394
+   ]
+  },
+  {
+   "element": "uscrn",
+   "variable": "ST5",
+   "region": "USA",
+   "band": "days 2-3",
+   "opponent": "GFS soil bc",
+   "p_holm": 1.1428430951035518e-28,
+   "verdict": "WIN",
+   "mean_diff": -0.7794941392490933,
+   "mae_atlas": 1.0362421970803872,
+   "mae_opp": 1.8157361324914552,
+   "n_pairs": 76654,
+   "sites": 127,
+   "dm_t": -11.108324025315465,
+   "p": 1.1428430951035518e-28,
+   "ci95": [
+    -0.8822395462439246,
+    -0.678400338810684
+   ]
+  },
+  {
+   "element": "uscrn",
+   "variable": "ST10",
+   "region": "USA",
+   "band": "day 1",
+   "opponent": "persistence",
+   "p_holm": 4.835085247297989e-102,
+   "verdict": "WIN",
+   "mean_diff": -1.095881518931961,
+   "mae_atlas": 0.4679973891078236,
+   "mae_opp": 1.5638789760601104,
+   "n_pairs": 918843,
+   "sites": 126,
+   "dm_t": -21.511742624007095,
+   "p": 1.2087713118244973e-102,
+   "ci95": [
+    -1.2876339568127195,
+    -0.9201143828773736
+   ]
+  },
+  {
+   "element": "uscrn",
+   "variable": "ST10",
+   "region": "USA",
+   "band": "day 1",
+   "opponent": "climatology",
+   "p_holm": 1.770378662201118e-61,
+   "verdict": "WIN",
+   "mean_diff": -1.7214059370468102,
+   "mae_atlas": 0.468362037394811,
+   "mae_opp": 2.1897679362299987,
+   "n_pairs": 817814,
+   "sites": 111,
+   "dm_t": -16.5856391515802,
+   "p": 8.85189331100559e-62,
+   "ci95": [
+    -1.8314364206484461,
+    -1.6166115230066804
+   ]
+  },
+  {
+   "element": "uscrn",
+   "variable": "ST10",
+   "region": "USA",
+   "band": "day 1",
+   "opponent": "Atlas-Earth-10M v1",
+   "p_holm": 1.3486429091358278e-98,
+   "verdict": "WIN",
+   "mean_diff": -0.1369655802029214,
+   "mae_atlas": 0.4696314568996001,
+   "mae_opp": 0.6065970541033104,
+   "n_pairs": 919075,
+   "sites": 126,
+   "dm_t": -21.12696301567348,
+   "p": 4.495476363786093e-99,
+   "ci95": [
+    -0.16531232755860736,
+    -0.11284683872240395
+   ]
+  },
+  {
+   "element": "uscrn",
+   "variable": "ST10",
+   "region": "USA",
+   "band": "day 1",
+   "opponent": "Atlas-Earth-10M v1 bc",
+   "p_holm": 0.06928247528613367,
+   "verdict": "TIE",
+   "mean_diff": 0.011198247150082765,
+   "mae_atlas": 0.4691258170113055,
+   "mae_opp": 0.45792760291667306,
+   "n_pairs": 915838,
+   "sites": 126,
+   "dm_t": 1.8165732969507815,
+   "p": 0.06928247528613367,
+   "ci95": [
+    -0.008189046752311992,
+    0.0325206679431977
+   ]
+  },
+  {
+   "element": "uscrn",
+   "variable": "ST10",
+   "region": "USA",
+   "band": "days 2-3",
+   "opponent": "persistence",
+   "p_holm": 2.0085848701319603e-173,
+   "verdict": "WIN",
+   "mean_diff": -1.1520149892385374,
+   "mae_atlas": 0.7551207511833251,
+   "mae_opp": 1.9071357404218625,
+   "n_pairs": 1835717,
+   "sites": 126,
+   "dm_t": -28.123741543879003,
+   "p": 5.021462175329901e-174,
+   "ci95": [
+    -1.3287931256057504,
+    -0.9898511042950845
+   ]
+  },
+  {
+   "element": "uscrn",
+   "variable": "ST10",
+   "region": "USA",
+   "band": "days 2-3",
+   "opponent": "climatology",
+   "p_holm": 2.7748537805318715e-43,
+   "verdict": "WIN",
+   "mean_diff": -1.4403577398065806,
+   "mae_atlas": 0.750151214085508,
+   "mae_opp": 2.1905088009961475,
+   "n_pairs": 1635099,
+   "sites": 111,
+   "dm_t": -13.843766125363425,
+   "p": 1.3874268902659358e-43,
+   "ci95": [
+    -1.539418898263902,
+    -1.3455201753286483
+   ]
+  },
+  {
+   "element": "uscrn",
+   "variable": "ST10",
+   "region": "USA",
+   "band": "days 2-3",
+   "opponent": "Atlas-Earth-10M v1",
+   "p_holm": 3.214814582485806e-66,
+   "verdict": "WIN",
+   "mean_diff": -0.3453331730774463,
+   "mae_atlas": 0.7605256692383792,
+   "mae_opp": 1.1058588083056626,
+   "n_pairs": 1837686,
+   "sites": 126,
+   "dm_t": -17.252500017426904,
+   "p": 1.0716048608286019e-66,
+   "ci95": [
+    -0.37400419737284474,
+    -0.3171632588763402
+   ]
+  },
+  {
+   "element": "uscrn",
+   "variable": "ST10",
+   "region": "USA",
+   "band": "days 2-3",
+   "opponent": "Atlas-Earth-10M v1 bc",
+   "p_holm": 4.274959403803545e-26,
+   "verdict": "WIN",
+   "mean_diff": -0.2719146346986219,
+   "mae_atlas": 0.7587856772327175,
+   "mae_opp": 1.0307003290855046,
+   "n_pairs": 1821715,
+   "sites": 126,
+   "dm_t": -10.566193456219587,
+   "p": 4.274959403803545e-26,
+   "ci95": [
+    -0.3013512336401382,
+    -0.24218456032012006
+   ]
+  },
+  {
+   "element": "rivers",
+   "variable": "Q",
+   "region": "USA",
+   "band": "days 1-3",
+   "opponent": "persistence",
+   "p_holm": 7.504739733362939e-38,
+   "verdict": "WIN",
+   "mean_diff": -1.4000900874757607,
+   "mae_atlas": 6.420654068972389,
+   "mae_opp": 7.82074338603074,
+   "n_pairs": 7787986,
+   "sites": 8218,
+   "dm_t": -12.914010444998583,
+   "p": 3.7523698666814693e-38,
+   "ci95": [
+    -1.583818542413993,
+    -1.2416084882087712
+   ]
+  },
+  {
+   "element": "rivers",
+   "variable": "Q",
+   "region": "USA",
+   "band": "days 1-3",
+   "opponent": "climatology",
+   "p_holm": 1.3391414307158728e-63,
+   "verdict": "WIN",
+   "mean_diff": -21.10629723077374,
+   "mae_atlas": 6.428447350653582,
+   "mae_opp": 27.53474612436516,
+   "n_pairs": 7777371,
+   "sites": 8217,
+   "dm_t": -16.91741867638973,
+   "p": 3.347853576789682e-64,
+   "ci95": [
+    -24.85453595501832,
+    -17.803384092843327
+   ]
+  },
+  {
+   "element": "rivers",
+   "variable": "Q",
+   "region": "USA",
+   "band": "days 1-3",
+   "opponent": "Atlas-Earth-10M v1",
+   "p_holm": 8.10291793038987e-06,
+   "verdict": "WIN",
+   "mean_diff": -0.031582722074187955,
+   "mae_atlas": 6.420653097493499,
+   "mae_opp": 6.452235167678816,
+   "n_pairs": 7789863,
+   "sites": 8218,
+   "dm_t": -4.462446457527316,
+   "p": 8.10291793038987e-06,
+   "ci95": [
+    -0.045616645827387704,
+    -0.019521367837351786
+   ]
+  },
+  {
+   "element": "rivers",
+   "variable": "Q",
+   "region": "USA",
+   "band": "days 1-3",
+   "opponent": "Atlas-Earth-10M v1 bc",
+   "p_holm": 1.9565575783882096e-42,
+   "verdict": "WIN",
+   "mean_diff": -1.146637108445192,
+   "mae_atlas": 6.43119541411722,
+   "mae_opp": 7.577832522562413,
+   "n_pairs": 7739753,
+   "sites": 8218,
+   "dm_t": -13.732096549317015,
+   "p": 6.5218585946273655e-43,
+   "ci95": [
+    -1.2416751402217299,
+    -1.0588010020019718
+   ]
+  },
+  {
+   "element": "rivers",
+   "variable": "Q",
+   "region": "USA",
+   "band": "days 4-10",
+   "opponent": "persistence",
+   "p_holm": 4.251126385234579e-22,
+   "verdict": "WIN",
+   "mean_diff": -2.8210248544202057,
+   "mae_atlas": 12.442439141264915,
+   "mae_opp": 15.26346575901962,
+   "n_pairs": 18147436,
+   "sites": 8218,
+   "dm_t": -9.735601545825917,
+   "p": 2.1255631926172895e-22,
+   "ci95": [
+    -3.172601790634937,
+    -2.5045801677393604
+   ]
+  },
+  {
+   "element": "rivers",
+   "variable": "Q",
+   "region": "USA",
+   "band": "days 4-10",
+   "opponent": "climatology",
+   "p_holm": 3.454148314294228e-36,
+   "verdict": "WIN",
+   "mean_diff": -14.835004844110305,
+   "mae_atlas": 12.453818994658382,
+   "mae_opp": 27.288822956467303,
+   "n_pairs": 18134393,
+   "sites": 8217,
+   "dm_t": -12.670326964961054,
+   "p": 8.63537078573557e-37,
+   "ci95": [
+    -17.593759830906542,
+    -12.485666702804808
+   ]
+  },
+  {
+   "element": "rivers",
+   "variable": "Q",
+   "region": "USA",
+   "band": "days 4-10",
+   "opponent": "Atlas-Earth-10M v1",
+   "p_holm": 0.00902345915091661,
+   "verdict": "WIN",
+   "mean_diff": -0.0705750444162199,
+   "mae_atlas": 12.439351790776975,
+   "mae_opp": 12.509926174483342,
+   "n_pairs": 18162284,
+   "sites": 8218,
+   "dm_t": -2.6111640687748032,
+   "p": 0.00902345915091661,
+   "ci95": [
+    -0.09763824955093395,
+    -0.047994052159249935
+   ]
+  },
+  {
+   "element": "rivers",
+   "variable": "Q",
+   "region": "USA",
+   "band": "days 4-10",
+   "opponent": "Atlas-Earth-10M v1 bc",
+   "p_holm": 1.3320518229443123e-31,
+   "verdict": "WIN",
+   "mean_diff": -3.1232784618996274,
+   "mae_atlas": 12.502532995630622,
+   "mae_opp": 15.625811457530249,
+   "n_pairs": 17754472,
+   "sites": 8216,
+   "dm_t": -11.789146617805635,
+   "p": 4.440172743147708e-32,
+   "ci95": [
+    -3.494143885760501,
+    -2.795773430664652
+   ]
+  }
+ ],
+ "not_tested": [
+  "weather: Atlas-WX Stage 2 2026 forecasts not made before this scoring run",
+  "weather: FGN2, FourCastNet v2, Aurora 1.0 (2026 forecasts not obtained)",
+  "sea level: STOFS not fetched in v1",
+  "rivers: National Water Model not fetched in v1",
+  "rivers: GloFAS (only a reanalysis archive reachable)",
+  "slow: not tested in v2 (PREREG_EARTH_V2 \u00a72: 11 months too short for monthly indices)"
+ ],
+ "checkpoint": "/content/drive/MyDrive/PWM-EARTH/runs/earth10mH_best.pt",
+ "step": 40000,
+ "year": "2026",
+ "v1_opponent": "/content/drive/MyDrive/PWM-EARTH/runs/earth10m_best.pt"
+}

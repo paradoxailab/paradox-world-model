@@ -51,6 +51,8 @@ Forecasts committed publicly **before** their weather happens, on branch `wx-liv
 
 Done 7 Dec 2026: Atlas-Earth-10M published on Hugging Face ([PARADOXAIlabs/atlas-earth-10m](https://huggingface.co/PARADOXAIlabs/atlas-earth-10m)), checkpoint SHA-256 verified.
 
+Done 9 Dec 2026: weather-only control on Hugging Face ([atlas-earth-10m-weather-only](https://huggingface.co/PARADOXAIlabs/atlas-earth-10m-weather-only)); the Atlas-Earth data releases mirrored as the dataset [atlas-earth-data](https://huggingface.co/datasets/PARADOXAIlabs/atlas-earth-data) (332 files, SHA-256 checked). All 71 trained models are on Hugging Face (12 as variants inside `atlas-100m` and `atlas-wx`).
+
 Done 8 Dec 2026: Atlas-Earth-10M-H trained, scored once on 2026 and published on Hugging Face ([PARADOXAIlabs/atlas-earth-10m-h](https://huggingface.co/PARADOXAIlabs/atlas-earth-10m-h)), checkpoint SHA-256 verified.
 
 

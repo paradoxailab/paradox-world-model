@@ -8,17 +8,12 @@ import argparse, os, sys, tempfile
 ORG, SPACE = "PARADOXAIlabs", "PARADOXAIlabs/README"
 A, B = "<!-- paradoxailab-links:start -->", "<!-- paradoxailab-links:end -->"
 LINKS = f"""{A}
-**ParadoxAI Lab** — compact, pre-registered world models (weather, air quality, ocean, rivers, traffic), from India.
+### Atlas-Earth (December 2026)
 
-[Website](https://paradoxailab.com) · [AtlasWeb](https://atlaswebapp.paradoxailab.com) ·
-[Substack](https://paradoxailab.substack.com) · [YouTube](https://www.youtube.com/@paradoxailab) ·
-[GitHub](https://github.com/paradoxailab/paradox-world-model) · info@paradoxailab.com
-
-Co-founders: [Aditya Kumar](https://www.linkedin.com/in/aditya-kumar16/), [Anupam Singh](https://www.linkedin.com/in/anupam16singh/) (LinkedIn)
-
-Flagship: [Atlas-Earth-10M-H](https://huggingface.co/PARADOXAIlabs/atlas-earth-10m-h) (2026 test: 160 WIN, 16 TIE, 24 LOSS)
-· [Atlas-Earth-10M](https://huggingface.co/PARADOXAIlabs/atlas-earth-10m) · [Atlas-WX](https://huggingface.co/PARADOXAIlabs/atlas-wx)
-· [Atlas-100M](https://huggingface.co/PARADOXAIlabs/atlas-100m). Every result, losses included:
+[**Atlas-Earth-10M-H**](https://huggingface.co/PARADOXAIlabs/atlas-earth-10m-h): one 9.94M model of the Earth elements
+(weather, air quality, ocean, sea level, sunlight and soil, rivers) reading issued NWP forecasts. 2026 test:
+**160 WIN, 16 TIE, 24 LOSS**. Its predecessor [Atlas-Earth-10M](https://huggingface.co/PARADOXAIlabs/atlas-earth-10m)
+reads no forecast. Every model, losses included:
 [MODELS_ALL.md](https://github.com/paradoxailab/paradox-world-model/blob/main/MODELS_ALL.md).
 {B}"""
 
@@ -31,8 +26,21 @@ def main(a):
     except Exception as e:                                   # no org card yet
         print("no existing org card:", type(e).__name__)
         cur = "---\ntitle: README\nemoji: 🌍\ncolorFrom: gray\ncolorTo: blue\nsdk: static\npinned: false\n---\n\n"
-    new = cur[:cur.index(A)] + LINKS + cur[cur.index(B) + len(B):] if A in cur and B in cur else cur.rstrip("\n") + "\n\n" + LINKS + "\n"
-    print(new)
+    import re
+    extra = (" · 💼 [LinkedIn: Anupam Singh](https://www.linkedin.com/in/anupam16singh/)"
+             " · 📰 [Substack](https://paradoxailab.substack.com) · ▶️ [YouTube](https://www.youtube.com/@paradoxailab)")
+    if "LinkedIn: Anupam Singh" not in cur:
+        m = re.search(r"\[LinkedIn: Aditya Kumar\]\([^)]+\)", cur)
+        if m:
+            cur_links = cur[:m.end()] + extra + cur[m.end():]
+        else:
+            cur_links = cur
+            print("Links line with 'LinkedIn: Aditya Kumar' not found; links block only")
+    else:
+        cur_links = cur
+    base = cur_links
+    new = base[:base.index(A)] + LINKS + base[base.index(B) + len(B):] if A in base and B in base else base.rstrip("\n") + "\n\n" + LINKS + "\n"
+    print(new[-2500:])
     if a.dry_run or new == cur:
         print("no change" if new == cur else "DRY RUN"); return
     if not os.environ.get("HF_TOKEN"):
@@ -40,7 +48,7 @@ def main(a):
     api.create_repo(SPACE, repo_type="space", space_sdk="static", exist_ok=True)
     p = os.path.join(tempfile.mkdtemp(), "README.md"); open(p, "w").write(new)
     api.upload_file(path_or_fileobj=p, path_in_repo="README.md", repo_id=SPACE, repo_type="space",
-                    commit_message="Org card: ParadoxAI Lab links (website, AtlasWeb, Substack, YouTube, GitHub)")
+                    commit_message="Org card: Anupam Singh LinkedIn, Substack and YouTube in Links; Atlas-Earth section")
     print(f"UPDATED https://huggingface.co/{ORG}")
 
 

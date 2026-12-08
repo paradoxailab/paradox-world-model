@@ -106,6 +106,14 @@ def make_batch_v3(el, G, sm, hide=0.0, drop=0.0, gen=None):
     return b, gf
 
 
+def v3_split(el):
+    """v2's split with every boundary clamped to the element's data (the slow indices end in 2025: they train on all
+    their data and have no validation or test part in v3)."""
+    st = el.cfg["step"]; T_ = el.Z.shape[1]
+    a, b, c = (min(T.idx_of(el.t0, st, d), T_) for d in V.SPLIT_V2[st])
+    el.split = {"train": (0, a), "val": (a, b), "test": (b, c)}
+
+
 def configure(variant, split=SPLIT_V3, g_end=G_END_V3):
     """Point train_earth_v2's training loop at the v3 setting (module globals are read at call time)."""
     V.SEED = SEED
@@ -113,6 +121,7 @@ def configure(variant, split=SPLIT_V3, g_end=G_END_V3):
     V.G_END = g_end
     V.months.__defaults__ = (V.G_START, g_end)
     V.make_batch = make_batch_v3
+    V.v2_split = v3_split
     if variant == "v3":
         V.GUIDED = {"weather": 30, "ocean": 3, "uscrn": 4}
         V.Guide = GuideV3

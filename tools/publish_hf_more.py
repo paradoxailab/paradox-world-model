@@ -4,11 +4,13 @@ releases, SHA-256 checked against GitHub's digests, uploaded unchanged). Token f
 
   python tools/publish_hf_more.py --runs /content/drive/MyDrive/PWM-EARTH/runs [--only control|data]
 """
-import argparse, hashlib, json, os, sys, tempfile, urllib.request
+import argparse, hashlib, json, os, shutil, sys, tempfile, time, urllib.request
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CARDS = os.path.join(HERE, "atlas", "earth", "hf_cards_more")
 TAGS = ("earth-data-v1", "earth-data-v2", "earth-opponents-v1", "earth-guidance-v2")
+LOCAL = {"earth-data-v1": ("/content/earth-data-v1",), "earth-data-v2": ("/content/earth-data-v2",),
+         "earth-opponents-v1": ("/content/earth-guide",), "earth-guidance-v2": ("/content/earth-guide",)}
 
 
 def sha(p):
@@ -48,13 +50,17 @@ def data(api):
         rel = json.load(urllib.request.urlopen(f"https://api.github.com/repos/paradoxailab/paradox-world-model/releases/tags/{tag}"))
         for a in rel["assets"]:
             f = os.path.join(d, a["name"]); want = (a.get("digest") or "").replace("sha256:", "")
-            for attempt in range(4):
+            local = [os.path.join(x, a["name"]) for x in LOCAL.get(tag, ())]
+            for c in local:                                     # same release already on this runtime (SHA checked below)
+                if not (os.path.exists(f) and os.path.getsize(f) == a["size"]) and os.path.exists(c) and os.path.getsize(c) == a["size"]:
+                    shutil.copy(c, f)
+            for attempt in range(6):
                 if os.path.exists(f) and os.path.getsize(f) == a["size"]:
                     break
                 try:
                     urllib.request.urlretrieve(a["browser_download_url"], f)
                 except Exception as e:
-                    print("retry", a["name"], type(e).__name__, flush=True)
+                    print("retry", a["name"], type(e).__name__, flush=True); time.sleep(10 * (attempt + 1))
             if want:
                 assert sha(f) == want, (tag, a["name"])
         print(f"{tag}: {len(rel['assets'])} files ok", flush=True)
@@ -63,7 +69,7 @@ def data(api):
         for n in sorted(os.listdir(os.path.join(root, tag))):
             sums.append(f"{sha(os.path.join(root, tag, n))}  {tag}/{n}\n")
     open(os.path.join(root, "SHA256SUMS"), "w").write("".join(sums))
-    import shutil; shutil.copy(os.path.join(CARDS, "data_README.md"), os.path.join(root, "README.md"))
+    shutil.copy(os.path.join(CARDS, "data_README.md"), os.path.join(root, "README.md"))
     api.create_repo(rid, repo_type="dataset", exist_ok=True)
     api.upload_folder(repo_id=rid, repo_type="dataset", folder_path=root,
                       commit_message="Atlas-Earth data: earth-data-v1, earth-data-v2, earth-opponents-v1, earth-guidance-v2 (mirrors of the GitHub releases)")

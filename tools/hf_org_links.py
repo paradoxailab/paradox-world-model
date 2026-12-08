@@ -14,6 +14,8 @@ LINKS = f"""{A}
 [Substack](https://paradoxailab.substack.com) · [YouTube](https://www.youtube.com/@paradoxailab) ·
 [GitHub](https://github.com/paradoxailab/paradox-world-model) · info@paradoxailab.com
 
+Co-founders: [Aditya Kumar](https://www.linkedin.com/in/aditya-kumar16/), [Anupam Singh](https://www.linkedin.com/in/anupam16singh/) (LinkedIn)
+
 Flagship: [Atlas-Earth-10M-H](https://huggingface.co/PARADOXAIlabs/atlas-earth-10m-h) (2026 test: 160 WIN, 16 TIE, 24 LOSS)
 · [Atlas-Earth-10M](https://huggingface.co/PARADOXAIlabs/atlas-earth-10m) · [Atlas-WX](https://huggingface.co/PARADOXAIlabs/atlas-wx)
 · [Atlas-100M](https://huggingface.co/PARADOXAIlabs/atlas-100m). Every result, losses included:

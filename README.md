@@ -11,7 +11,7 @@
 [![YouTube](https://img.shields.io/badge/YouTube-%40paradoxailab-ff0000?logo=youtube&logoColor=white)](https://www.youtube.com/@paradoxailab)
 [![Pre-registered](https://img.shields.io/badge/evaluation-pre--registered-7048e8)](atlas/m100/PREREG.md)
 
-**ParadoxAI Lab** · [paradoxailab.com](https://paradoxailab.com) · info@paradoxailab.com · Authors: Aditya Kumar, Anupam Singh
+**ParadoxAI Lab** · [paradoxailab.com](https://paradoxailab.com) · info@paradoxailab.com · Authors: [Aditya Kumar](https://www.linkedin.com/in/aditya-kumar16/), [Anupam Singh](https://www.linkedin.com/in/anupam16singh/)
 
 **Follow ParadoxAI Lab:** [Website](https://paradoxailab.com) · [AtlasWeb](https://atlaswebapp.paradoxailab.com) · [Substack](https://paradoxailab.substack.com) · [YouTube](https://www.youtube.com/@paradoxailab) · [Hugging Face](https://huggingface.co/PARADOXAIlabs) · [GitHub](https://github.com/paradoxailab) · [info@paradoxailab.com](mailto:info@paradoxailab.com)
 

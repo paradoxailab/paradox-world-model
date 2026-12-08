@@ -117,3 +117,14 @@ won against every opponent above. Never "best in the world".
    repeated later.
 4. **Atlas-WX Stage 2 on 2026** is not implemented in this scorer; unless its 2026 forecasts are made before the
    scoring run it is listed as "not tested" (and prediction H-7 as not tested).
+
+## Addendum 2 (8 Dec 2026, 16:20 IST; v2 trained, its 2026 scoring run in progress, no 2026 result seen)
+
+1. **Training (step 4) done** on Colab (NVIDIA L4; no A100 available): 40,000 steps, best mean validation error
+   0.18904 at step 40,000 (`earth10mH_best.pt`); log `earth10mH.log`. The 2026 data guard passed and the single
+   scoring run started at 10:42 UTC.
+2. **How H-8 is scored.** H-8 needs v1's own 2026 LOSS cells, which the v2 run does not produce (there v1 is only an
+   opponent). After the v2 run ends, the frozen v1 checkpoint (SHA-256 above) is scored once on 2026 with the same
+   scorer, data, opponents and guard (`score_earth.py --ckpt earth10m_best.pt --year 2026 --extend`, no guidance,
+   output `score_2026_v1`). H-8 counts LOSS cells over the (element, variable, region, lead, opponent) cells present in
+   both runs, excluding the cells in which v1 or v2 is itself the opponent. Nothing in v2 depends on this run.

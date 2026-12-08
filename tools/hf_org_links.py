@@ -15,7 +15,8 @@ LINKS = f"""{A}
 **160 WIN, 16 TIE, 24 LOSS**. Its predecessor [Atlas-Earth-10M](https://huggingface.co/PARADOXAIlabs/atlas-earth-10m)
 reads no forecast. Every model, losses included:
 [MODELS_ALL.md](https://github.com/paradoxailab/paradox-world-model/blob/main/MODELS_ALL.md).
-{B}"""
+
+{open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "follow_table.md")).read()}{B}"""
 
 
 def main(a):

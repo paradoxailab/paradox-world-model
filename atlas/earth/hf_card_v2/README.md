@@ -18,6 +18,8 @@ tags:
 **ParadoxAI Lab** · [paradoxailab.com](https://paradoxailab.com) · Aditya Kumar, Anupam Singh ·
 code and rules: [github.com/paradoxailab/paradox-world-model](https://github.com/paradoxailab/paradox-world-model) (`atlas/earth/`)
 
+**Follow ParadoxAI Lab:** [Website](https://paradoxailab.com) · [AtlasWeb](https://atlaswebapp.paradoxailab.com) · [Substack](https://paradoxailab.substack.com) · [YouTube](https://www.youtube.com/@paradoxailab) · [GitHub](https://github.com/paradoxailab/paradox-world-model) · [All models](https://huggingface.co/PARADOXAIlabs) · info@paradoxailab.com
+
 **Atlas-Earth-10M-H is [Atlas-Earth-10M](https://huggingface.co/PARADOXAIlabs/atlas-earth-10m) (v1) plus guidance:
 it also reads issued IFS, GFS and AIFS forecasts at weather stations, GFS-Wave at buoys and GFS radiation and soil at
 USCRN sites.** Guidance enters through a zero-initialised rank-32 layer (52,512 parameters), so at step 0 it is exactly
@@ -106,3 +108,7 @@ windows from 2024-02-01), validation 2025-09-01 → 2025-12-31, test 2026-01-01 
 
 Citation: ParadoxAI Lab (Aditya Kumar, Anupam Singh), *Atlas-Earth-10M-H: a pre-registered test of a compact hybrid
 model of the Earth elements*, 2026.
+
+---
+
+**Follow ParadoxAI Lab:** [Website](https://paradoxailab.com) · [AtlasWeb](https://atlaswebapp.paradoxailab.com) · [Substack](https://paradoxailab.substack.com) · [YouTube](https://www.youtube.com/@paradoxailab) · [GitHub](https://github.com/paradoxailab/paradox-world-model) · [All models](https://huggingface.co/PARADOXAIlabs) · info@paradoxailab.com

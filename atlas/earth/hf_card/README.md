@@ -17,6 +17,8 @@ tags:
 **ParadoxAI Lab** · [paradoxailab.com](https://paradoxailab.com) · Aditya Kumar, Anupam Singh ·
 code and rules: [github.com/paradoxailab/paradox-world-model](https://github.com/paradoxailab/paradox-world-model) (`atlas/earth/`)
 
+**Follow ParadoxAI Lab:** [Website](https://paradoxailab.com) · [AtlasWeb](https://atlaswebapp.paradoxailab.com) · [Substack](https://paradoxailab.substack.com) · [YouTube](https://www.youtube.com/@paradoxailab) · [GitHub](https://github.com/paradoxailab/paradox-world-model) · [All models](https://huggingface.co/PARADOXAIlabs) · info@paradoxailab.com
+
 **One 9,889,808-parameter model, trained from scratch, forecasting seven Earth elements at observing sites: weather,
 air quality, ocean waves and sea temperature, sea level, sunlight and soil, rivers, and seven slow climate indices.**
 It reads no NWP or other forecast as input. Every rule — data, splits, model size, opponents, statistics and ten
@@ -105,3 +107,7 @@ indices — public release `earth-data-v1` on GitHub, SHA-256 checked.
 
 Citation: ParadoxAI Lab (Aditya Kumar, Anupam Singh), *Atlas-Earth-10M: a pre-registered test of one compact model
 of the Earth elements*, 2026.
+
+---
+
+**Follow ParadoxAI Lab:** [Website](https://paradoxailab.com) · [AtlasWeb](https://atlaswebapp.paradoxailab.com) · [Substack](https://paradoxailab.substack.com) · [YouTube](https://www.youtube.com/@paradoxailab) · [GitHub](https://github.com/paradoxailab/paradox-world-model) · [All models](https://huggingface.co/PARADOXAIlabs) · info@paradoxailab.com

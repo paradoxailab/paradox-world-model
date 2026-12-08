@@ -92,3 +92,7 @@ It does not hold for any weather family (Atlas-WX Stage 2, FGN2, FourCastNet v2 
 bias-corrected NWP), for sea level (STOFS untested), rivers (NWM untested), waves or sunlight (losses), or the slow
 indices. These are statements about the systems listed above on these sites in 2025, not about any other system; no
 "best in the world" claim is made.
+
+---
+
+**Follow ParadoxAI Lab:** [Website](https://paradoxailab.com) · [AtlasWeb](https://atlaswebapp.paradoxailab.com) · [Substack](https://paradoxailab.substack.com) · [YouTube](https://www.youtube.com/@paradoxailab) · [Hugging Face](https://huggingface.co/PARADOXAIlabs) · [GitHub](https://github.com/paradoxailab) · [info@paradoxailab.com](mailto:info@paradoxailab.com)

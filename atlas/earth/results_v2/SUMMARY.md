@@ -72,3 +72,7 @@ Model and GloFAS (rivers); the slow climate indices (11 months is too short for 
 
 `results.json` and `RESULTS.md` (every comparison), `results_v1_2026.json` and `RESULTS_v1_2026.md` (frozen v1, 2026), `score_2026.log`, `train_earth10mH.log`, `PREDICTIONS.md`,
 `figs/`. Figures: `python3 atlas/earth/figs_v2.py`.
+
+---
+
+**Follow ParadoxAI Lab:** [Website](https://paradoxailab.com) · [AtlasWeb](https://atlaswebapp.paradoxailab.com) · [Substack](https://paradoxailab.substack.com) · [YouTube](https://www.youtube.com/@paradoxailab) · [Hugging Face](https://huggingface.co/PARADOXAIlabs) · [GitHub](https://github.com/paradoxailab) · [info@paradoxailab.com](mailto:info@paradoxailab.com)

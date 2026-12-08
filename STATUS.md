@@ -62,3 +62,7 @@ Done 8 Dec 2026: Atlas-Earth-10M-H trained, scored once on 2026 and published on
 | FourCastNet v2 and Aurora 2025 runs (Colab) | Lab |
 | AtlasWeb integration of the India forecasts (preview first, deploy only on approval) | Lab |
 | Live-test scoring script for the 90-day Atlas-WX test | Lab, before scoring |
+
+---
+
+**Follow ParadoxAI Lab:** [Website](https://paradoxailab.com) · [AtlasWeb](https://atlaswebapp.paradoxailab.com) · [Substack](https://paradoxailab.substack.com) · [YouTube](https://www.youtube.com/@paradoxailab) · [Hugging Face](https://huggingface.co/PARADOXAIlabs) · [GitHub](https://github.com/paradoxailab) · [info@paradoxailab.com](mailto:info@paradoxailab.com)

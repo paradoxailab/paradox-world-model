@@ -7,9 +7,13 @@
 [![Atlas-100M](https://img.shields.io/badge/Atlas--100M-weather%20100%2F100-2f9e44)](https://huggingface.co/PARADOXAIlabs/atlas-100m)
 [![Papers](https://img.shields.io/badge/papers-Zenodo-1864ab)](https://zenodo.org/records/24370660)
 [![Try Atlas](https://img.shields.io/badge/try-Atlas%20live-111111)](https://atlaswebapp.paradoxailab.com)
+[![Substack](https://img.shields.io/badge/Substack-ParadoxAI%20Lab-ff6719?logo=substack&logoColor=white)](https://paradoxailab.substack.com)
+[![YouTube](https://img.shields.io/badge/YouTube-%40paradoxailab-ff0000?logo=youtube&logoColor=white)](https://www.youtube.com/@paradoxailab)
 [![Pre-registered](https://img.shields.io/badge/evaluation-pre--registered-7048e8)](atlas/m100/PREREG.md)
 
 **ParadoxAI Lab** · [paradoxailab.com](https://paradoxailab.com) · info@paradoxailab.com · Authors: Aditya Kumar, Anupam Singh
+
+**Follow ParadoxAI Lab:** [Website](https://paradoxailab.com) · [AtlasWeb](https://atlaswebapp.paradoxailab.com) · [Substack](https://paradoxailab.substack.com) · [YouTube](https://www.youtube.com/@paradoxailab) · [Hugging Face](https://huggingface.co/PARADOXAIlabs) · [GitHub](https://github.com/paradoxailab) · [info@paradoxailab.com](mailto:info@paradoxailab.com)
 
 Compact physical world models for station weather, air quality, traffic and rainfall, trained from scratch on public
 data and scored against the strongest public forecasting models on identical windows with paired significance tests.

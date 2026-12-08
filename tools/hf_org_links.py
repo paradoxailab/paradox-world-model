@@ -1,0 +1,46 @@
+"""Add or refresh the ParadoxAI Lab links block on the Hugging Face organization page (Space PARADOXAIlabs/README).
+
+Keeps everything already on the page; only the text between the two markers is written (appended once if absent).
+Token from the HF_TOKEN environment variable, never printed.  python tools/hf_org_links.py [--dry-run]
+"""
+import argparse, os, sys, tempfile
+
+ORG, SPACE = "PARADOXAIlabs", "PARADOXAIlabs/README"
+A, B = "<!-- paradoxailab-links:start -->", "<!-- paradoxailab-links:end -->"
+LINKS = f"""{A}
+**ParadoxAI Lab** — compact, pre-registered world models (weather, air quality, ocean, rivers, traffic), from India.
+
+[Website](https://paradoxailab.com) · [AtlasWeb](https://atlaswebapp.paradoxailab.com) ·
+[Substack](https://paradoxailab.substack.com) · [YouTube](https://www.youtube.com/@paradoxailab) ·
+[GitHub](https://github.com/paradoxailab/paradox-world-model) · info@paradoxailab.com
+
+Flagship: [Atlas-Earth-10M-H](https://huggingface.co/PARADOXAIlabs/atlas-earth-10m-h) (2026 test: 160 WIN, 16 TIE, 24 LOSS)
+· [Atlas-Earth-10M](https://huggingface.co/PARADOXAIlabs/atlas-earth-10m) · [Atlas-WX](https://huggingface.co/PARADOXAIlabs/atlas-wx)
+· [Atlas-100M](https://huggingface.co/PARADOXAIlabs/atlas-100m). Every result, losses included:
+[MODELS_ALL.md](https://github.com/paradoxailab/paradox-world-model/blob/main/MODELS_ALL.md).
+{B}"""
+
+
+def main(a):
+    from huggingface_hub import HfApi, hf_hub_download
+    api = HfApi(token=os.environ.get("HF_TOKEN"))
+    try:
+        cur = open(hf_hub_download(SPACE, "README.md", repo_type="space", token=os.environ.get("HF_TOKEN"))).read()
+    except Exception as e:                                   # no org card yet
+        print("no existing org card:", type(e).__name__)
+        cur = "---\ntitle: README\nemoji: 🌍\ncolorFrom: gray\ncolorTo: blue\nsdk: static\npinned: false\n---\n\n"
+    new = cur[:cur.index(A)] + LINKS + cur[cur.index(B) + len(B):] if A in cur and B in cur else cur.rstrip("\n") + "\n\n" + LINKS + "\n"
+    print(new)
+    if a.dry_run or new == cur:
+        print("no change" if new == cur else "DRY RUN"); return
+    if not os.environ.get("HF_TOKEN"):
+        sys.exit("HF_TOKEN is not set")
+    api.create_repo(SPACE, repo_type="space", space_sdk="static", exist_ok=True)
+    p = os.path.join(tempfile.mkdtemp(), "README.md"); open(p, "w").write(new)
+    api.upload_file(path_or_fileobj=p, path_in_repo="README.md", repo_id=SPACE, repo_type="space",
+                    commit_message="Org card: ParadoxAI Lab links (website, AtlasWeb, Substack, YouTube, GitHub)")
+    print(f"UPDATED https://huggingface.co/{ORG}")
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(); ap.add_argument("--dry-run", action="store_true"); main(ap.parse_args())

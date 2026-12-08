@@ -95,4 +95,4 @@ indices. These are statements about the systems listed above on these sites in 2
 
 ---
 
-**Follow ParadoxAI Lab:** [Website](https://paradoxailab.com) · [AtlasWeb](https://atlaswebapp.paradoxailab.com) · [Substack](https://paradoxailab.substack.com) · [YouTube](https://www.youtube.com/@paradoxailab) · [Hugging Face](https://huggingface.co/PARADOXAIlabs) · [GitHub](https://github.com/paradoxailab) · [info@paradoxailab.com](mailto:info@paradoxailab.com)
+**Follow ParadoxAI Lab:** [Website](https://paradoxailab.com) · [AtlasWeb](https://atlaswebapp.paradoxailab.com) · [Substack](https://paradoxailab.substack.com) · [YouTube](https://www.youtube.com/@paradoxailab) · [Instagram](https://www.instagram.com/paradoxailab/) · [X](https://x.com/paradoxailab) · [LinkedIn](https://www.linkedin.com/company/paradoxai-lab/) · [Hugging Face](https://huggingface.co/PARADOXAIlabs) · [GitHub](https://github.com/paradoxailab) · [info@paradoxailab.com](mailto:info@paradoxailab.com)

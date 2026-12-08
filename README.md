@@ -13,7 +13,7 @@
 
 **ParadoxAI Lab** · [paradoxailab.com](https://paradoxailab.com) · info@paradoxailab.com · Authors: [Aditya Kumar](https://www.linkedin.com/in/aditya-kumar16/), [Anupam Singh](https://www.linkedin.com/in/anupam16singh/)
 
-**Follow ParadoxAI Lab:** [Website](https://paradoxailab.com) · [AtlasWeb](https://atlaswebapp.paradoxailab.com) · [Substack](https://paradoxailab.substack.com) · [YouTube](https://www.youtube.com/@paradoxailab) · [Hugging Face](https://huggingface.co/PARADOXAIlabs) · [GitHub](https://github.com/paradoxailab) · [info@paradoxailab.com](mailto:info@paradoxailab.com)
+**Follow ParadoxAI Lab:** [Website](https://paradoxailab.com) · [AtlasWeb](https://atlaswebapp.paradoxailab.com) · [Substack](https://paradoxailab.substack.com) · [YouTube](https://www.youtube.com/@paradoxailab) · [Instagram](https://www.instagram.com/paradoxailab/) · [X](https://x.com/paradoxailab) · [LinkedIn](https://www.linkedin.com/company/paradoxai-lab/) · [Hugging Face](https://huggingface.co/PARADOXAIlabs) · [GitHub](https://github.com/paradoxailab) · [info@paradoxailab.com](mailto:info@paradoxailab.com)
 
 Compact physical world models for station weather, air quality, traffic and rainfall, trained from scratch on public
 data and scored against the strongest public forecasting models on identical windows with paired significance tests.
@@ -332,8 +332,10 @@ Earlier Atlas results (India air quality with real ECMWF forecasts, threshold fu
 | X | [@paradoxailab](https://x.com/paradoxailab) |
 | LinkedIn | [ParadoxAI Lab](https://www.linkedin.com/company/paradoxai-lab/) |
 | YouTube | [@paradoxailab](https://www.youtube.com/@paradoxailab) |
+| Substack | [paradoxailab.substack.com](https://paradoxailab.substack.com) |
 | Instagram | [@paradoxailab](https://www.instagram.com/paradoxailab/) |
 | Email | info@paradoxailab.com |
+| Co-founders | [Aditya Kumar](https://www.linkedin.com/in/aditya-kumar16/) · [Anupam Singh](https://www.linkedin.com/in/anupam16singh/) (LinkedIn) |
 
 Found a number here you cannot reproduce? [Open an issue](https://github.com/paradoxailab/paradox-world-model/issues)
 — that is what the frozen windows, the scorers and the raw outputs are in this repository for.

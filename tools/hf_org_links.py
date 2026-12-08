@@ -27,9 +27,19 @@ def main(a):
         print("no existing org card:", type(e).__name__)
         cur = "---\ntitle: README\nemoji: 🌍\ncolorFrom: gray\ncolorTo: blue\nsdk: static\npinned: false\n---\n\n"
     import re
+    orig = cur
     extra = (" · 💼 [LinkedIn — Anupam Singh](https://www.linkedin.com/in/anupam16singh/)"
-             " · 📰 [Substack](https://paradoxailab.substack.com) · ▶️ [YouTube](https://www.youtube.com/@paradoxailab)")
-    if not re.search(r"\[LinkedIn[^\]]*Anupam Singh\]", cur):
+             " · 📰 [Substack](https://paradoxailab.substack.com) · ▶️ [YouTube](https://www.youtube.com/@paradoxailab)"
+             " · 𝕏 [X](https://x.com/paradoxailab) · 🏢 [LinkedIn — ParadoxAI Lab](https://www.linkedin.com/company/paradoxai-lab/)"
+             " · 📷 [Instagram](https://www.instagram.com/paradoxailab/)")
+    if "x.com/paradoxailab" in cur and "paradoxailab.substack.com" in cur.split(A)[0]:
+        extra = ""
+    elif re.search(r"\[LinkedIn[^\]]*Anupam Singh\]", cur):                      # first pass done: add the rest
+        extra = extra.split(" · ▶️ [YouTube](https://www.youtube.com/@paradoxailab)")[1]
+        m = re.search(r"\[YouTube\]\(https://www.youtube.com/@paradoxailab\)", cur)
+        cur = cur[:m.end()] + extra + cur[m.end():] if m else cur
+        extra = ""
+    if extra and not re.search(r"\[LinkedIn[^\]]*Anupam Singh\]", cur):
         m = re.search(r"\[LinkedIn[^\]]*Aditya Kumar\]\([^)]+\)", cur)
         if m:
             cur_links = cur[:m.end()] + extra + cur[m.end():]
@@ -41,8 +51,8 @@ def main(a):
     base = cur_links
     new = base[:base.index(A)] + LINKS + base[base.index(B) + len(B):] if A in base and B in base else base.rstrip("\n") + "\n\n" + LINKS + "\n"
     print(new[-2500:])
-    if a.dry_run or new == cur:
-        print("no change" if new == cur else "DRY RUN"); return
+    if a.dry_run or new == orig:
+        print("no change" if new == orig else "DRY RUN"); return
     if not os.environ.get("HF_TOKEN"):
         sys.exit("HF_TOKEN is not set")
     api.create_repo(SPACE, repo_type="space", space_sdk="static", exist_ok=True)

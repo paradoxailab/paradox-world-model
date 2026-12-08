@@ -46,8 +46,11 @@
 | Ocean | wave height (m) | ECMWF WAM bc | 0.154 | **0.142** | **LOSS** |
 
 Bias-corrected AIFS is still the strongest temperature and dew-point forecaster tested, and every NWP system is far
-better at sea-level pressure. India weather is v2's weak point: it regressed against v1 there, and why is not yet
-known.
+better at sea-level pressure. India weather is v2's weak point: it regressed against v1 there. A post-hoc diagnostic
+([diag_india/DIAG_INDIA.md](diag_india/DIAG_INDIA.md); changes no result) finds the cause in the guidance, mostly
+AIFS. v2 learned a fixed correction for AIFS's cold afternoon bias in India over 2024–25. In 2026 that bias went away,
+much of it after AIFS Single v2 became operational on 12 May 2026, and v2 overshot. With AIFS guidance switched off,
+v2's India T error falls from 1.286 to 1.206 °C (v1: 1.176).
 
 ![v2 vs v1](figs/v2_vs_v1_2026.png)
 

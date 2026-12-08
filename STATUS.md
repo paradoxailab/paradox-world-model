@@ -38,7 +38,7 @@ All 68 models: [`MODELS_ALL.md`](MODELS_ALL.md).
 - **Predictions:** 4 held (H-5 waves, H-6 sunlight, H-8 fewer losses than v1, H-9 India PM2.5), 4 failed (H-1 India T
   vs v1, H-2, H-3, H-4), 1 not tested (H-7). Brier 0.261.
 - **Still loses:** temperature to bias-corrected AIFS, sea-level pressure to every NWP system, wind direction to raw
-  NWP, India weather (also worse than v1 there), wave height to bias-corrected ECMWF WAM.
+  NWP, India weather (also worse than v1 there; post-hoc cause: AIFS bias shift in 2026, [`DIAG_INDIA.md`](atlas/earth/results_v2/diag_india/DIAG_INDIA.md)), wave height to bias-corrected ECMWF WAM.
 
 ![Atlas-Earth-10M-H 2026 results](atlas/earth/results_v2/figs/earth_2026_by_element.png)
 
@@ -56,7 +56,7 @@ Done 8 Dec 2026: Atlas-Earth-10M-H trained, scored once on 2026 and published on
 
 | Item | Who |
 |---|---|
-| Find why v2 regressed on India weather | Lab |
+| v3 design: bias-adaptive / version-aware NWP guidance (from the India diagnostic), pre-registered, tested on data after 2026 | Lab |
 | FGN2 (WeatherNext 2) data request form | Lab owner |
 | GitHub releases `atlas-wx-test2025`, `atlas-wx-stage1` from `releases/*.md` | Lab owner |
 | FourCastNet v2 and Aurora 2025 runs (Colab) | Lab |

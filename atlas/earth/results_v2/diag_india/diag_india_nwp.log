@@ -1,0 +1,103 @@
+18:46:38 weather: 8791 sites x 105192 h x 5 vars; present 0.676; split {'train': (0, 87648), 'val': (87648, 105192), 'test': (105192, 105192)}
+18:46:50 weather: + 8016 steps of 2026 (8791/8791 sites matched); steps 105192 -> 113208; test (105192, 113208)
+18:47:50 guidance weather ifs: 999 days with a run
+18:48:56 guidance weather gfs: 1034 days with a run
+18:49:34 guidance weather aifs: 991 days with a run
+18:49:34 guidance weather: 999 of 1034 days, site-days present 0.966
+/content/pwm/atlas/earth/diag_india_nwp.py:74: RuntimeWarning: Mean of empty slice
+  acc[vn] = dict(bias=float(np.nanmean(e)), mae=float(np.nanmean(np.abs(e))),
+/content/pwm/atlas/earth/diag_india_nwp.py:75: RuntimeWarning: Mean of empty slice
+  bias_06_12utc=float(np.nanmean(ep)), n=int(np.isfinite(e).sum()))
+18:49:34 2024-02 done
+18:49:34 2024-03 done
+18:49:35 2024-04 done
+18:49:35 2024-05 done
+18:49:35 2024-06 done
+18:49:35 2024-07 done
+18:49:35 2024-08 done
+18:49:36 2024-09 done
+18:49:36 2024-10 done
+18:49:36 2024-11 done
+18:49:36 2024-12 done
+18:49:36 2025-01 done
+18:49:37 2025-02 done
+18:49:37 2025-03 done
+18:49:37 2025-04 done
+18:49:37 2025-05 done
+18:49:37 2025-06 done
+18:49:38 2025-07 done
+18:49:38 2025-08 done
+18:49:38 2025-09 done
+18:49:38 2025-10 done
+18:49:38 2025-11 done
+18:49:39 2025-12 done
+18:49:39 2026-01 done
+18:49:39 2026-02 done
+18:49:39 2026-03 done
+18:49:40 2026-04 done
+18:49:40 2026-05 done
+18:49:40 2026-06 done
+18:49:40 2026-07 done
+18:49:40 2026-08 done
+18:49:41 2026-09 done
+18:49:41 2026-10 done
+18:49:41 2026-11 done
+18:49:44   weather: start 1/333 (sites 3181-3292)
+18:49:47   weather: start 51/333 (sites 3181-3292)
+18:49:50   weather: start 101/333 (sites 3181-3292)
+18:49:53   weather: start 151/333 (sites 3181-3292)
+18:49:56   weather: start 201/333 (sites 3181-3292)
+18:49:58   weather: start 251/333 (sites 3181-3292)
+18:50:01   weather: start 301/333 (sites 3181-3292)
+18:50:03 all guidance {'T': 1.2856254577636719, 'Td': 1.4173355102539062, 'SLP': 1.9549617767333984, 'T bias': 0.6935716867446899}
+18:50:03   weather: start 1/333 (sites 3181-3292)
+18:50:07   weather: start 51/333 (sites 3181-3292)
+18:50:10   weather: start 101/333 (sites 3181-3292)
+18:50:13   weather: start 151/333 (sites 3181-3292)
+18:50:16   weather: start 201/333 (sites 3181-3292)
+18:50:19   weather: start 251/333 (sites 3181-3292)
+18:50:22   weather: start 301/333 (sites 3181-3292)
+18:50:23 without ifs {'T': 1.336057186126709, 'Td': 1.659762978553772, 'SLP': 1.940451741218567, 'T bias': -0.4669298529624939}
+18:50:23   weather: start 1/333 (sites 3181-3292)
+18:50:26   weather: start 51/333 (sites 3181-3292)
+18:50:29   weather: start 101/333 (sites 3181-3292)
+18:50:32   weather: start 151/333 (sites 3181-3292)
+18:50:35   weather: start 201/333 (sites 3181-3292)
+18:50:38   weather: start 251/333 (sites 3181-3292)
+18:50:41   weather: start 301/333 (sites 3181-3292)
+18:50:43 without gfs {'T': 1.2887511253356934, 'Td': 1.4623668193817139, 'SLP': 2.2451016902923584, 'T bias': -0.2705604135990143}
+18:50:43   weather: start 1/333 (sites 3181-3292)
+18:50:46   weather: start 51/333 (sites 3181-3292)
+18:50:49   weather: start 101/333 (sites 3181-3292)
+18:50:52   weather: start 151/333 (sites 3181-3292)
+18:50:55   weather: start 201/333 (sites 3181-3292)
+18:50:58   weather: start 251/333 (sites 3181-3292)
+18:51:01   weather: start 301/333 (sites 3181-3292)
+18:51:03 without aifs {'T': 1.2064601182937622, 'Td': 1.2483464479446411, 'SLP': 1.808518648147583, 'T bias': -0.1729758232831955}
+{
+ "all guidance": {
+  "T": 1.2856254577636719,
+  "Td": 1.4173355102539062,
+  "SLP": 1.9549617767333984,
+  "T bias": 0.6935716867446899
+ },
+ "without ifs": {
+  "T": 1.336057186126709,
+  "Td": 1.659762978553772,
+  "SLP": 1.940451741218567,
+  "T bias": -0.4669298529624939
+ },
+ "without gfs": {
+  "T": 1.2887511253356934,
+  "Td": 1.4623668193817139,
+  "SLP": 2.2451016902923584,
+  "T bias": -0.2705604135990143
+ },
+ "without aifs": {
+  "T": 1.2064601182937622,
+  "Td": 1.2483464479446411,
+  "SLP": 1.808518648147583,
+  "T bias": -0.1729758232831955
+ }
+}
+18:51:03 done: /content/drive/MyDrive/PWM-EARTH/runs/diag_india

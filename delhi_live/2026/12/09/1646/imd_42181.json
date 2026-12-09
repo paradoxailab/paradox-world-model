@@ -1,0 +1,62 @@
+{
+ "station": "42181",
+ "name": "New Delhi-Palam",
+ "url": "https://city.imd.gov.in/citywx/citywxnew.php?id=42181",
+ "sha256": "22e71309377b8eb3a0747ee87a7cadd89b5929cab0faf90f9ca54d0a895829fe",
+ "dated": "Dec 09, 2026",
+ "forecast": [
+  {
+   "date": "09-Dec",
+   "tmin": 9.0,
+   "tmax": 23.0,
+   "weather": "Partly cloudy sky"
+  },
+  {
+   "date": "10-Dec",
+   "tmin": 11.0,
+   "tmax": 23.0,
+   "weather": "Shallow Fog"
+  },
+  {
+   "date": "11-Dec",
+   "tmin": 11.0,
+   "tmax": 23.0,
+   "weather": "Generally cloudy sky with Light Rain or Drizzle"
+  },
+  {
+   "date": "12-Dec",
+   "tmin": 11.0,
+   "tmax": 21.0,
+   "weather": "Moderate Fog"
+  },
+  {
+   "date": "13-Dec",
+   "tmin": 8.0,
+   "tmax": 21.0,
+   "weather": "Moderate Fog"
+  },
+  {
+   "date": "14-Dec",
+   "tmin": 8.0,
+   "tmax": 21.0,
+   "weather": "Moderate Fog"
+  },
+  {
+   "date": "15-Dec",
+   "tmin": 8.0,
+   "tmax": 21.0,
+   "weather": "Moderate Fog"
+  }
+ ],
+ "observed": {
+  "max_temp": "22.7",
+  "max_recorded_on": "09/12/26",
+  "min_temp": "10.2",
+  "min_recorded_on": "09/12/26",
+  "rain_24h": "NIL",
+  "rh_0830": "76",
+  "rh_1730": "58"
+ },
+ "parsed_ok": true,
+ "text": "Weather Report\nLocal Weather Report and Forecast For:\nNew Delhi-Palam\nDated :Dec 09, 2026\nPast 24 Hours Weather Data |\nMaximum Temp( o C) (Recorded. on 09/12/26)\n|\n22.7\n|\nDeparture from Normal( o C)\n|\n-2.1\n|\nMinimum Temp ( o C) (Recorded. on 09/12/26)\n|\n10.2\n|\nDeparture from Normal( o C)\n|\n-0.3\n|\n24 Hours Rainfall (mm) (Recorded from 0830 hrs IST\nof yesterday to 0830 hrs IST of today)\n|\nNIL\n|\nR.H. at 0830 hrs (%)\n|\n76\n|\nR.H. at 1730 hrs (%) (Recorded. on 09/12/26)\n|\n58\n|\nTodays Sunset (IST)\n|\n17:25\n|\nTommorows Sunrise (IST)\n|\n07:02\n|\nMoonset (IST)\n|\n17:28\n|\nMoonrise (IST)\n|\n07:20\n|\n|\n7 Day's Forecast |\nDate |\nMin Temp |\nMax Temp |\nWeather |\n09-Dec |\n9.0 |\n23.0 |\n|\nPartly cloudy sky |\n10-Dec |\n11.0 |\n23.0 |\n|\nShallow Fog |\n11-Dec |\n11.0 |\n23.0 |\n|\nGenerally cloudy sky with Light Rain or Drizzle |\n12-Dec |\n11.0 |\n21.0 |\n|\nModerate Fog |\n13-Dec |\n8.0 |\n21.0 |\n|\nModerate Fog |\n14-Dec |\n8.0 |\n21.0 |\n|\nModerate Fog |\n15-Dec |\n8.0 |\n21.0 |\n|\nModerate Fog |\n|\nClimatological & Extreme Weather Information"
+}

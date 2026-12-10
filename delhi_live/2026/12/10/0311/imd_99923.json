@@ -1,0 +1,56 @@
+{
+ "station": "99923",
+ "name": "New Delhi-Lodi Road",
+ "url": "https://city.imd.gov.in/citywx/citywxnew.php?id=99923",
+ "sha256": "20c62a2c56a78df8955ba195725427ce658e4af66dbb743d1508c83d6ff859dd",
+ "dated": "Dec 10, 2026",
+ "forecast": [
+  {
+   "date": "10-Dec",
+   "tmin": 11.0,
+   "tmax": 25.0,
+   "weather": "Shallow Fog"
+  },
+  {
+   "date": "11-Dec",
+   "tmin": 11.0,
+   "tmax": 25.0,
+   "weather": "Generally cloudy sky with Light Rain or Drizzle"
+  },
+  {
+   "date": "12-Dec",
+   "tmin": 11.0,
+   "tmax": 22.0,
+   "weather": "Moderate Fog"
+  },
+  {
+   "date": "13-Dec",
+   "tmin": 8.0,
+   "tmax": 22.0,
+   "weather": "Moderate Fog"
+  },
+  {
+   "date": "14-Dec",
+   "tmin": 8.0,
+   "tmax": 22.0,
+   "weather": "Moderate Fog"
+  },
+  {
+   "date": "15-Dec",
+   "tmin": 8.0,
+   "tmax": 22.0,
+   "weather": "Moderate Fog"
+  }
+ ],
+ "observed": {
+  "max_temp": "NA",
+  "max_recorded_on": "10/12/26",
+  "min_temp": "NA",
+  "min_recorded_on": "10/12/26",
+  "rain_24h": "NA",
+  "rh_0830": "NA",
+  "rh_1730": "NA"
+ },
+ "parsed_ok": true,
+ "text": "Weather Report\nLocal Weather Report and Forecast For:\nNew Delhi-Lodi Road\nDated :Dec 10, 2026\nPast 24 Hours Weather Data |\nMaximum Temp( o C) (Recorded. on 10/12/26)\n|\nNA\n|\nDeparture from Normal( o C)\n|\nNA\n|\nMinimum Temp ( o C) (Recorded. on 10/12/26)\n|\nNA\n|\nDeparture from Normal( o C)\n|\nNA\n|\n24 Hours Rainfall (mm) (Recorded from 0830 hrs IST\nof yesterday to 0830 hrs IST of today)\n|\nNA\n|\nR.H. at 0830 hrs (%)\n|\nNA\n|\nR.H. at 1730 hrs (%) (Recorded. on 10/12/26)\n|\nNA\n|\nTodays Sunset (IST)\n|\n17:25\n|\nTommorows Sunrise (IST)\n|\n07:03\n|\nMoonset (IST)\n|\n18:21\n|\nMoonrise (IST)\n|\n08:11\n|\n|\n7 Day's Forecast |\nDate |\nMin Temp |\nMax Temp |\nWeather |\n10-Dec |\n11.0 |\n25.0 |\n|\nShallow Fog |\n11-Dec |\n11.0 |\n25.0 |\n|\nGenerally cloudy sky with Light Rain or Drizzle |\n12-Dec |\n11.0 |\n22.0 |\n|\nModerate Fog |\n13-Dec |\n8.0 |\n22.0 |\n|\nModerate Fog |\n14-Dec |\n8.0 |\n22.0 |\n|\nModerate Fog |\n15-Dec |\n8.0 |\n22.0 |\n|\nModerate Fog |\n|\nClimatological & Extreme Weather Information"
+}

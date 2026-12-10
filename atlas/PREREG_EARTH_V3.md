@@ -123,3 +123,27 @@ tested" only for a family won against every opponent above. Never "best in the w
 5. **The test-period scorer** (2026-12-01 → 2027-02-28: v3, Control C, frozen v1 and v2, IFS, GFS, AIFS) is not
    written yet. It will be committed and checked on synthetic data, in a dated addendum, before the test-period
    observations are fetched (step 4) and before the scoring run (step 5).
+
+## Addendum 2 (10 Dec 2026, 23:59 IST; before any test-period observation is fetched for scoring, and before training has finished)
+
+1. **Test-period scorer (addendum 1 item 5), committed and checked on synthetic data:**
+   - `atlas/earth/score_earth_v3.py` scores weather only. Every system is compared on the same site-hours: v3,
+     Control C, v2 (reading its raw guidance, as in its own test), v1, IFS, GFS, AIFS, persistence and climatology,
+     each raw and bias-corrected. Families are India / rest of world, day 1. Statistics and verdicts reuse
+     `score_earth.py` unchanged.
+   - `--primary v2` produces the frozen-v2 run that A-10 needs.
+   - `selftest_score_v3.py` passes with both primaries.
+2. **Test-period data:**
+   - `atlas/earth/fetch_wx_v3.py` fetches GHCNh for 2026-12-01 → 2027-02-28 for the 8,791 stations, with QC as in
+     `fetch_ghcnh_all.py`.
+   - Workflow `earth-v3-data.yml` has two jobs:
+     - `nwp`: guidance runs for 2026-12, 2027-01 and 2027-02, fetched as each month ends, into release
+       `earth-guidance-v3`.
+     - `obs`: the observations, into release `earth-data-v3`. It refuses to run before 2027-03-01.
+3. **Scoring run:** `colab_score_v3.sh` refuses to score until three conditions hold: training has finished, the v1
+   SHA-256 matches, and the test-period weather file shows at least half the stations reporting on or after
+   2027-02-28. It then scores once with v3 as primary and once with v2 as primary, and prints the SHA-256 of every
+   checkpoint it scores.
+4. **Training status:** the first Colab run of v3 stopped near step 26,000, when the runtime ended (no error; best
+   step so far 6,000). It resumes from `earth10mA_last.pt`. Control C has not started. The training scripts now
+   retry release downloads after a connection reset. Nothing else changed.

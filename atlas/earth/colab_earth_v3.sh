@@ -13,15 +13,20 @@ V1_SHA=4eab8ad2ea8d444fbe5ceb8ac34e03021c0de4ee6c4edb18d32145fb9161839b      # e
 mkdir -p "$EARTH_DATA" "$EARTH_GUIDE" "$EARTH_V2" "$ATLAS_OUT"
 nvidia-smi --query-gpu=name,memory.total --format=csv || true
 python3 - <<'EOF'
-import hashlib, json, os, urllib.request
+import hashlib, json, os, time, urllib.request
 for tag, dest in (("earth-data-v1", os.environ["EARTH_DATA"]), ("earth-opponents-v1", os.environ["EARTH_GUIDE"]),
                   ("earth-guidance-v2", os.environ["EARTH_GUIDE"]), ("earth-data-v2", os.environ["EARTH_V2"])):
     rel = json.load(urllib.request.urlopen(f"https://api.github.com/repos/paradoxailab/paradox-world-model/releases/tags/{tag}"))
     for a in rel["assets"]:
         f = os.path.join(dest, a["name"]); want = (a.get("digest") or "").replace("sha256:", "")
-        if not (os.path.exists(f) and os.path.getsize(f) == a["size"]):
+        for attempt in range(6):                                  # connection resets happen: retry with back-off
+            if os.path.exists(f) and os.path.getsize(f) == a["size"]:
+                break
             print("download", tag, a["name"], f"{a['size'] / 1e6:.1f} MB", flush=True)
-            urllib.request.urlretrieve(a["browser_download_url"], f)
+            try:
+                urllib.request.urlretrieve(a["browser_download_url"], f)
+            except Exception as e:
+                print("retry", a["name"], type(e).__name__, flush=True); time.sleep(10 * (attempt + 1))
         if want:
             assert hashlib.sha256(open(f, "rb").read()).hexdigest() == want, (tag, a["name"])
 print("releases ok", flush=True)

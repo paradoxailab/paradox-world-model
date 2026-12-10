@@ -1,0 +1,92 @@
+# Atlas-Earth-10M-A test period (atlas/PREREG_EARTH_V3.md §2, §7 step 4). Manual trigger.
+#   nwp: IFS, GFS, AIFS 00 UTC runs, leads 0-24 h, at the 8,791 weather stations, for the months given
+#        (issued forecasts hold no outcome: may run as each month ends)          -> release earth-guidance-v3
+#   obs: GHCNh hourly weather 2026-12-01..2027-02-28 for the same stations
+#        (run only after 2027-02-28)                                              -> release earth-data-v3
+name: earth-v3-data
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "nwp or obs"
+        default: "nwp"
+      months:
+        description: "nwp months, JSON list"
+        default: '["2026-12", "2027-01", "2027-02"]'
+permissions:
+  contents: write
+jobs:
+  nwp:
+    if: inputs.only == 'nwp'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 9
+      matrix:
+        system: [ifs, gfs, aifs]
+        month: ${{ fromJSON(inputs.months) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --quiet numpy eccodes
+      - run: |
+          s=${{ matrix.month }}-01
+          e=$(python -c "import datetime as d; x=d.date.fromisoformat('$s'); print(d.date(x.year+(x.month==12), x.month%12+1, 1))")
+          python -u atlas/wx/fetch_nwp_runs.py --stations atlas/wx/live/stations.json --out nwp_out --system ${{ matrix.system }} \
+                 --start $s --end $e --hours 0 --max-lead 24 --workers 8
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v3nwp-${{ matrix.system }}-${{ matrix.month }}
+          path: nwp_out/
+          if-no-files-found: ignore
+  obs:
+    if: inputs.only == 'obs'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --quiet numpy pandas pyarrow
+      - name: Refuse before the test period has ended
+        run: python -c "import datetime as d, sys; sys.exit(0 if d.date.today() > d.date(2027, 2, 28) else 'test period not over')"
+      - run: python -u atlas/earth/fetch_wx_v3.py --stations atlas/wx/live/stations.json --workers 32
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v3obs
+          path: earth_out_v3/
+          if-no-files-found: ignore
+  publish:
+    needs: [nwp, obs]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: v3*
+          path: art
+      - name: Releases earth-guidance-v3 and earth-data-v3
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          R=${{ github.repository }}
+          find art -type f | sort | head -100
+          mkdir -p g o && find art -path '*v3nwp*' -name '*.npz' -exec cp {} g/ \; && find art -path '*v3obs*' -type f -exec cp {} o/ \;
+          if ls g/* >/dev/null 2>&1; then
+            gh release view earth-guidance-v3 -R $R >/dev/null 2>&1 || gh release create earth-guidance-v3 -R $R --latest=false \
+              --title "Atlas-Earth v3 guidance (test period)" \
+              --notes "IFS, GFS, AIFS 00 UTC runs 2026-12..2027-02 at the 8,791 weather stations (atlas/PREREG_EARTH_V3.md §2), fetch_nwp_runs.py --hours 0 --max-lead 24."
+            gh release upload earth-guidance-v3 g/* -R $R --clobber
+          fi
+          if ls o/* >/dev/null 2>&1; then
+            gh release view earth-data-v3 -R $R >/dev/null 2>&1 || gh release create earth-data-v3 -R $R --latest=false \
+              --title "Atlas-Earth v3 test-period observations" \
+              --notes "GHCNh hourly weather 2026-12-01..2027-02-28 for the 8,791 frozen stations (atlas/PREREG_EARTH_V3.md §2), atlas/earth/fetch_wx_v3.py."
+            gh release upload earth-data-v3 o/* -R $R --clobber
+          fi

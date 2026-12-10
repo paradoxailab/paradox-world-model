@@ -12,6 +12,12 @@ export ATLAS_OUT=${ATLAS_OUT:-/content/drive/MyDrive/PWM-EARTH/runs}
 V1_SHA=4eab8ad2ea8d444fbe5ceb8ac34e03021c0de4ee6c4edb18d32145fb9161839b      # earth10m_best.pt (Hugging Face SHA256SUMS)
 mkdir -p "$EARTH_DATA" "$EARTH_GUIDE" "$EARTH_V2" "$ATLAS_OUT"
 nvidia-smi --query-gpu=name,memory.total --format=csv || true
+ram=$(awk '/MemTotal/ {print int($2/1e6)}' /proc/meminfo); echo "RAM ${ram} GB"
+if [ "$ram" -lt 40 ]; then
+  echo "RAM ${ram} GB: turn on High RAM (Runtime -> Change runtime type -> High RAM) and run again. Training needs the"
+  echo "in-memory weather path (the low-RAM path is killed when the 2026 data are appended, and v1's scalers must be used)."
+  exit 1
+fi
 python3 - <<'EOF'
 import hashlib, json, os, time, urllib.request
 for tag, dest in (("earth-data-v1", os.environ["EARTH_DATA"]), ("earth-opponents-v1", os.environ["EARTH_GUIDE"]),

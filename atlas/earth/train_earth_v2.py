@@ -329,7 +329,10 @@ def train(a):
     last, best_f = os.path.join(T.OUT, f"{a.tag}_last.pt"), os.path.join(T.OUT, f"{a.tag}_best.pt")
     step, best, hist = 0, float("inf"), []
     if os.path.exists(last):
-        ck = torch.load(last, map_location=DEV)
+        try:
+            ck = torch.load(last, map_location=DEV)
+        except Exception as e:                       # a runtime that died mid-write before saves were atomic
+            raise SystemExit(f"{last} cannot be read ({type(e).__name__}); not resuming from a damaged checkpoint")
         views.load_state_dict(ck["sd"]); opt.load_state_dict(ck["opt"]); sched.load_state_dict(ck["sched"])
         step, best, hist = ck["step"], ck["best"], ck["hist"]
         log(f"resumed at step {step}, best {best:.5f}")
@@ -367,12 +370,20 @@ def train(a):
             log(f"VAL step {step}: mean {mean:.5f} " + " ".join(f"{k} {v:.4f}" for k, v in ev.items()))
             if mean < best:
                 best = mean
-                torch.save(dict(sd=views.state_dict(), step=step, val=ev, mean=mean, **meta), best_f)
+                save_atomic(dict(sd=views.state_dict(), step=step, val=ev, mean=mean, **meta), best_f)
                 log(f"  new best -> {best_f}")
-            torch.save(dict(sd=views.state_dict(), opt=opt.state_dict(), sched=sched.state_dict(), step=step, best=best,
-                            hist=hist, **meta), last)
+            save_atomic(dict(sd=views.state_dict(), opt=opt.state_dict(), sched=sched.state_dict(), step=step, best=best,
+                             hist=hist, **meta), last)
     json.dump(hist, open(os.path.join(T.OUT, f"{a.tag}_hist.json"), "w"), indent=1)
     log(f"done: best mean validation error {best:.5f}; checkpoint {best_f}")
+
+
+def save_atomic(obj, path):
+    """Write to a temporary file next to `path`, then rename: a runtime that dies mid-save leaves the old file intact.
+    Changes nothing about what is saved."""
+    tmp = path + ".tmp"
+    torch.save(obj, tmp)
+    os.replace(tmp, path)
 
 
 def selftest(a):

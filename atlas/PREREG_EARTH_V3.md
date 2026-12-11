@@ -147,3 +147,15 @@ tested" only for a family won against every opponent above. Never "best in the w
 4. **Training status:** the first Colab run of v3 stopped near step 26,000, when the runtime ended (no error; best
    step so far 6,000). It resumes from `earth10mA_last.pt`. Control C has not started. The training scripts now
    retry release downloads after a connection reset. Nothing else changed.
+
+## Addendum 3 (11 Dec 2026, 12:40 IST; training paused at about step 26,000, nothing about the model changed)
+
+1. **Training environment only.**
+   - Checkpoints are now written atomically (to a temporary file, then renamed), so a runtime that dies mid-save
+     cannot corrupt `earth10mA_last.pt`. A checkpoint that cannot be read stops the run rather than being skipped.
+   - `colab_earth_v3.sh` refuses to start without High RAM. A restart on 10 Dec was killed while appending the 2026
+     data on a standard-RAM runtime; it ran no training step and left the checkpoints unchanged.
+   - Model, data, optimiser, schedule, seed and step count are unchanged.
+2. **Compute:** on 11 Dec Colab refused GPUs on the Pro+ account (usage limits). Training resumes from the saved
+   checkpoint when a GPU is granted again. Waiting changes nothing in the test, which begins 2026-12-01 and is scored
+   only after 2027-02-28.

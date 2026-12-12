@@ -226,3 +226,12 @@ tested" only for a family won against every opponent above. Never "best in the w
    about 10⁸ values. They are not the exact means, but they are one fixed affine scaling that v1, v2, v3 and Control C
    all train and score with, so they are kept. The replicates now load v1's stored scalers (`ATLAS_WX_SCALERS`). On
    the restart, seed 902's weather validation error at step 2,000 is 0.2238 (seed 901: 0.2247). Nothing else changed.
+7. **Seed 902 finished (13 Dec 2026, 00:35 IST; before any test-period observation is fetched for scoring).** Kaggle
+   run of 23,010 s on 2× T4. Selected checkpoints, by the same rule as seed 901 (lowest mean validation error):
+   v3 step 40,000, validation 0.20073 (weather 0.2052), SHA-256 `2d550acb9a5ed78af2460ed7695fa1cf0f2c76ff1c03184a2000b42761cd5bc9`;
+   Control C step 36,000, validation 0.20077 (weather 0.2055), SHA-256 `a0d5e4d5722913a58de2198a37a349e4e0fd9f3793ba61e67b7cda4e006b6b25`.
+   Both are on Hugging Face (`replicates/seed902/`, SHA-256 verified after upload) and frozen from now on. Exploratory India
+   check (addendum 5 rules, not the test): India day-1 T, v3 − Control C = −0.024 °C [−0.035, −0.015], v3 better at 83
+   of 112 stations (seed 901: −0.020 [−0.030, −0.011]); India Td +0.004 [−0.006, +0.015]; rest of world Td +0.027
+   [+0.021, +0.033] and SLP +0.059 [+0.046, +0.073], worse, as with seed 901. Record:
+   `atlas/earth/results_v3/replicates/seed902/`. Seed 903 started training at about 00:00 IST, 13 Dec.

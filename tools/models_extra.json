@@ -203,6 +203,28 @@
      "hf": "PARADOXAIlabs/atlas-earth-10m-a",
      "file": "control/earth10mC_best.pt",
      "source": "atlas/earth/results_v3/TRAINING.md"
+    },
+    {
+     "name": "Atlas-Earth-10M-A (seed 902)",
+     "version": "v3 seed replicate",
+     "parameters": 9944048,
+     "data": "same data and recipe, seed 902 (PREREG_EARTH_V3 addendum 6); trained on Kaggle",
+     "result": "validation (Sep-Nov 2026) mean 0.20073, step 40,000; India day-1 T v3 − Control C −0.024 °C [−0.035, −0.015] (exploratory)",
+     "status": "trained 13 Dec 2026; awaiting the same test (pre-registered); on Hugging Face (frozen before the test)",
+     "hf": "PARADOXAIlabs/atlas-earth-10m-a",
+     "file": "replicates/seed902/earth10mA_s902_best.pt",
+     "source": "atlas/earth/results_v3/replicates/seed902/summary.json"
+    },
+    {
+     "name": "Atlas-Earth Control C (seed 902)",
+     "version": "v3 control, seed replicate",
+     "parameters": 9942320,
+     "data": "same data and recipe, seed 902 (PREREG_EARTH_V3 addendum 6); trained on Kaggle",
+     "result": "validation (Sep-Nov 2026) mean 0.20077, step 36,000",
+     "status": "trained 13 Dec 2026; awaiting the same test (pre-registered); on Hugging Face (frozen before the test)",
+     "hf": "PARADOXAIlabs/atlas-earth-10m-a",
+     "file": "replicates/seed902/earth10mC_s902_best.pt",
+     "source": "atlas/earth/results_v3/replicates/seed902/summary.json"
     }
    ]
   }

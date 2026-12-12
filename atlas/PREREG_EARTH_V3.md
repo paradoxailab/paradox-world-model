@@ -186,3 +186,18 @@ tested" only for a family won against every opponent above. Never "best in the w
    stopped at step 9,400. The full log shows new bests up to step 26,000 (0.20157).
 5. **Next (step 4):** guidance for 2026-12, 2027-01 and 2027-02, fetched as each month ends. Then the test-period
    observations after 2027-02-28, and one scoring run.
+
+## Addendum 5 (12 Dec 2026, 14:00 IST; before any test-period observation is fetched for scoring)
+
+1. **v3 and Control C are published before their test**, on Hugging Face (`PARADOXAIlabs/atlas-earth-10m-a`,
+   with `SHA256SUMS`) and in this repository (card `atlas/earth/hf_card_v3/`, script
+   `atlas/earth/publish_hf_earth_v3.py`). §7 step 6 had planned publication after the test. Publishing earlier freezes
+   the files in public: the scoring run must report the same SHA-256 values. Nothing about the test, the opponents,
+   the statistics or the predictions changes. SHA-256 of the frozen files:
+   - `earth10mA_best.pt` (v3): `174518c9f54ebcadd1e45c6eb1d9dcec966f36b390200952dcb7d631b54b532f`
+   - `earth10mC_best.pt` (Control C): `82a5de1c84f6ad9041dba63c028babf89ba83bbaa88fcf88ea1ff3e2ccedc428`
+   - opponents, unchanged: v2 `5a598344cbf470b14bdb73f3811ac2eeb7ef241a46f390c2d053f993faee1cbe`, v1 `4eab8ad2…839b`
+2. **Exploratory India validation check** (`atlas/earth/val_india_v3.py`): day-1 errors of v1, v2, Control C and v3
+   at the Indian stations and a fixed random sample of 400 other stations, **validation period 1 Sep – 30 Nov 2026
+   only**. It reads no test-period data. It grades no prediction and changes no rule; A-1 … A-10 are graded only on
+   the test.

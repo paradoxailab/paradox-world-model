@@ -56,11 +56,11 @@ run it governs. Where we lose, it is written down in the same table as where we 
 
 ![AIFS bias shift and v2's India regression](atlas/earth/results_v2/diag_india/india_aifs_shift.png)
 
-**Atlas-Earth-10M-A (v3, in training; rules: [`atlas/PREREG_EARTH_V3.md`](atlas/PREREG_EARTH_V3.md), committed 2026-12-09 before any v3 code):** the fix the diagnostic suggests. Each forecast is corrected by its own trailing 30-day bias before the model reads it, and each system is dropped at random in training. Tested once on 2026-12-01 → 2027-02-28 (weather) against v1, v2, a control trained the v2 way on the same data, and IFS, GFS, AIFS. Ten predictions with probabilities are fixed in the file.
+**Atlas-Earth-10M-A (v3, trained, awaiting its test; rules: [`atlas/PREREG_EARTH_V3.md`](atlas/PREREG_EARTH_V3.md), committed 2026-12-09 before any v3 code):** the fix the diagnostic suggests. Each forecast is corrected by its own trailing 30-day bias before the model reads it, and each system is dropped at random in training. Tested once on 2026-12-01 → 2027-02-28 (weather) against v1, v2, a control trained the v2 way on the same data, and IFS, GFS, AIFS. Ten predictions with probabilities are fixed in the file. Training finished on 12 Dec 2026: on validation v3 and its control are equal within 0.2% ([training record](atlas/earth/results_v3/TRAINING.md)); only the test decides.
 
 ## All models
 
-**73 models in seven families** (71 trained, 2 in training) — every one with its version, parameters, data, result (wins and losses) and status in **[`MODELS_ALL.md`](MODELS_ALL.md)**, generated from [`models/series/SERIES.json`](models/series/SERIES.json) and [`tools/models_extra.json`](tools/models_extra.json) by [`tools/make_models_table.py`](tools/make_models_table.py).
+**73 models in seven families** (all 73 trained; 2 awaiting their pre-registered test) — every one with its version, parameters, data, result (wins and losses) and status in **[`MODELS_ALL.md`](MODELS_ALL.md)**, generated from [`models/series/SERIES.json`](models/series/SERIES.json) and [`tools/models_extra.json`](tools/models_extra.json) by [`tools/make_models_table.py`](tools/make_models_table.py).
 
 <!-- models:start (written by tools/make_models_table.py) -->
 | Family | Models | Parameters | What it is for | Status |
@@ -71,7 +71,7 @@ run it governs. Where we lose, it is written down in the same table as where we 
 | [Atlas India / Delhi (PM2.5, with and without weather)](MODELS_ALL.md#atlas-india--delhi-pm25-with-and-without-weather) | 18 | 14.0K – 9.95M | 24 h PM2.5 at CPCB stations, Delhi and all-India; weather-aware variants | 6 reported, 6 not adopted, 4 adopted, 2 stage |
 | [Atlas-100M (one model for weather, air quality and traffic)](MODELS_ALL.md#atlas-100m-one-model-for-weather-air-quality-and-traffic) | 6 | 98.60M – 118.97M | 24 h station forecasts of weather, PM2.5 and road traffic from one shared core with per-domain adapters | 6 released |
 | [Atlas-WX (station weather, 1–7 days, 8,791 GHCNh stations worldwide)](MODELS_ALL.md#atlas-wx-station-weather-17-days-8791-ghcnh-stations-worldwide) | 6 | 9.94M – 251.88M | 1–7 day forecasts of temperature, dew point, wind, sea-level pressure (and 6 h rain in Stage 2) at weather stations | 4 not selected, 1 selected, 1 tested |
-| [Atlas-Earth (one model of the Earth elements, ≤ 10M parameters)](MODELS_ALL.md#atlas-earth-one-model-of-the-earth-elements--10m-parameters) | 5 | 9.89M – 9.99M | one shared model of weather, air quality, ocean, sea level, sunlight and soil, rivers and slow climate indices; v2 and v3 also read issued NWP forecasts | 2 tested, 2 in training, 1 validation only |
+| [Atlas-Earth (one model of the Earth elements, ≤ 10M parameters)](MODELS_ALL.md#atlas-earth-one-model-of-the-earth-elements--10m-parameters) | 5 | 9.89M – 9.99M | one shared model of weather, air quality, ocean, sea level, sunlight and soil, rivers and slow climate indices; v2 and v3 also read issued NWP forecasts | 2 tested, 2 trained 12 Dec 2026, 1 validation only |
 <!-- models:end -->
 
 ## Latest: Atlas-100M, one model for weather, air quality and traffic (2026-11-21, v1.0)

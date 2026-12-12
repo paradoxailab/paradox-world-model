@@ -1,0 +1,1199 @@
+name, memory.total [MiB]
+Tesla T4, 15360 MiB
+releases ok
+v1 checkpoint sha256 4eab8ad2ea8d444fbe5ceb8ac34e03021c0de4ee6c4edb18d32145fb9161839b
+v2 checkpoint (opponent) sha256 5a598344cbf470b14bdb73f3811ac2eeb7ef241a46f390c2d053f993faee1cbe
+19:18:31 PREREG_EARTH_V3 variant v3: weather guidance 30 channels, per-system dropout 0.3, seed 901, split ('2026-09-01', '2026-12-01', '2027-03-01')
+19:21:17 weather: 8791 sites x 105192 h x 5 vars; present 0.676; split {'train': (0, 87648), 'val': (87648, 96432), 'test': (96432, 105192)}
+19:21:28 air: 1281 sites x 105192 h x 3 vars; present 0.107; split {'train': (0, 87648), 'val': (87648, 96432), 'test': (96432, 105192)}
+19:21:32 ocean: 376 sites x 105192 h x 3 vars; present 0.491; split {'train': (0, 87648), 'val': (87648, 96432), 'test': (96432, 105192)}
+19:21:33 sealevel: 4 sites left out (< 5% of training steps present): [np.str_('uhslc289'), np.str_('uhslc429'), np.str_('uhslc434'), np.str_('uhslc545')]
+19:21:33 sealevel: 200 sites x 105192 h x 1 vars; present 0.884; split {'train': (0, 87648), 'val': (87648, 96432), 'test': (96432, 105192)}
+19:21:37 uscrn: 155 sites x 105192 h x 7 vars; present 0.777; split {'train': (0, 87648), 'val': (87648, 96432), 'test': (96432, 105192)}
+19:21:38 rivers: 137 sites left out (< 5% of training steps present): [np.str_('01029100'), np.str_('011151843'), np.str_('0112779610'), np.str_('01573684'), np.str_('01576381'), np.str_('0163287828'), np.str_('01671200'), np.str_('02086799'), np.str_('02103770'), np.str_('0215329875'), np.str_('0216239615'), np.str_('021624101')]
+19:21:40 rivers: 8478 sites x 4383 D x 1 vars; present 0.933; split {'train': (0, 3652), 'val': (3652, 4018), 'test': (4018, 4383)}
+19:21:40 slow: 7 sites x 912 M x 1 vars; present 0.857; split {'train': (0, 780), 'val': (780, 816), 'test': (816, 912)}
+19:21:52 weather: + 8016 steps of 2026 (8791/8791 sites matched); steps 105192 -> 113208; test (96432, 105192)
+19:21:53 air: + 8016 steps of 2026 (1281/1281 sites matched); steps 105192 -> 113208; test (96432, 105192)
+19:21:53 ocean: + 8016 steps of 2026 (376/376 sites matched); steps 105192 -> 113208; test (96432, 105192)
+19:21:53 sealevel: + 8016 steps of 2026 (200/200 sites matched); steps 105192 -> 113208; test (96432, 105192)
+19:21:53 uscrn: + 8016 steps of 2026 (155/155 sites matched); steps 105192 -> 113208; test (96432, 105192)
+19:21:54 rivers: + 334 steps of 2026 (8478/8478 sites matched); steps 4383 -> 4717; test (4018, 4383)
+19:22:53 guidance weather ifs: 999 days with a run
+19:23:56 guidance weather gfs: 1034 days with a run
+19:24:34 guidance weather aifs: 991 days with a run
+19:24:34 guidance weather: 999 of 1124 days, site-days present 0.889
+19:25:47 guidance weather (v3): trailing 30-day bias, |b| mean T ifs 0.91 gfs 1.14 aifs 0.45
+19:25:49 guidance ocean: 1034 of 1124 days, site-days present 0.694
+19:25:49 guidance uscrn: 1034 of 1124 days, site-days present 0.920
+19:25:51 Atlas-Earth-10M-H: ['weather', 'air', 'ocean', 'sealevel', 'uscrn', 'rivers', 'slow']; d=448; 9,944,048 trainable parameters (limit 10,000,000); v1 /content/drive/MyDrive/PWM-EARTH/runs/earth10m_best.pt sha256 4eab8ad2ea8d444fbe5ceb8ac34e03021c0de4ee6c4edb18d32145fb9161839b
+19:25:53 function-preserving check: max |v2 - v1| at step 0 = 0
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [4,0,0], thread: [64,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [4,0,0], thread: [65,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [6,0,0], thread: [96,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [6,0,0], thread: [97,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [2,0,0], thread: [32,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [2,0,0], thread: [33,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [8,0,0], thread: [2,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [8,0,0], thread: [3,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [8,0,0], thread: [4,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [8,0,0], thread: [5,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [8,0,0], thread: [6,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [8,0,0], thread: [7,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [8,0,0], thread: [115,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [4,0,0], thread: [112,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [4,0,0], thread: [113,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [4,0,0], thread: [114,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [4,0,0], thread: [115,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [4,0,0], thread: [116,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [4,0,0], thread: [117,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [10,0,0], thread: [10,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [10,0,0], thread: [11,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [10,0,0], thread: [12,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [10,0,0], thread: [13,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [10,0,0], thread: [14,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [10,0,0], thread: [15,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [2,0,0], thread: [30,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [2,0,0], thread: [31,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [6,0,0], thread: [93,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [6,0,0], thread: [94,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [6,0,0], thread: [95,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [4,0,0], thread: [60,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [4,0,0], thread: [61,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [4,0,0], thread: [62,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [4,0,0], thread: [63,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [93,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [94,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [95,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [5,0,0], thread: [26,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [5,0,0], thread: [27,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [5,0,0], thread: [28,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [5,0,0], thread: [29,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [5,0,0], thread: [30,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [5,0,0], thread: [31,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+Traceback (most recent call last):
+  File "/content/pwm/atlas/earth/train_earth_v3.py", line 231, in <module>
+    selftest(a) if a.selftest else train(a)
+                                   ~~~~~^^^
+  File "/content/pwm/atlas/earth/train_earth_v3.py", line 153, in train
+    V.train(a)
+    ~~~~~~~^^^
+  File "/content/pwm/atlas/earth/train_earth_v2.py", line 348, in train
+    sm = sample_guided(el, G, "train", a.batch, gen) if G is not None else el.sample("train", a.batch, gen)
+                                                                           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/pwm/atlas/earth/train_earth.py", line 232, in sample
+    ok = torch.isfinite(tgt.float()).any(-1).float().mean(1).cpu() >= 0.25
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+torch.AcceleratorError: CUDA error: device-side assert triggered
+Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+The CUDA driver logged these messages, which may provide useful details:
+Returning 710 (CUDA_ERROR_ASSERT) from cuMemcpyDtoHAsync_v2
+
+
+name, memory.total [MiB]
+Tesla T4, 15360 MiB
+releases ok
+v1 checkpoint sha256 4eab8ad2ea8d444fbe5ceb8ac34e03021c0de4ee6c4edb18d32145fb9161839b
+v2 checkpoint (opponent) sha256 5a598344cbf470b14bdb73f3811ac2eeb7ef241a46f390c2d053f993faee1cbe
+19:32:52 PREREG_EARTH_V3 variant v3: weather guidance 30 channels, per-system dropout 0.3, seed 901, split ('2026-09-01', '2026-12-01', '2027-03-01')
+19:35:35 weather: 8791 sites x 105192 h x 5 vars; present 0.676; split {'train': (0, 87648), 'val': (87648, 96432), 'test': (96432, 105192)}
+19:35:47 air: 1281 sites x 105192 h x 3 vars; present 0.107; split {'train': (0, 87648), 'val': (87648, 96432), 'test': (96432, 105192)}
+19:35:50 ocean: 376 sites x 105192 h x 3 vars; present 0.491; split {'train': (0, 87648), 'val': (87648, 96432), 'test': (96432, 105192)}
+19:35:51 sealevel: 4 sites left out (< 5% of training steps present): [np.str_('uhslc289'), np.str_('uhslc429'), np.str_('uhslc434'), np.str_('uhslc545')]
+19:35:51 sealevel: 200 sites x 105192 h x 1 vars; present 0.884; split {'train': (0, 87648), 'val': (87648, 96432), 'test': (96432, 105192)}
+19:35:55 uscrn: 155 sites x 105192 h x 7 vars; present 0.777; split {'train': (0, 87648), 'val': (87648, 96432), 'test': (96432, 105192)}
+19:35:55 rivers: 137 sites left out (< 5% of training steps present): [np.str_('01029100'), np.str_('011151843'), np.str_('0112779610'), np.str_('01573684'), np.str_('01576381'), np.str_('0163287828'), np.str_('01671200'), np.str_('02086799'), np.str_('02103770'), np.str_('0215329875'), np.str_('0216239615'), np.str_('021624101')]
+19:35:58 rivers: 8478 sites x 4383 D x 1 vars; present 0.933; split {'train': (0, 3652), 'val': (3652, 4018), 'test': (4018, 4383)}
+19:35:58 slow: 7 sites x 912 M x 1 vars; present 0.857; split {'train': (0, 780), 'val': (780, 816), 'test': (816, 912)}
+19:36:10 weather: + 8016 steps of 2026 (8791/8791 sites matched); steps 105192 -> 113208; test (96432, 105192)
+19:36:11 air: + 8016 steps of 2026 (1281/1281 sites matched); steps 105192 -> 113208; test (96432, 105192)
+19:36:11 ocean: + 8016 steps of 2026 (376/376 sites matched); steps 105192 -> 113208; test (96432, 105192)
+19:36:11 sealevel: + 8016 steps of 2026 (200/200 sites matched); steps 105192 -> 113208; test (96432, 105192)
+19:36:12 uscrn: + 8016 steps of 2026 (155/155 sites matched); steps 105192 -> 113208; test (96432, 105192)
+19:36:12 rivers: + 334 steps of 2026 (8478/8478 sites matched); steps 4383 -> 4717; test (4018, 4383)
+name, memory.total [MiB]
+Tesla T4, 15360 MiB
+releases ok
+v1 checkpoint sha256 4eab8ad2ea8d444fbe5ceb8ac34e03021c0de4ee6c4edb18d32145fb9161839b
+v2 checkpoint (opponent) sha256 5a598344cbf470b14bdb73f3811ac2eeb7ef241a46f390c2d053f993faee1cbe
+19:37:00 PREREG_EARTH_V3 variant v3: weather guidance 30 channels, per-system dropout 0.3, seed 901, split ('2026-09-01', '2026-12-01', '2027-03-01')
+19:37:13 guidance weather ifs: 999 days with a run
+19:38:22 guidance weather gfs: 1034 days with a run
+19:39:07 guidance weather aifs: 991 days with a run
+19:39:07 guidance weather: 999 of 1124 days, site-days present 0.889
+/content/pwm/atlas/earth/colab_earth_v3.sh: line 34: 26728 Killed                  python3 -u atlas/earth/train_earth_v3.py --variant "$1" --tag "$2" --v1-ckpt "$ATLAS_OUT/earth10m_best.pt" --steps 40000 --nwp "$NWP_DATA" --guide-dir "$EARTH_GUIDE" --extend "$EARTH_V2" 2>&1
+     26729 Done                    | tee -a "$ATLAS_OUT/$2.log"
+name, memory.total [MiB]
+Tesla T4, 15360 MiB
+download earth-data-v1 air_0.json 0.0 MB
+download earth-data-v1 air_0.npz 5.0 MB
+download earth-data-v1 air_1.json 0.0 MB
+download earth-data-v1 air_1.npz 5.1 MB
+download earth-data-v1 air_2.json 0.0 MB
+download earth-data-v1 air_2.npz 4.9 MB
+download earth-data-v1 air_3.json 0.0 MB
+download earth-data-v1 air_3.npz 4.6 MB
+download earth-data-v1 air_4.json 0.0 MB
+download earth-data-v1 air_4.npz 4.6 MB
+download earth-data-v1 air_5.json 0.0 MB
+download earth-data-v1 air_5.npz 4.8 MB
+download earth-data-v1 air_6.json 0.0 MB
+download earth-data-v1 air_6.npz 4.6 MB
+download earth-data-v1 air_7.json 0.0 MB
+download earth-data-v1 air_7.npz 4.6 MB
+download earth-data-v1 air_india_sites.json 0.1 MB
+download earth-data-v1 air_in_0.json 0.0 MB
+download earth-data-v1 air_in_0.npz 3.6 MB
+download earth-data-v1 air_in_1.json 0.0 MB
+download earth-data-v1 air_in_1.npz 3.8 MB
+download earth-data-v1 air_in_2.json 0.0 MB
+download earth-data-v1 air_in_2.npz 3.7 MB
+download earth-data-v1 air_in_3.json 0.0 MB
+download earth-data-v1 air_in_3.npz 3.9 MB
+download earth-data-v1 air_in_4.json 0.0 MB
+download earth-data-v1 air_in_4.npz 3.8 MB
+download earth-data-v1 air_in_5.json 0.0 MB
+download earth-data-v1 air_in_5.npz 3.9 MB
+download earth-data-v1 air_in_6.json 0.0 MB
+download earth-data-v1 air_in_6.npz 3.7 MB
+download earth-data-v1 air_in_7.json 0.0 MB
+download earth-data-v1 air_in_7.npz 3.6 MB
+download earth-data-v1 air_sites.json 0.1 MB
+download earth-data-v1 ocean.json 0.0 MB
+download earth-data-v1 ocean.npz 54.3 MB
+download earth-data-v1 rivers.json 0.0 MB
+download earth-data-v1 rivers.npz 66.2 MB
+download earth-data-v1 sealevel.json 0.0 MB
+download earth-data-v1 sealevel.npz 33.6 MB
+download earth-data-v1 slow.json 0.0 MB
+download earth-data-v1 slow.npz 0.0 MB
+download earth-data-v1 SUMMARY.md 0.0 MB
+download earth-data-v1 uscrn.json 0.0 MB
+download earth-data-v1 uscrn.npz 93.3 MB
+download earth-opponents-v1 cams_2025.json 0.0 MB
+download earth-opponents-v1 cams_2025.npz 22.4 MB
+download earth-opponents-v1 gfsrad_2025-01.json 0.0 MB
+download earth-opponents-v1 gfsrad_2025-01.npz 0.2 MB
+download earth-opponents-v1 gfsrad_2025-02.json 0.0 MB
+download earth-opponents-v1 gfsrad_2025-02.npz 0.2 MB
+download earth-opponents-v1 gfsrad_2025-03.json 0.0 MB
+download earth-opponents-v1 gfsrad_2025-03.npz 0.3 MB
+download earth-opponents-v1 gfsrad_2025-04.json 0.0 MB
+download earth-opponents-v1 gfsrad_2025-04.npz 0.3 MB
+download earth-opponents-v1 gfsrad_2025-05.json 0.0 MB
+download earth-opponents-v1 gfsrad_2025-05.npz 0.3 MB
+download earth-opponents-v1 gfsrad_2025-06.json 0.0 MB
+download earth-opponents-v1 gfsrad_2025-06.npz 0.3 MB
+download earth-opponents-v1 gfsrad_2025-07.json 0.0 MB
+download earth-opponents-v1 gfsrad_2025-07.npz 0.3 MB
+download earth-opponents-v1 gfsrad_2025-08.json 0.0 MB
+download earth-opponents-v1 gfsrad_2025-08.npz 0.3 MB
+download earth-opponents-v1 gfsrad_2025-09.json 0.0 MB
+download earth-opponents-v1 gfsrad_2025-09.npz 0.3 MB
+download earth-opponents-v1 gfsrad_2025-10.json 0.0 MB
+download earth-opponents-v1 gfsrad_2025-10.npz 0.3 MB
+download earth-opponents-v1 gfsrad_2025-11.json 0.0 MB
+download earth-opponents-v1 gfsrad_2025-11.npz 0.2 MB
+download earth-opponents-v1 gfsrad_2025-12.json 0.0 MB
+download earth-opponents-v1 gfsrad_2025-12.npz 0.2 MB
+download earth-opponents-v1 gfssoil_2025-01.json 0.0 MB
+download earth-opponents-v1 gfssoil_2025-01.npz 0.3 MB
+download earth-opponents-v1 gfssoil_2025-02.json 0.0 MB
+download earth-opponents-v1 gfssoil_2025-02.npz 0.3 MB
+download earth-opponents-v1 gfssoil_2025-03.json 0.0 MB
+download earth-opponents-v1 gfssoil_2025-03.npz 0.3 MB
+download earth-opponents-v1 gfssoil_2025-04.json 0.0 MB
+download earth-opponents-v1 gfssoil_2025-04.npz 0.3 MB
+download earth-opponents-v1 gfssoil_2025-05.json 0.0 MB
+download earth-opponents-v1 gfssoil_2025-05.npz 0.3 MB
+download earth-opponents-v1 gfssoil_2025-06.json 0.0 MB
+download earth-opponents-v1 gfssoil_2025-06.npz 0.3 MB
+download earth-opponents-v1 gfssoil_2025-07.json 0.0 MB
+download earth-opponents-v1 gfssoil_2025-07.npz 0.3 MB
+download earth-opponents-v1 gfssoil_2025-08.json 0.0 MB
+download earth-opponents-v1 gfssoil_2025-08.npz 0.3 MB
+download earth-opponents-v1 gfssoil_2025-09.json 0.0 MB
+download earth-opponents-v1 gfssoil_2025-09.npz 0.3 MB
+download earth-opponents-v1 gfssoil_2025-10.json 0.0 MB
+download earth-opponents-v1 gfssoil_2025-10.npz 0.3 MB
+download earth-opponents-v1 gfssoil_2025-11.json 0.0 MB
+download earth-opponents-v1 gfssoil_2025-11.npz 0.3 MB
+download earth-opponents-v1 gfssoil_2025-12.json 0.0 MB
+download earth-opponents-v1 gfssoil_2025-12.npz 0.3 MB
+download earth-opponents-v1 gfswave_2025-01.json 0.0 MB
+download earth-opponents-v1 gfswave_2025-01.npz 1.6 MB
+download earth-opponents-v1 gfswave_2025-02.json 0.0 MB
+download earth-opponents-v1 gfswave_2025-02.npz 1.4 MB
+download earth-opponents-v1 gfswave_2025-03.json 0.0 MB
+download earth-opponents-v1 gfswave_2025-03.npz 1.6 MB
+download earth-opponents-v1 gfswave_2025-04.json 0.0 MB
+download earth-opponents-v1 gfswave_2025-04.npz 1.5 MB
+download earth-opponents-v1 gfswave_2025-05.json 0.0 MB
+download earth-opponents-v1 gfswave_2025-05.npz 1.6 MB
+download earth-opponents-v1 gfswave_2025-06.json 0.0 MB
+download earth-opponents-v1 gfswave_2025-06.npz 1.5 MB
+download earth-opponents-v1 gfswave_2025-07.json 0.0 MB
+download earth-opponents-v1 gfswave_2025-07.npz 1.6 MB
+download earth-opponents-v1 gfswave_2025-08.json 0.0 MB
+download earth-opponents-v1 gfswave_2025-08.npz 1.6 MB
+download earth-opponents-v1 gfswave_2025-09.json 0.0 MB
+download earth-opponents-v1 gfswave_2025-09.npz 1.5 MB
+download earth-opponents-v1 gfswave_2025-10.json 0.0 MB
+download earth-opponents-v1 gfswave_2025-10.npz 1.6 MB
+download earth-opponents-v1 gfswave_2025-11.json 0.0 MB
+download earth-opponents-v1 gfswave_2025-11.npz 1.6 MB
+download earth-opponents-v1 gfswave_2025-12.json 0.0 MB
+download earth-opponents-v1 gfswave_2025-12.npz 1.6 MB
+download earth-opponents-v1 wam_2025.json 0.0 MB
+download earth-opponents-v1 wam_2025.npz 8.3 MB
+download earth-guidance-v2 aifs_202601.npz 12.3 MB
+download earth-guidance-v2 aifs_202602.npz 11.4 MB
+download earth-guidance-v2 aifs_202603.npz 12.3 MB
+download earth-guidance-v2 aifs_202604.npz 12.2 MB
+download earth-guidance-v2 aifs_202605.npz 12.4 MB
+download earth-guidance-v2 aifs_202606.npz 11.7 MB
+download earth-guidance-v2 aifs_202607.npz 12.0 MB
+download earth-guidance-v2 aifs_202608.npz 12.1 MB
+download earth-guidance-v2 aifs_202609.npz 11.7 MB
+download earth-guidance-v2 aifs_202610.npz 12.1 MB
+download earth-guidance-v2 aifs_202611.npz 12.2 MB
+download earth-guidance-v2 cams_2026.json 0.0 MB
+download earth-guidance-v2 cams_2026.npz 20.5 MB
+download earth-guidance-v2 gfsrad_2024-02.json 0.0 MB
+download earth-guidance-v2 gfsrad_2024-02.npz 0.2 MB
+download earth-guidance-v2 gfsrad_2024-03.json 0.0 MB
+download earth-guidance-v2 gfsrad_2024-03.npz 0.3 MB
+download earth-guidance-v2 gfsrad_2024-04.json 0.0 MB
+download earth-guidance-v2 gfsrad_2024-04.npz 0.3 MB
+download earth-guidance-v2 gfsrad_2024-05.json 0.0 MB
+download earth-guidance-v2 gfsrad_2024-05.npz 0.3 MB
+download earth-guidance-v2 gfsrad_2024-06.json 0.0 MB
+download earth-guidance-v2 gfsrad_2024-06.npz 0.3 MB
+download earth-guidance-v2 gfsrad_2024-07.json 0.0 MB
+download earth-guidance-v2 gfsrad_2024-07.npz 0.3 MB
+download earth-guidance-v2 gfsrad_2024-08.json 0.0 MB
+download earth-guidance-v2 gfsrad_2024-08.npz 0.3 MB
+download earth-guidance-v2 gfsrad_2024-09.json 0.0 MB
+download earth-guidance-v2 gfsrad_2024-09.npz 0.3 MB
+download earth-guidance-v2 gfsrad_2024-10.json 0.0 MB
+download earth-guidance-v2 gfsrad_2024-10.npz 0.3 MB
+download earth-guidance-v2 gfsrad_2024-11.json 0.0 MB
+download earth-guidance-v2 gfsrad_2024-11.npz 0.2 MB
+download earth-guidance-v2 gfsrad_2024-12.json 0.0 MB
+download earth-guidance-v2 gfsrad_2024-12.npz 0.2 MB
+download earth-guidance-v2 gfsrad_2026-01.json 0.0 MB
+download earth-guidance-v2 gfsrad_2026-01.npz 0.2 MB
+download earth-guidance-v2 gfsrad_2026-02.json 0.0 MB
+download earth-guidance-v2 gfsrad_2026-02.npz 0.2 MB
+download earth-guidance-v2 gfsrad_2026-03.json 0.0 MB
+download earth-guidance-v2 gfsrad_2026-03.npz 0.3 MB
+download earth-guidance-v2 gfsrad_2026-04.json 0.0 MB
+download earth-guidance-v2 gfsrad_2026-04.npz 0.3 MB
+download earth-guidance-v2 gfsrad_2026-05.json 0.0 MB
+download earth-guidance-v2 gfsrad_2026-05.npz 0.3 MB
+download earth-guidance-v2 gfsrad_2026-06.json 0.0 MB
+download earth-guidance-v2 gfsrad_2026-06.npz 0.3 MB
+download earth-guidance-v2 gfsrad_2026-07.json 0.0 MB
+download earth-guidance-v2 gfsrad_2026-07.npz 0.3 MB
+download earth-guidance-v2 gfsrad_2026-08.json 0.0 MB
+download earth-guidance-v2 gfsrad_2026-08.npz 0.3 MB
+download earth-guidance-v2 gfsrad_2026-09.json 0.0 MB
+download earth-guidance-v2 gfsrad_2026-09.npz 0.3 MB
+download earth-guidance-v2 gfsrad_2026-10.json 0.0 MB
+download earth-guidance-v2 gfsrad_2026-10.npz 0.3 MB
+download earth-guidance-v2 gfsrad_2026-11.json 0.0 MB
+download earth-guidance-v2 gfsrad_2026-11.npz 0.2 MB
+download earth-guidance-v2 gfssoil_2024-02.json 0.0 MB
+download earth-guidance-v2 gfssoil_2024-02.npz 0.3 MB
+download earth-guidance-v2 gfssoil_2024-03.json 0.0 MB
+download earth-guidance-v2 gfssoil_2024-03.npz 0.3 MB
+download earth-guidance-v2 gfssoil_2024-04.json 0.0 MB
+download earth-guidance-v2 gfssoil_2024-04.npz 0.3 MB
+download earth-guidance-v2 gfssoil_2024-05.json 0.0 MB
+download earth-guidance-v2 gfssoil_2024-05.npz 0.3 MB
+download earth-guidance-v2 gfssoil_2024-06.json 0.0 MB
+download earth-guidance-v2 gfssoil_2024-06.npz 0.3 MB
+download earth-guidance-v2 gfssoil_2024-07.json 0.0 MB
+download earth-guidance-v2 gfssoil_2024-07.npz 0.3 MB
+download earth-guidance-v2 gfssoil_2024-08.json 0.0 MB
+download earth-guidance-v2 gfssoil_2024-08.npz 0.3 MB
+download earth-guidance-v2 gfssoil_2024-09.json 0.0 MB
+download earth-guidance-v2 gfssoil_2024-09.npz 0.3 MB
+download earth-guidance-v2 gfssoil_2024-10.json 0.0 MB
+download earth-guidance-v2 gfssoil_2024-10.npz 0.3 MB
+download earth-guidance-v2 gfssoil_2024-11.json 0.0 MB
+download earth-guidance-v2 gfssoil_2024-11.npz 0.3 MB
+download earth-guidance-v2 gfssoil_2024-12.json 0.0 MB
+download earth-guidance-v2 gfssoil_2024-12.npz 0.3 MB
+download earth-guidance-v2 gfssoil_2026-01.json 0.0 MB
+download earth-guidance-v2 gfssoil_2026-01.npz 0.3 MB
+download earth-guidance-v2 gfssoil_2026-02.json 0.0 MB
+download earth-guidance-v2 gfssoil_2026-02.npz 0.3 MB
+download earth-guidance-v2 gfssoil_2026-03.json 0.0 MB
+download earth-guidance-v2 gfssoil_2026-03.npz 0.3 MB
+download earth-guidance-v2 gfssoil_2026-04.json 0.0 MB
+download earth-guidance-v2 gfssoil_2026-04.npz 0.3 MB
+download earth-guidance-v2 gfssoil_2026-05.json 0.0 MB
+download earth-guidance-v2 gfssoil_2026-05.npz 0.3 MB
+download earth-guidance-v2 gfssoil_2026-06.json 0.0 MB
+download earth-guidance-v2 gfssoil_2026-06.npz 0.3 MB
+download earth-guidance-v2 gfssoil_2026-07.json 0.0 MB
+download earth-guidance-v2 gfssoil_2026-07.npz 0.3 MB
+download earth-guidance-v2 gfssoil_2026-08.json 0.0 MB
+download earth-guidance-v2 gfssoil_2026-08.npz 0.3 MB
+download earth-guidance-v2 gfssoil_2026-09.json 0.0 MB
+download earth-guidance-v2 gfssoil_2026-09.npz 0.3 MB
+download earth-guidance-v2 gfssoil_2026-10.json 0.0 MB
+download earth-guidance-v2 gfssoil_2026-10.npz 0.3 MB
+download earth-guidance-v2 gfssoil_2026-11.json 0.0 MB
+download earth-guidance-v2 gfssoil_2026-11.npz 0.3 MB
+download earth-guidance-v2 gfswave_2024-02.json 0.0 MB
+download earth-guidance-v2 gfswave_2024-02.npz 1.5 MB
+download earth-guidance-v2 gfswave_2024-03.json 0.0 MB
+download earth-guidance-v2 gfswave_2024-03.npz 1.6 MB
+download earth-guidance-v2 gfswave_2024-04.json 0.0 MB
+download earth-guidance-v2 gfswave_2024-04.npz 1.5 MB
+download earth-guidance-v2 gfswave_2024-05.json 0.0 MB
+download earth-guidance-v2 gfswave_2024-05.npz 1.6 MB
+download earth-guidance-v2 gfswave_2024-06.json 0.0 MB
+download earth-guidance-v2 gfswave_2024-06.npz 1.5 MB
+download earth-guidance-v2 gfswave_2024-07.json 0.0 MB
+download earth-guidance-v2 gfswave_2024-07.npz 1.6 MB
+download earth-guidance-v2 gfswave_2024-08.json 0.0 MB
+download earth-guidance-v2 gfswave_2024-08.npz 1.6 MB
+download earth-guidance-v2 gfswave_2024-09.json 0.0 MB
+download earth-guidance-v2 gfswave_2024-09.npz 1.5 MB
+download earth-guidance-v2 gfswave_2024-10.json 0.0 MB
+download earth-guidance-v2 gfswave_2024-10.npz 1.6 MB
+download earth-guidance-v2 gfswave_2024-11.json 0.0 MB
+download earth-guidance-v2 gfswave_2024-11.npz 1.5 MB
+download earth-guidance-v2 gfswave_2024-12.json 0.0 MB
+download earth-guidance-v2 gfswave_2024-12.npz 1.6 MB
+download earth-guidance-v2 gfswave_2026-01.json 0.0 MB
+download earth-guidance-v2 gfswave_2026-01.npz 1.6 MB
+download earth-guidance-v2 gfswave_2026-02.json 0.0 MB
+download earth-guidance-v2 gfswave_2026-02.npz 1.4 MB
+download earth-guidance-v2 gfswave_2026-03.json 0.0 MB
+download earth-guidance-v2 gfswave_2026-03.npz 1.6 MB
+download earth-guidance-v2 gfswave_2026-04.json 0.0 MB
+download earth-guidance-v2 gfswave_2026-04.npz 1.5 MB
+download earth-guidance-v2 gfswave_2026-05.json 0.0 MB
+download earth-guidance-v2 gfswave_2026-05.npz 1.6 MB
+download earth-guidance-v2 gfswave_2026-06.json 0.0 MB
+download earth-guidance-v2 gfswave_2026-06.npz 1.5 MB
+download earth-guidance-v2 gfswave_2026-07.json 0.0 MB
+download earth-guidance-v2 gfswave_2026-07.npz 1.6 MB
+download earth-guidance-v2 gfswave_2026-08.json 0.0 MB
+download earth-guidance-v2 gfswave_2026-08.npz 1.6 MB
+download earth-guidance-v2 gfswave_2026-09.json 0.0 MB
+download earth-guidance-v2 gfswave_2026-09.npz 1.5 MB
+download earth-guidance-v2 gfswave_2026-10.json 0.0 MB
+download earth-guidance-v2 gfswave_2026-10.npz 1.6 MB
+download earth-guidance-v2 gfswave_2026-11.json 0.0 MB
+download earth-guidance-v2 gfswave_2026-11.npz 1.6 MB
+download earth-guidance-v2 gfs_202601.npz 24.4 MB
+download earth-guidance-v2 gfs_202602.npz 22.0 MB
+download earth-guidance-v2 gfs_202603.npz 24.2 MB
+download earth-guidance-v2 gfs_202604.npz 23.3 MB
+download earth-guidance-v2 gfs_202605.npz 24.0 MB
+download earth-guidance-v2 gfs_202606.npz 23.2 MB
+download earth-guidance-v2 gfs_202607.npz 23.7 MB
+download earth-guidance-v2 gfs_202608.npz 23.8 MB
+download earth-guidance-v2 gfs_202609.npz 23.0 MB
+download earth-guidance-v2 gfs_202610.npz 23.7 MB
+download earth-guidance-v2 gfs_202611.npz 23.4 MB
+download earth-guidance-v2 ifs_202601.npz 22.0 MB
+download earth-guidance-v2 ifs_202602.npz 20.0 MB
+download earth-guidance-v2 ifs_202603.npz 21.6 MB
+download earth-guidance-v2 ifs_202604.npz 20.0 MB
+download earth-guidance-v2 ifs_202605.npz 21.3 MB
+download earth-guidance-v2 ifs_202606.npz 20.3 MB
+download earth-guidance-v2 ifs_202607.npz 21.1 MB
+download earth-guidance-v2 ifs_202608.npz 21.9 MB
+download earth-guidance-v2 ifs_202609.npz 20.7 MB
+download earth-guidance-v2 ifs_202610.npz 21.4 MB
+download earth-guidance-v2 ifs_202611.npz 20.7 MB
+download earth-guidance-v2 wam_2026.json 0.0 MB
+download earth-guidance-v2 wam_2026.npz 7.5 MB
+download earth-data-v2 air_0.json 0.0 MB
+download earth-data-v2 air_0.npz 1.5 MB
+download earth-data-v2 air_1.json 0.0 MB
+download earth-data-v2 air_1.npz 1.6 MB
+download earth-data-v2 air_2.json 0.0 MB
+download earth-data-v2 air_2.npz 1.6 MB
+download earth-data-v2 air_3.json 0.0 MB
+download earth-data-v2 air_3.npz 1.4 MB
+download earth-data-v2 air_4.json 0.0 MB
+download earth-data-v2 air_4.npz 1.4 MB
+download earth-data-v2 air_5.json 0.0 MB
+download earth-data-v2 air_5.npz 1.4 MB
+download earth-data-v2 air_6.json 0.0 MB
+download earth-data-v2 air_6.npz 1.4 MB
+download earth-data-v2 air_7.json 0.0 MB
+download earth-data-v2 air_7.npz 1.4 MB
+download earth-data-v2 air_in_0.json 0.0 MB
+download earth-data-v2 air_in_0.npz 1.7 MB
+download earth-data-v2 air_in_1.json 0.0 MB
+download earth-data-v2 air_in_1.npz 1.8 MB
+download earth-data-v2 air_in_2.json 0.0 MB
+download earth-data-v2 air_in_2.npz 1.8 MB
+download earth-data-v2 air_in_3.json 0.0 MB
+download earth-data-v2 air_in_3.npz 1.9 MB
+download earth-data-v2 air_in_4.json 0.0 MB
+download earth-data-v2 air_in_4.npz 2.0 MB
+download earth-data-v2 air_in_5.json 0.0 MB
+download earth-data-v2 air_in_5.npz 1.8 MB
+download earth-data-v2 air_in_6.json 0.0 MB
+download earth-data-v2 air_in_6.npz 1.7 MB
+download earth-data-v2 air_in_7.json 0.0 MB
+download earth-data-v2 air_in_7.npz 1.7 MB
+download earth-data-v2 ocean.json 0.0 MB
+download earth-data-v2 ocean.npz 4.2 MB
+download earth-data-v2 rivers.json 0.0 MB
+download earth-data-v2 rivers.npz 5.7 MB
+download earth-data-v2 sealevel.json 0.0 MB
+download earth-data-v2 sealevel.npz 2.6 MB
+download earth-data-v2 uscrn.json 0.0 MB
+download earth-data-v2 uscrn.npz 7.5 MB
+download earth-data-v2 wx_2026.json 0.0 MB
+download earth-data-v2 wx_2026.npz 253.3 MB
+releases ok
+v1 checkpoint sha256 4eab8ad2ea8d444fbe5ceb8ac34e03021c0de4ee6c4edb18d32145fb9161839b
+v2 checkpoint (opponent) sha256 5a598344cbf470b14bdb73f3811ac2eeb7ef241a46f390c2d053f993faee1cbe
+19:09:30 PREREG_EARTH_V3 variant v3: weather guidance 30 channels, per-system dropout 0.3, seed 901, split ('2026-09-01', '2026-12-01', '2027-03-01')
+19:09:30 weather: 13 GB RAM, using the on-disk path
+19:11:55   weather 2014 written to /content/wx_Z.npy
+19:12:13   weather 2015 written to /content/wx_Z.npy
+19:12:31   weather 2016 written to /content/wx_Z.npy
+19:12:50   weather 2017 written to /content/wx_Z.npy
+19:13:07   weather 2018 written to /content/wx_Z.npy
+19:13:25   weather 2019 written to /content/wx_Z.npy
+19:13:42   weather 2020 written to /content/wx_Z.npy
+19:14:02   weather 2021 written to /content/wx_Z.npy
+19:14:21   weather 2022 written to /content/wx_Z.npy
+19:14:55   weather 2023 written to /content/wx_Z.npy
+19:15:30   weather 2024 written to /content/wx_Z.npy
+19:16:02   weather 2025 written to /content/wx_Z.npy
+19:16:06 weather: 8791 sites x 105192 h x 5 vars; present 0.676; split {'train': (0, 87648), 'val': (87648, 96432), 'test': (96432, 105192)}
+19:16:21 air: 1281 sites x 105192 h x 3 vars; present 0.107; split {'train': (0, 87648), 'val': (87648, 96432), 'test': (96432, 105192)}
+19:16:25 ocean: 376 sites x 105192 h x 3 vars; present 0.491; split {'train': (0, 87648), 'val': (87648, 96432), 'test': (96432, 105192)}
+19:16:26 sealevel: 4 sites left out (< 5% of training steps present): [np.str_('uhslc289'), np.str_('uhslc429'), np.str_('uhslc434'), np.str_('uhslc545')]
+19:16:26 sealevel: 200 sites x 105192 h x 1 vars; present 0.884; split {'train': (0, 87648), 'val': (87648, 96432), 'test': (96432, 105192)}
+19:16:30 uscrn: 155 sites x 105192 h x 7 vars; present 0.777; split {'train': (0, 87648), 'val': (87648, 96432), 'test': (96432, 105192)}
+19:16:31 rivers: 137 sites left out (< 5% of training steps present): [np.str_('01029100'), np.str_('011151843'), np.str_('0112779610'), np.str_('01573684'), np.str_('01576381'), np.str_('0163287828'), np.str_('01671200'), np.str_('02086799'), np.str_('02103770'), np.str_('0215329875'), np.str_('0216239615'), np.str_('021624101')]
+19:16:35 rivers: 8478 sites x 4383 D x 1 vars; present 0.933; split {'train': (0, 3652), 'val': (3652, 4018), 'test': (4018, 4383)}
+19:16:35 slow: 7 sites x 912 M x 1 vars; present 0.857; split {'train': (0, 780), 'val': (780, 816), 'test': (816, 912)}
+/content/pwm/atlas/earth/colab_earth_v3.sh: line 39:  7027 Killed                  python3 -u atlas/earth/train_earth_v3.py --variant "$1" --tag "$2" --v1-ckpt "$ATLAS_OUT/earth10m_best.pt" --steps 40000 --nwp "$NWP_DATA" --guide-dir "$EARTH_GUIDE" --extend "$EARTH_V2" 2>&1
+      7028 Done                    | tee -a "$ATLAS_OUT/$2.log"
+name, memory.total [MiB]
+Tesla T4, 15360 MiB
+RAM 53 GB
+download earth-data-v1 air_0.json 0.0 MB
+download earth-data-v1 air_0.npz 5.0 MB
+download earth-data-v1 air_1.json 0.0 MB
+download earth-data-v1 air_1.npz 5.1 MB
+download earth-data-v1 air_2.json 0.0 MB
+download earth-data-v1 air_2.npz 4.9 MB
+download earth-data-v1 air_3.json 0.0 MB
+download earth-data-v1 air_3.npz 4.6 MB
+download earth-data-v1 air_4.json 0.0 MB
+download earth-data-v1 air_4.npz 4.6 MB
+download earth-data-v1 air_5.json 0.0 MB
+download earth-data-v1 air_5.npz 4.8 MB
+download earth-data-v1 air_6.json 0.0 MB
+download earth-data-v1 air_6.npz 4.6 MB
+download earth-data-v1 air_7.json 0.0 MB
+download earth-data-v1 air_7.npz 4.6 MB
+download earth-data-v1 air_india_sites.json 0.1 MB
+download earth-data-v1 air_in_0.json 0.0 MB
+download earth-data-v1 air_in_0.npz 3.6 MB
+download earth-data-v1 air_in_1.json 0.0 MB
+download earth-data-v1 air_in_1.npz 3.8 MB
+download earth-data-v1 air_in_2.json 0.0 MB
+download earth-data-v1 air_in_2.npz 3.7 MB
+download earth-data-v1 air_in_3.json 0.0 MB
+download earth-data-v1 air_in_3.npz 3.9 MB
+download earth-data-v1 air_in_4.json 0.0 MB
+download earth-data-v1 air_in_4.npz 3.8 MB
+download earth-data-v1 air_in_5.json 0.0 MB
+download earth-data-v1 air_in_5.npz 3.9 MB
+download earth-data-v1 air_in_6.json 0.0 MB
+download earth-data-v1 air_in_6.npz 3.7 MB
+download earth-data-v1 air_in_7.json 0.0 MB
+download earth-data-v1 air_in_7.npz 3.6 MB
+download earth-data-v1 air_sites.json 0.1 MB
+download earth-data-v1 ocean.json 0.0 MB
+download earth-data-v1 ocean.npz 54.3 MB
+download earth-data-v1 rivers.json 0.0 MB
+download earth-data-v1 rivers.npz 66.2 MB
+download earth-data-v1 sealevel.json 0.0 MB
+download earth-data-v1 sealevel.npz 33.6 MB
+download earth-data-v1 slow.json 0.0 MB
+download earth-data-v1 slow.npz 0.0 MB
+download earth-data-v1 SUMMARY.md 0.0 MB
+download earth-data-v1 uscrn.json 0.0 MB
+download earth-data-v1 uscrn.npz 93.3 MB
+download earth-opponents-v1 cams_2025.json 0.0 MB
+download earth-opponents-v1 cams_2025.npz 22.4 MB
+download earth-opponents-v1 gfsrad_2025-01.json 0.0 MB
+download earth-opponents-v1 gfsrad_2025-01.npz 0.2 MB
+download earth-opponents-v1 gfsrad_2025-02.json 0.0 MB
+download earth-opponents-v1 gfsrad_2025-02.npz 0.2 MB
+download earth-opponents-v1 gfsrad_2025-03.json 0.0 MB
+download earth-opponents-v1 gfsrad_2025-03.npz 0.3 MB
+download earth-opponents-v1 gfsrad_2025-04.json 0.0 MB
+download earth-opponents-v1 gfsrad_2025-04.npz 0.3 MB
+download earth-opponents-v1 gfsrad_2025-05.json 0.0 MB
+download earth-opponents-v1 gfsrad_2025-05.npz 0.3 MB
+download earth-opponents-v1 gfsrad_2025-06.json 0.0 MB
+download earth-opponents-v1 gfsrad_2025-06.npz 0.3 MB
+download earth-opponents-v1 gfsrad_2025-07.json 0.0 MB
+download earth-opponents-v1 gfsrad_2025-07.npz 0.3 MB
+download earth-opponents-v1 gfsrad_2025-08.json 0.0 MB
+download earth-opponents-v1 gfsrad_2025-08.npz 0.3 MB
+download earth-opponents-v1 gfsrad_2025-09.json 0.0 MB
+download earth-opponents-v1 gfsrad_2025-09.npz 0.3 MB
+download earth-opponents-v1 gfsrad_2025-10.json 0.0 MB
+download earth-opponents-v1 gfsrad_2025-10.npz 0.3 MB
+download earth-opponents-v1 gfsrad_2025-11.json 0.0 MB
+download earth-opponents-v1 gfsrad_2025-11.npz 0.2 MB
+download earth-opponents-v1 gfsrad_2025-12.json 0.0 MB
+download earth-opponents-v1 gfsrad_2025-12.npz 0.2 MB
+download earth-opponents-v1 gfssoil_2025-01.json 0.0 MB
+download earth-opponents-v1 gfssoil_2025-01.npz 0.3 MB
+download earth-opponents-v1 gfssoil_2025-02.json 0.0 MB
+download earth-opponents-v1 gfssoil_2025-02.npz 0.3 MB
+download earth-opponents-v1 gfssoil_2025-03.json 0.0 MB
+download earth-opponents-v1 gfssoil_2025-03.npz 0.3 MB
+download earth-opponents-v1 gfssoil_2025-04.json 0.0 MB
+download earth-opponents-v1 gfssoil_2025-04.npz 0.3 MB
+download earth-opponents-v1 gfssoil_2025-05.json 0.0 MB
+download earth-opponents-v1 gfssoil_2025-05.npz 0.3 MB
+download earth-opponents-v1 gfssoil_2025-06.json 0.0 MB
+download earth-opponents-v1 gfssoil_2025-06.npz 0.3 MB
+download earth-opponents-v1 gfssoil_2025-07.json 0.0 MB
+download earth-opponents-v1 gfssoil_2025-07.npz 0.3 MB
+download earth-opponents-v1 gfssoil_2025-08.json 0.0 MB
+download earth-opponents-v1 gfssoil_2025-08.npz 0.3 MB
+download earth-opponents-v1 gfssoil_2025-09.json 0.0 MB
+download earth-opponents-v1 gfssoil_2025-09.npz 0.3 MB
+download earth-opponents-v1 gfssoil_2025-10.json 0.0 MB
+download earth-opponents-v1 gfssoil_2025-10.npz 0.3 MB
+download earth-opponents-v1 gfssoil_2025-11.json 0.0 MB
+download earth-opponents-v1 gfssoil_2025-11.npz 0.3 MB
+download earth-opponents-v1 gfssoil_2025-12.json 0.0 MB
+download earth-opponents-v1 gfssoil_2025-12.npz 0.3 MB
+download earth-opponents-v1 gfswave_2025-01.json 0.0 MB
+download earth-opponents-v1 gfswave_2025-01.npz 1.6 MB
+download earth-opponents-v1 gfswave_2025-02.json 0.0 MB
+download earth-opponents-v1 gfswave_2025-02.npz 1.4 MB
+download earth-opponents-v1 gfswave_2025-03.json 0.0 MB
+download earth-opponents-v1 gfswave_2025-03.npz 1.6 MB
+download earth-opponents-v1 gfswave_2025-04.json 0.0 MB
+download earth-opponents-v1 gfswave_2025-04.npz 1.5 MB
+download earth-opponents-v1 gfswave_2025-05.json 0.0 MB
+download earth-opponents-v1 gfswave_2025-05.npz 1.6 MB
+download earth-opponents-v1 gfswave_2025-06.json 0.0 MB
+download earth-opponents-v1 gfswave_2025-06.npz 1.5 MB
+download earth-opponents-v1 gfswave_2025-07.json 0.0 MB
+download earth-opponents-v1 gfswave_2025-07.npz 1.6 MB
+download earth-opponents-v1 gfswave_2025-08.json 0.0 MB
+download earth-opponents-v1 gfswave_2025-08.npz 1.6 MB
+download earth-opponents-v1 gfswave_2025-09.json 0.0 MB
+download earth-opponents-v1 gfswave_2025-09.npz 1.5 MB
+download earth-opponents-v1 gfswave_2025-10.json 0.0 MB
+download earth-opponents-v1 gfswave_2025-10.npz 1.6 MB
+download earth-opponents-v1 gfswave_2025-11.json 0.0 MB
+download earth-opponents-v1 gfswave_2025-11.npz 1.6 MB
+download earth-opponents-v1 gfswave_2025-12.json 0.0 MB
+download earth-opponents-v1 gfswave_2025-12.npz 1.6 MB
+download earth-opponents-v1 wam_2025.json 0.0 MB
+download earth-opponents-v1 wam_2025.npz 8.3 MB
+download earth-guidance-v2 aifs_202601.npz 12.3 MB
+download earth-guidance-v2 aifs_202602.npz 11.4 MB
+download earth-guidance-v2 aifs_202603.npz 12.3 MB
+download earth-guidance-v2 aifs_202604.npz 12.2 MB
+download earth-guidance-v2 aifs_202605.npz 12.4 MB
+download earth-guidance-v2 aifs_202606.npz 11.7 MB
+download earth-guidance-v2 aifs_202607.npz 12.0 MB
+download earth-guidance-v2 aifs_202608.npz 12.1 MB
+download earth-guidance-v2 aifs_202609.npz 11.7 MB
+download earth-guidance-v2 aifs_202610.npz 12.1 MB
+download earth-guidance-v2 aifs_202611.npz 12.2 MB
+download earth-guidance-v2 cams_2026.json 0.0 MB
+download earth-guidance-v2 cams_2026.npz 20.5 MB
+download earth-guidance-v2 gfsrad_2024-02.json 0.0 MB
+download earth-guidance-v2 gfsrad_2024-02.npz 0.2 MB
+download earth-guidance-v2 gfsrad_2024-03.json 0.0 MB
+download earth-guidance-v2 gfsrad_2024-03.npz 0.3 MB
+download earth-guidance-v2 gfsrad_2024-04.json 0.0 MB
+download earth-guidance-v2 gfsrad_2024-04.npz 0.3 MB
+download earth-guidance-v2 gfsrad_2024-05.json 0.0 MB
+download earth-guidance-v2 gfsrad_2024-05.npz 0.3 MB
+download earth-guidance-v2 gfsrad_2024-06.json 0.0 MB
+download earth-guidance-v2 gfsrad_2024-06.npz 0.3 MB
+download earth-guidance-v2 gfsrad_2024-07.json 0.0 MB
+download earth-guidance-v2 gfsrad_2024-07.npz 0.3 MB
+download earth-guidance-v2 gfsrad_2024-08.json 0.0 MB
+download earth-guidance-v2 gfsrad_2024-08.npz 0.3 MB
+download earth-guidance-v2 gfsrad_2024-09.json 0.0 MB
+download earth-guidance-v2 gfsrad_2024-09.npz 0.3 MB
+download earth-guidance-v2 gfsrad_2024-10.json 0.0 MB
+download earth-guidance-v2 gfsrad_2024-10.npz 0.3 MB
+download earth-guidance-v2 gfsrad_2024-11.json 0.0 MB
+download earth-guidance-v2 gfsrad_2024-11.npz 0.2 MB
+download earth-guidance-v2 gfsrad_2024-12.json 0.0 MB
+download earth-guidance-v2 gfsrad_2024-12.npz 0.2 MB
+download earth-guidance-v2 gfsrad_2026-01.json 0.0 MB
+download earth-guidance-v2 gfsrad_2026-01.npz 0.2 MB
+download earth-guidance-v2 gfsrad_2026-02.json 0.0 MB
+download earth-guidance-v2 gfsrad_2026-02.npz 0.2 MB
+download earth-guidance-v2 gfsrad_2026-03.json 0.0 MB
+download earth-guidance-v2 gfsrad_2026-03.npz 0.3 MB
+download earth-guidance-v2 gfsrad_2026-04.json 0.0 MB
+download earth-guidance-v2 gfsrad_2026-04.npz 0.3 MB
+download earth-guidance-v2 gfsrad_2026-05.json 0.0 MB
+download earth-guidance-v2 gfsrad_2026-05.npz 0.3 MB
+download earth-guidance-v2 gfsrad_2026-06.json 0.0 MB
+download earth-guidance-v2 gfsrad_2026-06.npz 0.3 MB
+download earth-guidance-v2 gfsrad_2026-07.json 0.0 MB
+download earth-guidance-v2 gfsrad_2026-07.npz 0.3 MB
+download earth-guidance-v2 gfsrad_2026-08.json 0.0 MB
+download earth-guidance-v2 gfsrad_2026-08.npz 0.3 MB
+download earth-guidance-v2 gfsrad_2026-09.json 0.0 MB
+download earth-guidance-v2 gfsrad_2026-09.npz 0.3 MB
+download earth-guidance-v2 gfsrad_2026-10.json 0.0 MB
+download earth-guidance-v2 gfsrad_2026-10.npz 0.3 MB
+download earth-guidance-v2 gfsrad_2026-11.json 0.0 MB
+download earth-guidance-v2 gfsrad_2026-11.npz 0.2 MB
+download earth-guidance-v2 gfssoil_2024-02.json 0.0 MB
+download earth-guidance-v2 gfssoil_2024-02.npz 0.3 MB
+download earth-guidance-v2 gfssoil_2024-03.json 0.0 MB
+download earth-guidance-v2 gfssoil_2024-03.npz 0.3 MB
+download earth-guidance-v2 gfssoil_2024-04.json 0.0 MB
+download earth-guidance-v2 gfssoil_2024-04.npz 0.3 MB
+download earth-guidance-v2 gfssoil_2024-05.json 0.0 MB
+download earth-guidance-v2 gfssoil_2024-05.npz 0.3 MB
+download earth-guidance-v2 gfssoil_2024-06.json 0.0 MB
+download earth-guidance-v2 gfssoil_2024-06.npz 0.3 MB
+download earth-guidance-v2 gfssoil_2024-07.json 0.0 MB
+download earth-guidance-v2 gfssoil_2024-07.npz 0.3 MB
+download earth-guidance-v2 gfssoil_2024-08.json 0.0 MB
+download earth-guidance-v2 gfssoil_2024-08.npz 0.3 MB
+download earth-guidance-v2 gfssoil_2024-09.json 0.0 MB
+download earth-guidance-v2 gfssoil_2024-09.npz 0.3 MB
+download earth-guidance-v2 gfssoil_2024-10.json 0.0 MB
+download earth-guidance-v2 gfssoil_2024-10.npz 0.3 MB
+download earth-guidance-v2 gfssoil_2024-11.json 0.0 MB
+download earth-guidance-v2 gfssoil_2024-11.npz 0.3 MB
+download earth-guidance-v2 gfssoil_2024-12.json 0.0 MB
+download earth-guidance-v2 gfssoil_2024-12.npz 0.3 MB
+download earth-guidance-v2 gfssoil_2026-01.json 0.0 MB
+download earth-guidance-v2 gfssoil_2026-01.npz 0.3 MB
+download earth-guidance-v2 gfssoil_2026-02.json 0.0 MB
+download earth-guidance-v2 gfssoil_2026-02.npz 0.3 MB
+download earth-guidance-v2 gfssoil_2026-03.json 0.0 MB
+download earth-guidance-v2 gfssoil_2026-03.npz 0.3 MB
+download earth-guidance-v2 gfssoil_2026-04.json 0.0 MB
+download earth-guidance-v2 gfssoil_2026-04.npz 0.3 MB
+download earth-guidance-v2 gfssoil_2026-05.json 0.0 MB
+download earth-guidance-v2 gfssoil_2026-05.npz 0.3 MB
+download earth-guidance-v2 gfssoil_2026-06.json 0.0 MB
+download earth-guidance-v2 gfssoil_2026-06.npz 0.3 MB
+download earth-guidance-v2 gfssoil_2026-07.json 0.0 MB
+download earth-guidance-v2 gfssoil_2026-07.npz 0.3 MB
+download earth-guidance-v2 gfssoil_2026-08.json 0.0 MB
+download earth-guidance-v2 gfssoil_2026-08.npz 0.3 MB
+download earth-guidance-v2 gfssoil_2026-09.json 0.0 MB
+download earth-guidance-v2 gfssoil_2026-09.npz 0.3 MB
+download earth-guidance-v2 gfssoil_2026-10.json 0.0 MB
+download earth-guidance-v2 gfssoil_2026-10.npz 0.3 MB
+download earth-guidance-v2 gfssoil_2026-11.json 0.0 MB
+download earth-guidance-v2 gfssoil_2026-11.npz 0.3 MB
+download earth-guidance-v2 gfswave_2024-02.json 0.0 MB
+download earth-guidance-v2 gfswave_2024-02.npz 1.5 MB
+download earth-guidance-v2 gfswave_2024-03.json 0.0 MB
+download earth-guidance-v2 gfswave_2024-03.npz 1.6 MB
+download earth-guidance-v2 gfswave_2024-04.json 0.0 MB
+download earth-guidance-v2 gfswave_2024-04.npz 1.5 MB
+download earth-guidance-v2 gfswave_2024-05.json 0.0 MB
+download earth-guidance-v2 gfswave_2024-05.npz 1.6 MB
+download earth-guidance-v2 gfswave_2024-06.json 0.0 MB
+download earth-guidance-v2 gfswave_2024-06.npz 1.5 MB
+download earth-guidance-v2 gfswave_2024-07.json 0.0 MB
+download earth-guidance-v2 gfswave_2024-07.npz 1.6 MB
+download earth-guidance-v2 gfswave_2024-08.json 0.0 MB
+download earth-guidance-v2 gfswave_2024-08.npz 1.6 MB
+download earth-guidance-v2 gfswave_2024-09.json 0.0 MB
+download earth-guidance-v2 gfswave_2024-09.npz 1.5 MB
+download earth-guidance-v2 gfswave_2024-10.json 0.0 MB
+download earth-guidance-v2 gfswave_2024-10.npz 1.6 MB
+download earth-guidance-v2 gfswave_2024-11.json 0.0 MB
+download earth-guidance-v2 gfswave_2024-11.npz 1.5 MB
+download earth-guidance-v2 gfswave_2024-12.json 0.0 MB
+download earth-guidance-v2 gfswave_2024-12.npz 1.6 MB
+download earth-guidance-v2 gfswave_2026-01.json 0.0 MB
+download earth-guidance-v2 gfswave_2026-01.npz 1.6 MB
+download earth-guidance-v2 gfswave_2026-02.json 0.0 MB
+download earth-guidance-v2 gfswave_2026-02.npz 1.4 MB
+download earth-guidance-v2 gfswave_2026-03.json 0.0 MB
+download earth-guidance-v2 gfswave_2026-03.npz 1.6 MB
+download earth-guidance-v2 gfswave_2026-04.json 0.0 MB
+download earth-guidance-v2 gfswave_2026-04.npz 1.5 MB
+download earth-guidance-v2 gfswave_2026-05.json 0.0 MB
+download earth-guidance-v2 gfswave_2026-05.npz 1.6 MB
+download earth-guidance-v2 gfswave_2026-06.json 0.0 MB
+download earth-guidance-v2 gfswave_2026-06.npz 1.5 MB
+download earth-guidance-v2 gfswave_2026-07.json 0.0 MB
+download earth-guidance-v2 gfswave_2026-07.npz 1.6 MB
+download earth-guidance-v2 gfswave_2026-08.json 0.0 MB
+download earth-guidance-v2 gfswave_2026-08.npz 1.6 MB
+download earth-guidance-v2 gfswave_2026-09.json 0.0 MB
+download earth-guidance-v2 gfswave_2026-09.npz 1.5 MB
+download earth-guidance-v2 gfswave_2026-10.json 0.0 MB
+download earth-guidance-v2 gfswave_2026-10.npz 1.6 MB
+download earth-guidance-v2 gfswave_2026-11.json 0.0 MB
+download earth-guidance-v2 gfswave_2026-11.npz 1.6 MB
+download earth-guidance-v2 gfs_202601.npz 24.4 MB
+download earth-guidance-v2 gfs_202602.npz 22.0 MB
+download earth-guidance-v2 gfs_202603.npz 24.2 MB
+download earth-guidance-v2 gfs_202604.npz 23.3 MB
+download earth-guidance-v2 gfs_202605.npz 24.0 MB
+download earth-guidance-v2 gfs_202606.npz 23.2 MB
+download earth-guidance-v2 gfs_202607.npz 23.7 MB
+download earth-guidance-v2 gfs_202608.npz 23.8 MB
+download earth-guidance-v2 gfs_202609.npz 23.0 MB
+download earth-guidance-v2 gfs_202610.npz 23.7 MB
+download earth-guidance-v2 gfs_202611.npz 23.4 MB
+download earth-guidance-v2 ifs_202601.npz 22.0 MB
+download earth-guidance-v2 ifs_202602.npz 20.0 MB
+download earth-guidance-v2 ifs_202603.npz 21.6 MB
+download earth-guidance-v2 ifs_202604.npz 20.0 MB
+download earth-guidance-v2 ifs_202605.npz 21.3 MB
+download earth-guidance-v2 ifs_202606.npz 20.3 MB
+download earth-guidance-v2 ifs_202607.npz 21.1 MB
+download earth-guidance-v2 ifs_202608.npz 21.9 MB
+download earth-guidance-v2 ifs_202609.npz 20.7 MB
+download earth-guidance-v2 ifs_202610.npz 21.4 MB
+download earth-guidance-v2 ifs_202611.npz 20.7 MB
+download earth-guidance-v2 wam_2026.json 0.0 MB
+download earth-guidance-v2 wam_2026.npz 7.5 MB
+download earth-data-v2 air_0.json 0.0 MB
+download earth-data-v2 air_0.npz 1.5 MB
+download earth-data-v2 air_1.json 0.0 MB
+download earth-data-v2 air_1.npz 1.6 MB
+download earth-data-v2 air_2.json 0.0 MB
+download earth-data-v2 air_2.npz 1.6 MB
+download earth-data-v2 air_3.json 0.0 MB
+download earth-data-v2 air_3.npz 1.4 MB
+download earth-data-v2 air_4.json 0.0 MB
+download earth-data-v2 air_4.npz 1.4 MB
+download earth-data-v2 air_5.json 0.0 MB
+download earth-data-v2 air_5.npz 1.4 MB
+download earth-data-v2 air_6.json 0.0 MB
+download earth-data-v2 air_6.npz 1.4 MB
+download earth-data-v2 air_7.json 0.0 MB
+download earth-data-v2 air_7.npz 1.4 MB
+download earth-data-v2 air_in_0.json 0.0 MB
+download earth-data-v2 air_in_0.npz 1.7 MB
+download earth-data-v2 air_in_1.json 0.0 MB
+download earth-data-v2 air_in_1.npz 1.8 MB
+download earth-data-v2 air_in_2.json 0.0 MB
+download earth-data-v2 air_in_2.npz 1.8 MB
+download earth-data-v2 air_in_3.json 0.0 MB
+download earth-data-v2 air_in_3.npz 1.9 MB
+download earth-data-v2 air_in_4.json 0.0 MB
+download earth-data-v2 air_in_4.npz 2.0 MB
+download earth-data-v2 air_in_5.json 0.0 MB
+download earth-data-v2 air_in_5.npz 1.8 MB
+download earth-data-v2 air_in_6.json 0.0 MB
+download earth-data-v2 air_in_6.npz 1.7 MB
+download earth-data-v2 air_in_7.json 0.0 MB
+download earth-data-v2 air_in_7.npz 1.7 MB
+download earth-data-v2 ocean.json 0.0 MB
+download earth-data-v2 ocean.npz 4.2 MB
+download earth-data-v2 rivers.json 0.0 MB
+download earth-data-v2 rivers.npz 5.7 MB
+download earth-data-v2 sealevel.json 0.0 MB
+download earth-data-v2 sealevel.npz 2.6 MB
+download earth-data-v2 uscrn.json 0.0 MB
+download earth-data-v2 uscrn.npz 7.5 MB
+download earth-data-v2 wx_2026.json 0.0 MB
+download earth-data-v2 wx_2026.npz 253.3 MB
+releases ok
+v1 checkpoint sha256 4eab8ad2ea8d444fbe5ceb8ac34e03021c0de4ee6c4edb18d32145fb9161839b
+v2 checkpoint (opponent) sha256 5a598344cbf470b14bdb73f3811ac2eeb7ef241a46f390c2d053f993faee1cbe
+19:54:13 PREREG_EARTH_V3 variant v3: weather guidance 30 channels, per-system dropout 0.3, seed 901, split ('2026-09-01', '2026-12-01', '2027-03-01')
+19:57:29 weather: 8791 sites x 105192 h x 5 vars; present 0.676; split {'train': (0, 87648), 'val': (87648, 96432), 'test': (96432, 105192)}
+19:57:40 air: 1281 sites x 105192 h x 3 vars; present 0.107; split {'train': (0, 87648), 'val': (87648, 96432), 'test': (96432, 105192)}
+19:57:44 ocean: 376 sites x 105192 h x 3 vars; present 0.491; split {'train': (0, 87648), 'val': (87648, 96432), 'test': (96432, 105192)}
+19:57:44 sealevel: 4 sites left out (< 5% of training steps present): [np.str_('uhslc289'), np.str_('uhslc429'), np.str_('uhslc434'), np.str_('uhslc545')]
+19:57:45 sealevel: 200 sites x 105192 h x 1 vars; present 0.884; split {'train': (0, 87648), 'val': (87648, 96432), 'test': (96432, 105192)}
+19:57:48 uscrn: 155 sites x 105192 h x 7 vars; present 0.777; split {'train': (0, 87648), 'val': (87648, 96432), 'test': (96432, 105192)}
+19:57:49 rivers: 137 sites left out (< 5% of training steps present): [np.str_('01029100'), np.str_('011151843'), np.str_('0112779610'), np.str_('01573684'), np.str_('01576381'), np.str_('0163287828'), np.str_('01671200'), np.str_('02086799'), np.str_('02103770'), np.str_('0215329875'), np.str_('0216239615'), np.str_('021624101')]
+19:57:52 rivers: 8478 sites x 4383 D x 1 vars; present 0.933; split {'train': (0, 3652), 'val': (3652, 4018), 'test': (4018, 4383)}
+19:57:52 slow: 7 sites x 912 M x 1 vars; present 0.857; split {'train': (0, 780), 'val': (780, 816), 'test': (816, 912)}
+19:58:03 weather: + 8016 steps of 2026 (8791/8791 sites matched); steps 105192 -> 113208; test (96432, 105192)
+19:58:04 air: + 8016 steps of 2026 (1281/1281 sites matched); steps 105192 -> 113208; test (96432, 105192)
+19:58:05 ocean: + 8016 steps of 2026 (376/376 sites matched); steps 105192 -> 113208; test (96432, 105192)
+19:58:05 sealevel: + 8016 steps of 2026 (200/200 sites matched); steps 105192 -> 113208; test (96432, 105192)
+19:58:05 uscrn: + 8016 steps of 2026 (155/155 sites matched); steps 105192 -> 113208; test (96432, 105192)
+19:58:05 rivers: + 334 steps of 2026 (8478/8478 sites matched); steps 4383 -> 4717; test (4018, 4383)
+20:01:04 guidance weather ifs: 999 days with a run
+20:03:52 guidance weather gfs: 1034 days with a run
+20:08:11 guidance weather aifs: 991 days with a run
+20:08:11 guidance weather: 999 of 1124 days, site-days present 0.889
+20:09:26 guidance weather (v3): trailing 30-day bias, |b| mean T ifs 0.91 gfs 1.14 aifs 0.45
+20:09:27 guidance ocean: 1034 of 1124 days, site-days present 0.694
+20:09:28 guidance uscrn: 1034 of 1124 days, site-days present 0.920
+20:09:29 Atlas-Earth-10M-H: ['weather', 'air', 'ocean', 'sealevel', 'uscrn', 'rivers', 'slow']; d=448; 9,944,048 trainable parameters (limit 10,000,000); v1 /content/drive/MyDrive/PWM-EARTH/runs/earth10m_best.pt sha256 4eab8ad2ea8d444fbe5ceb8ac34e03021c0de4ee6c4edb18d32145fb9161839b
+20:09:30 function-preserving check: max |v2 - v1| at step 0 = 0
+20:09:41 resumed at step 26000, best 0.20157
+20:10:35 step 26200 air loss 0.1041 lr 7.98e-05 0.270s/step
+20:11:30 step 26400 weather loss 0.0835 lr 7.77e-05 0.276s/step
+20:12:28 step 26600 weather loss 0.0838 lr 7.57e-05 0.288s/step
+20:13:22 step 26800 weather loss 0.0812 lr 7.36e-05 0.269s/step
+20:14:21 step 27000 rivers loss 0.1284 lr 7.16e-05 0.295s/step
+20:15:18 step 27200 weather loss 0.0809 lr 6.96e-05 0.285s/step
+20:16:19 step 27400 weather loss 0.0811 lr 6.76e-05 0.304s/step
+20:17:16 step 27600 ocean loss 0.0574 lr 6.57e-05 0.287s/step
+20:18:16 step 27800 ocean loss 0.0601 lr 6.37e-05 0.299s/step
+20:19:14 step 28000 ocean loss 0.0616 lr 6.18e-05 0.288s/step
+20:19:21 VAL step 28000: mean 0.20162 weather 0.2064 air 0.2296 ocean 0.2110 sealevel 0.1744 uscrn 0.0976 rivers 0.2908
+20:20:20 step 28200 uscrn loss 0.0473 lr 5.99e-05 0.330s/step
+20:21:18 step 28400 air loss 0.0806 lr 5.81e-05 0.292s/step
+20:22:15 step 28600 weather loss 0.0861 lr 5.62e-05 0.282s/step
+20:23:12 step 28800 weather loss 0.0823 lr 5.44e-05 0.288s/step
+20:24:06 step 29000 rivers loss 0.1174 lr 5.26e-05 0.269s/step
+20:25:04 step 29200 air loss 0.0811 lr 5.08e-05 0.289s/step
+20:26:03 step 29400 rivers loss 0.1361 lr 4.90e-05 0.293s/step
+20:27:04 step 29600 weather loss 0.0791 lr 4.73e-05 0.306s/step
+20:28:01 step 29800 rivers loss 0.1342 lr 4.56e-05 0.285s/step
+20:28:58 step 30000 weather loss 0.0857 lr 4.39e-05 0.286s/step
+20:29:05 VAL step 30000: mean 0.20151 weather 0.2060 air 0.2297 ocean 0.2110 sealevel 0.1737 uscrn 0.0974 rivers 0.2913
+20:29:05   new best -> /content/drive/MyDrive/PWM-EARTH/runs/earth10mA_best.pt
+20:30:02 step 30200 air loss 0.0895 lr 4.23e-05 0.320s/step
+20:30:57 step 30400 weather loss 0.0814 lr 4.07e-05 0.277s/step
+20:31:56 step 30600 ocean loss 0.0596 lr 3.91e-05 0.292s/step
+20:33:01 step 30800 weather loss 0.0824 lr 3.75e-05 0.328s/step
+20:34:00 step 31000 ocean loss 0.0570 lr 3.59e-05 0.294s/step
+20:34:59 step 31200 weather loss 0.0803 lr 3.44e-05 0.296s/step
+20:35:54 step 31400 weather loss 0.0808 lr 3.29e-05 0.271s/step
+20:36:51 step 31600 rivers loss 0.1123 lr 3.15e-05 0.290s/step
+20:37:46 step 31800 weather loss 0.0813 lr 3.00e-05 0.273s/step
+20:38:48 step 32000 air loss 0.0902 lr 2.86e-05 0.311s/step
+20:38:55 VAL step 32000: mean 0.20123 weather 0.2057 air 0.2301 ocean 0.2104 sealevel 0.1735 uscrn 0.0976 rivers 0.2900
+20:38:55   new best -> /content/drive/MyDrive/PWM-EARTH/runs/earth10mA_best.pt
+20:39:56 step 32200 weather loss 0.0806 lr 2.73e-05 0.340s/step
+20:40:57 step 32400 weather loss 0.0809 lr 2.59e-05 0.305s/step
+20:41:56 step 32600 uscrn loss 0.0446 lr 2.46e-05 0.295s/step
+20:42:55 step 32800 weather loss 0.0786 lr 2.34e-05 0.293s/step
+20:43:55 step 33000 air loss 0.1091 lr 2.21e-05 0.300s/step
+20:44:52 step 33200 ocean loss 0.0589 lr 2.09e-05 0.284s/step
+20:45:47 step 33400 rivers loss 0.1208 lr 1.97e-05 0.275s/step
+20:46:45 step 33600 weather loss 0.0769 lr 1.86e-05 0.294s/step
+20:47:40 step 33800 rivers loss 0.1101 lr 1.74e-05 0.273s/step
+20:48:41 step 34000 sealevel loss 0.0540 lr 1.63e-05 0.306s/step
+20:48:48 VAL step 34000: mean 0.20108 weather 0.2055 air 0.2297 ocean 0.2103 sealevel 0.1729 uscrn 0.0977 rivers 0.2903
+20:48:48   new best -> /content/drive/MyDrive/PWM-EARTH/runs/earth10mA_best.pt
+20:49:44 step 34200 uscrn loss 0.0510 lr 1.53e-05 0.316s/step
+20:50:45 step 34400 uscrn loss 0.0496 lr 1.43e-05 0.302s/step
+20:51:45 step 34600 air loss 0.0844 lr 1.33e-05 0.302s/step
+20:52:40 step 34800 air loss 0.0828 lr 1.23e-05 0.274s/step
+20:53:39 step 35000 weather loss 0.0765 lr 1.14e-05 0.294s/step
+20:54:36 step 35200 rivers loss 0.1139 lr 1.05e-05 0.284s/step
+20:55:30 step 35400 weather loss 0.0860 lr 9.68e-06 0.271s/step
+20:56:33 step 35600 rivers loss 0.1160 lr 8.87e-06 0.314s/step
+20:57:32 step 35800 air loss 0.0927 lr 8.09e-06 0.296s/step
+20:58:31 step 36000 weather loss 0.0825 lr 7.34e-06 0.296s/step
+20:58:38 VAL step 36000: mean 0.20110 weather 0.2054 air 0.2298 ocean 0.2105 sealevel 0.1727 uscrn 0.0973 rivers 0.2909
+20:59:35 step 36200 rivers loss 0.1261 lr 6.63e-06 0.318s/step
+21:00:36 step 36400 sealevel loss 0.0526 lr 5.96e-06 0.305s/step
+21:01:34 step 36600 weather loss 0.0809 lr 5.32e-06 0.291s/step
+21:02:31 step 36800 uscrn loss 0.0496 lr 4.71e-06 0.284s/step
+21:03:28 step 37000 weather loss 0.0812 lr 4.14e-06 0.286s/step
+21:04:26 step 37200 air loss 0.0827 lr 3.61e-06 0.293s/step
+21:05:22 step 37400 ocean loss 0.0605 lr 3.12e-06 0.279s/step
+21:06:20 step 37600 uscrn loss 0.0497 lr 2.66e-06 0.290s/step
+21:07:17 step 37800 uscrn loss 0.0612 lr 2.23e-06 0.281s/step
+21:08:13 step 38000 weather loss 0.0800 lr 1.85e-06 0.281s/step
+21:08:20 VAL step 38000: mean 0.20081 weather 0.2053 air 0.2295 ocean 0.2102 sealevel 0.1725 uscrn 0.0973 rivers 0.2900
+21:08:20   new best -> /content/drive/MyDrive/PWM-EARTH/runs/earth10mA_best.pt
+21:09:15 step 38200 weather loss 0.0782 lr 1.50e-06 0.310s/step
+21:10:12 step 38400 weather loss 0.0792 lr 1.18e-06 0.286s/step
+21:11:08 step 38600 air loss 0.0939 lr 9.06e-07 0.280s/step
+21:12:05 step 38800 air loss 0.0820 lr 6.66e-07 0.285s/step
+21:13:03 step 39000 weather loss 0.0801 lr 4.62e-07 0.289s/step
+21:14:01 step 39200 rivers loss 0.1239 lr 2.96e-07 0.290s/step
+21:14:57 step 39400 air loss 0.0738 lr 1.67e-07 0.281s/step
+21:15:57 step 39600 weather loss 0.0799 lr 7.40e-08 0.301s/step
+21:16:51 step 39800 weather loss 0.0792 lr 1.85e-08 0.269s/step
+21:17:50 step 40000 rivers loss 0.1177 lr 0.00e+00 0.294s/step
+21:17:56 VAL step 40000: mean 0.20080 weather 0.2053 air 0.2296 ocean 0.2102 sealevel 0.1725 uscrn 0.0973 rivers 0.2900
+21:17:57   new best -> /content/drive/MyDrive/PWM-EARTH/runs/earth10mA_best.pt
+21:17:57 done: best mean validation error 0.20080; checkpoint /content/drive/MyDrive/PWM-EARTH/runs/earth10mA_best.pt
+21:18:03 PREREG_EARTH_V3 variant control: weather guidance 21 channels, per-system dropout 0, seed 901, split ('2026-09-01', '2026-12-01', '2027-03-01')
+21:20:53 weather: 8791 sites x 105192 h x 5 vars; present 0.676; split {'train': (0, 87648), 'val': (87648, 96432), 'test': (96432, 105192)}
+21:21:05 air: 1281 sites x 105192 h x 3 vars; present 0.107; split {'train': (0, 87648), 'val': (87648, 96432), 'test': (96432, 105192)}
+21:21:08 ocean: 376 sites x 105192 h x 3 vars; present 0.491; split {'train': (0, 87648), 'val': (87648, 96432), 'test': (96432, 105192)}
+21:21:09 sealevel: 4 sites left out (< 5% of training steps present): [np.str_('uhslc289'), np.str_('uhslc429'), np.str_('uhslc434'), np.str_('uhslc545')]
+21:21:09 sealevel: 200 sites x 105192 h x 1 vars; present 0.884; split {'train': (0, 87648), 'val': (87648, 96432), 'test': (96432, 105192)}
+21:21:13 uscrn: 155 sites x 105192 h x 7 vars; present 0.777; split {'train': (0, 87648), 'val': (87648, 96432), 'test': (96432, 105192)}
+21:21:14 rivers: 137 sites left out (< 5% of training steps present): [np.str_('01029100'), np.str_('011151843'), np.str_('0112779610'), np.str_('01573684'), np.str_('01576381'), np.str_('0163287828'), np.str_('01671200'), np.str_('02086799'), np.str_('02103770'), np.str_('0215329875'), np.str_('0216239615'), np.str_('021624101')]
+21:21:16 rivers: 8478 sites x 4383 D x 1 vars; present 0.933; split {'train': (0, 3652), 'val': (3652, 4018), 'test': (4018, 4383)}
+21:21:16 slow: 7 sites x 912 M x 1 vars; present 0.857; split {'train': (0, 780), 'val': (780, 816), 'test': (816, 912)}
+21:21:28 weather: + 8016 steps of 2026 (8791/8791 sites matched); steps 105192 -> 113208; test (96432, 105192)
+21:21:29 air: + 8016 steps of 2026 (1281/1281 sites matched); steps 105192 -> 113208; test (96432, 105192)
+21:21:29 ocean: + 8016 steps of 2026 (376/376 sites matched); steps 105192 -> 113208; test (96432, 105192)
+21:21:29 sealevel: + 8016 steps of 2026 (200/200 sites matched); steps 105192 -> 113208; test (96432, 105192)
+21:21:30 uscrn: + 8016 steps of 2026 (155/155 sites matched); steps 105192 -> 113208; test (96432, 105192)
+21:21:30 rivers: + 334 steps of 2026 (8478/8478 sites matched); steps 4383 -> 4717; test (4018, 4383)
+21:22:31 guidance weather ifs: 999 days with a run
+21:23:33 guidance weather gfs: 1034 days with a run
+21:24:11 guidance weather aifs: 991 days with a run
+21:24:11 guidance weather: 999 of 1124 days, site-days present 0.889
+21:24:12 guidance ocean: 1034 of 1124 days, site-days present 0.694
+21:24:12 guidance uscrn: 1034 of 1124 days, site-days present 0.920
+21:24:14 Atlas-Earth-10M-H: ['weather', 'air', 'ocean', 'sealevel', 'uscrn', 'rivers', 'slow']; d=448; 9,942,320 trainable parameters (limit 10,000,000); v1 /content/drive/MyDrive/PWM-EARTH/runs/earth10m_best.pt sha256 4eab8ad2ea8d444fbe5ceb8ac34e03021c0de4ee6c4edb18d32145fb9161839b
+21:24:15 function-preserving check: max |v2 - v1| at step 0 = 0
+21:25:04 step 200 air loss 0.0955 lr 6.03e-05 0.234s/step
+21:25:54 step 400 ocean loss 0.0841 lr 1.20e-04 0.251s/step
+21:26:45 step 600 rivers loss 0.1162 lr 1.80e-04 0.254s/step
+21:27:37 step 800 air loss 0.1081 lr 2.40e-04 0.258s/step
+21:28:27 step 1000 weather loss 0.0885 lr 3.00e-04 0.252s/step
+21:29:16 step 1200 ocean loss 0.0751 lr 2.99e-04 0.243s/step
+21:30:04 step 1400 air loss 0.0819 lr 2.99e-04 0.243s/step
+21:30:53 step 1600 air loss 0.0969 lr 2.99e-04 0.244s/step
+21:31:42 step 1800 weather loss 0.0860 lr 2.99e-04 0.247s/step
+21:32:31 step 2000 weather loss 0.0866 lr 2.98e-04 0.242s/step
+21:32:37 VAL step 2000: mean 0.21629 weather 0.2242 air 0.2357 ocean 0.2398 sealevel 0.1882 uscrn 0.1180 rivers 0.2919
+21:32:37   new best -> /content/drive/MyDrive/PWM-EARTH/runs/earth10mC_best.pt
+21:33:24 step 2200 weather loss 0.0857 lr 2.98e-04 0.267s/step
+21:34:14 step 2400 ocean loss 0.0673 lr 2.97e-04 0.248s/step
+21:35:03 step 2600 rivers loss 0.1396 lr 2.97e-04 0.248s/step
+21:35:51 step 2800 weather loss 0.0860 lr 2.96e-04 0.239s/step
+21:36:40 step 3000 ocean loss 0.0682 lr 2.96e-04 0.247s/step
+21:37:33 step 3200 weather loss 0.0838 lr 2.95e-04 0.262s/step
+21:38:22 step 3400 weather loss 0.0868 lr 2.95e-04 0.248s/step
+21:39:10 step 3600 ocean loss 0.0634 lr 2.94e-04 0.240s/step
+21:39:58 step 3800 weather loss 0.0823 lr 2.93e-04 0.239s/step
+21:40:48 step 4000 weather loss 0.0841 lr 2.93e-04 0.247s/step
+21:40:54 VAL step 4000: mean 0.21211 weather 0.2178 air 0.2366 ocean 0.2281 sealevel 0.1822 uscrn 0.1112 rivers 0.2967
+21:40:54   new best -> /content/drive/MyDrive/PWM-EARTH/runs/earth10mC_best.pt
+21:41:44 step 4200 rivers loss 0.1124 lr 2.92e-04 0.280s/step
+21:42:35 step 4400 weather loss 0.0840 lr 2.91e-04 0.258s/step
+21:43:26 step 4600 weather loss 0.0820 lr 2.90e-04 0.256s/step
+21:44:17 step 4800 sealevel loss 0.0583 lr 2.89e-04 0.252s/step
+21:45:08 step 5000 weather loss 0.0820 lr 2.89e-04 0.255s/step
+21:45:58 step 5200 weather loss 0.0857 lr 2.88e-04 0.252s/step
+21:46:46 step 5400 weather loss 0.0840 lr 2.87e-04 0.240s/step
+21:47:34 step 5600 weather loss 0.0915 lr 2.86e-04 0.238s/step
+21:48:24 step 5800 ocean loss 0.0595 lr 2.85e-04 0.253s/step
+21:49:14 step 6000 weather loss 0.0830 lr 2.84e-04 0.249s/step
+21:49:20 VAL step 6000: mean 0.20935 weather 0.2153 air 0.2337 ocean 0.2235 sealevel 0.1824 uscrn 0.1095 rivers 0.2916
+21:49:20   new best -> /content/drive/MyDrive/PWM-EARTH/runs/earth10mC_best.pt
+21:50:11 step 6200 weather loss 0.0835 lr 2.83e-04 0.286s/step
+21:50:58 step 6400 ocean loss 0.0667 lr 2.81e-04 0.235s/step
+21:51:47 step 6600 rivers loss 0.1241 lr 2.80e-04 0.244s/step
+21:52:36 step 6800 weather loss 0.0836 lr 2.79e-04 0.243s/step
+21:53:25 step 7000 weather loss 0.0844 lr 2.78e-04 0.244s/step
+21:54:12 step 7200 weather loss 0.0859 lr 2.77e-04 0.236s/step
+21:55:02 step 7400 weather loss 0.0817 lr 2.75e-04 0.250s/step
+21:55:49 step 7600 air loss 0.1077 lr 2.74e-04 0.236s/step
+21:56:40 step 7800 weather loss 0.0847 lr 2.73e-04 0.256s/step
+21:57:30 step 8000 weather loss 0.0841 lr 2.71e-04 0.248s/step
+21:57:35 VAL step 8000: mean 0.21032 weather 0.2147 air 0.2359 ocean 0.2235 sealevel 0.1921 uscrn 0.1043 rivers 0.2915
+21:58:24 step 8200 weather loss 0.0830 lr 2.70e-04 0.272s/step
+21:59:15 step 8400 air loss 0.0869 lr 2.69e-04 0.254s/step
+22:00:03 step 8600 weather loss 0.0834 lr 2.67e-04 0.239s/step
+22:00:51 step 8800 weather loss 0.0824 lr 2.66e-04 0.240s/step
+22:01:37 step 9000 weather loss 0.0844 lr 2.64e-04 0.229s/step
+22:02:28 step 9200 rivers loss 0.1339 lr 2.63e-04 0.255s/step
+22:03:18 step 9400 weather loss 0.0806 lr 2.61e-04 0.250s/step
+22:04:05 step 9600 uscrn loss 0.0591 lr 2.59e-04 0.236s/step
+22:04:54 step 9800 weather loss 0.0807 lr 2.58e-04 0.246s/step
+22:05:45 step 10000 weather loss 0.0824 lr 2.56e-04 0.256s/step
+22:05:51 VAL step 10000: mean 0.20771 weather 0.2123 air 0.2321 ocean 0.2228 sealevel 0.1794 uscrn 0.1085 rivers 0.2912
+22:05:51   new best -> /content/drive/MyDrive/PWM-EARTH/runs/earth10mC_best.pt
+22:06:40 step 10200 weather loss 0.0802 lr 2.54e-04 0.275s/step
+22:07:29 step 10400 uscrn loss 0.0494 lr 2.53e-04 0.241s/step
+22:08:21 step 10600 weather loss 0.0846 lr 2.51e-04 0.261s/step
+22:09:07 step 10800 weather loss 0.0826 lr 2.49e-04 0.234s/step
+22:09:54 step 11000 weather loss 0.0822 lr 2.47e-04 0.232s/step
+22:10:43 step 11200 weather loss 0.0830 lr 2.46e-04 0.245s/step
+22:11:32 step 11400 weather loss 0.0844 lr 2.44e-04 0.248s/step
+22:12:22 step 11600 weather loss 0.0820 lr 2.42e-04 0.249s/step
+22:13:10 step 11800 weather loss 0.0810 lr 2.40e-04 0.240s/step
+22:14:01 step 12000 weather loss 0.0825 lr 2.38e-04 0.254s/step
+22:14:07 VAL step 12000: mean 0.20868 weather 0.2117 air 0.2324 ocean 0.2178 sealevel 0.1850 uscrn 0.1076 rivers 0.2976
+22:14:57 step 12200 weather loss 0.0825 lr 2.36e-04 0.282s/step
+22:15:44 step 12400 weather loss 0.0844 lr 2.34e-04 0.232s/step
+22:16:34 step 12600 rivers loss 0.1283 lr 2.32e-04 0.253s/step
+22:17:26 step 12800 weather loss 0.0809 lr 2.30e-04 0.257s/step
+22:18:19 step 13000 weather loss 0.0799 lr 2.28e-04 0.266s/step
+22:19:08 step 13200 air loss 0.0909 lr 2.26e-04 0.247s/step
+22:20:00 step 13400 weather loss 0.0792 lr 2.24e-04 0.260s/step
+22:20:49 step 13600 weather loss 0.0831 lr 2.22e-04 0.246s/step
+22:21:38 step 13800 weather loss 0.0817 lr 2.20e-04 0.245s/step
+22:22:30 step 14000 weather loss 0.0820 lr 2.18e-04 0.258s/step
+22:22:36 VAL step 14000: mean 0.20542 weather 0.2109 air 0.2329 ocean 0.2177 sealevel 0.1779 uscrn 0.1010 rivers 0.2922
+22:22:36   new best -> /content/drive/MyDrive/PWM-EARTH/runs/earth10mC_best.pt
+22:23:28 step 14200 sealevel loss 0.0618 lr 2.16e-04 0.290s/step
+22:24:17 step 14400 air loss 0.0800 lr 2.14e-04 0.246s/step
+22:25:07 step 14600 rivers loss 0.1153 lr 2.12e-04 0.251s/step
+22:25:57 step 14800 rivers loss 0.1247 lr 2.10e-04 0.248s/step
+22:26:44 step 15000 weather loss 0.0854 lr 2.07e-04 0.233s/step
+22:27:33 step 15200 rivers loss 0.1325 lr 2.05e-04 0.249s/step
+22:28:20 step 15400 rivers loss 0.1302 lr 2.03e-04 0.232s/step
+22:29:10 step 15600 weather loss 0.0846 lr 2.01e-04 0.251s/step
+22:30:01 step 15800 ocean loss 0.0621 lr 1.99e-04 0.257s/step
+22:30:51 step 16000 sealevel loss 0.0531 lr 1.96e-04 0.249s/step
+22:30:57 VAL step 16000: mean 0.20534 weather 0.2129 air 0.2319 ocean 0.2143 sealevel 0.1783 uscrn 0.0995 rivers 0.2951
+22:30:57   new best -> /content/drive/MyDrive/PWM-EARTH/runs/earth10mC_best.pt
+22:31:46 step 16200 rivers loss 0.1372 lr 1.94e-04 0.273s/step
+22:32:33 step 16400 rivers loss 0.1188 lr 1.92e-04 0.238s/step
+22:33:25 step 16600 ocean loss 0.0639 lr 1.90e-04 0.257s/step
+22:34:12 step 16800 air loss 0.1053 lr 1.87e-04 0.235s/step
+22:35:02 step 17000 rivers loss 0.1260 lr 1.85e-04 0.251s/step
+22:35:52 step 17200 air loss 0.0982 lr 1.83e-04 0.252s/step
+22:36:41 step 17400 weather loss 0.0808 lr 1.80e-04 0.244s/step
+22:37:28 step 17600 air loss 0.0916 lr 1.78e-04 0.236s/step
+22:38:17 step 17800 ocean loss 0.0648 lr 1.76e-04 0.241s/step
+22:39:05 step 18000 sealevel loss 0.0544 lr 1.73e-04 0.241s/step
+22:39:10 VAL step 18000: mean 0.20381 weather 0.2091 air 0.2324 ocean 0.2139 sealevel 0.1757 uscrn 0.0994 rivers 0.2922
+22:39:11   new best -> /content/drive/MyDrive/PWM-EARTH/runs/earth10mC_best.pt
+22:39:59 step 18200 weather loss 0.0784 lr 1.71e-04 0.270s/step
+22:40:48 step 18400 weather loss 0.0814 lr 1.69e-04 0.248s/step
+22:41:41 step 18600 air loss 0.0973 lr 1.66e-04 0.262s/step
+22:42:31 step 18800 weather loss 0.0805 lr 1.64e-04 0.254s/step
+22:43:20 step 19000 weather loss 0.0825 lr 1.62e-04 0.244s/step
+22:44:10 step 19200 ocean loss 0.0625 lr 1.59e-04 0.251s/step
+22:44:59 step 19400 rivers loss 0.1237 lr 1.57e-04 0.245s/step
+22:45:51 step 19600 ocean loss 0.0572 lr 1.55e-04 0.258s/step
+22:46:40 step 19800 air loss 0.0875 lr 1.52e-04 0.247s/step
+22:47:28 step 20000 air loss 0.1102 lr 1.50e-04 0.238s/step
+22:47:33 VAL step 20000: mean 0.20337 weather 0.2085 air 0.2310 ocean 0.2139 sealevel 0.1768 uscrn 0.1001 rivers 0.2900
+22:47:34   new best -> /content/drive/MyDrive/PWM-EARTH/runs/earth10mC_best.pt
+22:48:21 step 20200 weather loss 0.0807 lr 1.48e-04 0.268s/step
+22:49:13 step 20400 ocean loss 0.0663 lr 1.45e-04 0.256s/step
+22:50:01 step 20600 ocean loss 0.0615 lr 1.43e-04 0.243s/step
+22:50:52 step 20800 air loss 0.0843 lr 1.41e-04 0.251s/step
+22:51:43 step 21000 ocean loss 0.0604 lr 1.38e-04 0.258s/step
+22:52:33 step 21200 weather loss 0.0822 lr 1.36e-04 0.248s/step
+22:53:18 step 21400 sealevel loss 0.0543 lr 1.34e-04 0.229s/step
+22:54:08 step 21600 weather loss 0.0811 lr 1.31e-04 0.248s/step
+22:54:57 step 21800 weather loss 0.0825 lr 1.29e-04 0.246s/step
+22:55:46 step 22000 weather loss 0.0831 lr 1.27e-04 0.244s/step
+22:55:52 VAL step 22000: mean 0.20274 weather 0.2075 air 0.2314 ocean 0.2129 sealevel 0.1749 uscrn 0.0986 rivers 0.2912
+22:55:52   new best -> /content/drive/MyDrive/PWM-EARTH/runs/earth10mC_best.pt
+22:56:42 step 22200 weather loss 0.0835 lr 1.24e-04 0.278s/step
+22:57:31 step 22400 weather loss 0.0790 lr 1.22e-04 0.247s/step
+22:58:21 step 22600 sealevel loss 0.0551 lr 1.20e-04 0.249s/step
+22:59:10 step 22800 weather loss 0.0847 lr 1.17e-04 0.243s/step
+22:59:57 step 23000 air loss 0.0873 lr 1.15e-04 0.237s/step
+23:00:46 step 23200 air loss 0.0933 lr 1.13e-04 0.244s/step
+23:01:32 step 23400 weather loss 0.0797 lr 1.10e-04 0.231s/step
+23:02:20 step 23600 weather loss 0.0787 lr 1.08e-04 0.238s/step
+23:03:10 step 23800 ocean loss 0.0624 lr 1.06e-04 0.251s/step
+23:04:00 step 24000 weather loss 0.0820 lr 1.04e-04 0.249s/step
+23:04:06 VAL step 24000: mean 0.20206 weather 0.2071 air 0.2303 ocean 0.2121 sealevel 0.1749 uscrn 0.0975 rivers 0.2906
+23:04:06   new best -> /content/drive/MyDrive/PWM-EARTH/runs/earth10mC_best.pt
+23:04:56 step 24200 air loss 0.0812 lr 1.01e-04 0.280s/step
+23:05:46 step 24400 ocean loss 0.0630 lr 9.92e-05 0.250s/step
+23:06:33 step 24600 weather loss 0.0784 lr 9.70e-05 0.235s/step
+23:07:23 step 24800 air loss 0.0856 lr 9.48e-05 0.253s/step
+23:08:09 step 25000 air loss 0.0882 lr 9.26e-05 0.231s/step
+23:08:57 step 25200 weather loss 0.0804 lr 9.04e-05 0.238s/step
+23:09:47 step 25400 weather loss 0.0774 lr 8.83e-05 0.248s/step
+23:10:35 step 25600 weather loss 0.0825 lr 8.61e-05 0.239s/step
+23:11:22 step 25800 ocean loss 0.0596 lr 8.40e-05 0.238s/step
+23:12:12 step 26000 ocean loss 0.0618 lr 8.19e-05 0.250s/step
+23:12:18 VAL step 26000: mean 0.20192 weather 0.2067 air 0.2309 ocean 0.2111 sealevel 0.1748 uscrn 0.0979 rivers 0.2901
+23:12:18   new best -> /content/drive/MyDrive/PWM-EARTH/runs/earth10mC_best.pt
+23:13:03 step 26200 weather loss 0.0803 lr 7.98e-05 0.254s/step
+23:13:54 step 26400 air loss 0.0847 lr 7.77e-05 0.253s/step
+23:14:45 step 26600 weather loss 0.0786 lr 7.57e-05 0.256s/step
+23:15:36 step 26800 weather loss 0.0776 lr 7.36e-05 0.257s/step
+23:16:26 step 27000 weather loss 0.0801 lr 7.16e-05 0.246s/step
+23:17:15 step 27200 air loss 0.0823 lr 6.96e-05 0.246s/step
+23:18:03 step 27400 weather loss 0.0772 lr 6.76e-05 0.240s/step
+23:18:52 step 27600 rivers loss 0.1274 lr 6.57e-05 0.245s/step
+23:19:43 step 27800 weather loss 0.0816 lr 6.37e-05 0.255s/step
+23:20:31 step 28000 weather loss 0.0783 lr 6.18e-05 0.241s/step
+23:20:37 VAL step 28000: mean 0.20182 weather 0.2066 air 0.2304 ocean 0.2113 sealevel 0.1738 uscrn 0.0984 rivers 0.2905
+23:20:37   new best -> /content/drive/MyDrive/PWM-EARTH/runs/earth10mC_best.pt
+23:21:29 step 28200 weather loss 0.0778 lr 5.99e-05 0.289s/step
+23:22:21 step 28400 air loss 0.0976 lr 5.81e-05 0.262s/step
+23:23:10 step 28600 weather loss 0.0796 lr 5.62e-05 0.244s/step
+23:24:01 step 28800 ocean loss 0.0596 lr 5.44e-05 0.255s/step
+23:24:49 step 29000 weather loss 0.0819 lr 5.26e-05 0.240s/step
+23:25:41 step 29200 sealevel loss 0.0533 lr 5.08e-05 0.258s/step
+23:26:29 step 29400 ocean loss 0.0582 lr 4.90e-05 0.239s/step
+23:27:17 step 29600 ocean loss 0.0584 lr 4.73e-05 0.241s/step
+23:28:07 step 29800 weather loss 0.0783 lr 4.56e-05 0.249s/step
+23:28:54 step 30000 air loss 0.0838 lr 4.39e-05 0.236s/step
+23:29:00 VAL step 30000: mean 0.20167 weather 0.2061 air 0.2297 ocean 0.2110 sealevel 0.1736 uscrn 0.0979 rivers 0.2917
+23:29:00   new best -> /content/drive/MyDrive/PWM-EARTH/runs/earth10mC_best.pt
+23:29:48 step 30200 weather loss 0.0832 lr 4.23e-05 0.272s/step
+23:30:34 step 30400 weather loss 0.0805 lr 4.07e-05 0.226s/step
+23:31:23 step 30600 weather loss 0.0815 lr 3.91e-05 0.245s/step
+23:32:11 step 30800 sealevel loss 0.0534 lr 3.75e-05 0.242s/step
+23:33:01 step 31000 sealevel loss 0.0545 lr 3.59e-05 0.249s/step
+23:33:48 step 31200 uscrn loss 0.0507 lr 3.44e-05 0.237s/step
+23:34:36 step 31400 air loss 0.0863 lr 3.29e-05 0.240s/step
+23:35:25 step 31600 rivers loss 0.1346 lr 3.15e-05 0.242s/step
+23:36:16 step 31800 air loss 0.0849 lr 3.00e-05 0.258s/step
+23:37:05 step 32000 uscrn loss 0.0471 lr 2.86e-05 0.245s/step
+23:37:11 VAL step 32000: mean 0.20136 weather 0.2058 air 0.2304 ocean 0.2110 sealevel 0.1729 uscrn 0.0977 rivers 0.2903
+23:37:11   new best -> /content/drive/MyDrive/PWM-EARTH/runs/earth10mC_best.pt
+23:37:58 step 32200 air loss 0.0930 lr 2.73e-05 0.266s/step
+23:38:45 step 32400 sealevel loss 0.0549 lr 2.59e-05 0.234s/step
+23:39:35 step 32600 sealevel loss 0.0535 lr 2.46e-05 0.249s/step
+23:40:24 step 32800 air loss 0.0894 lr 2.34e-05 0.245s/step
+23:41:11 step 33000 weather loss 0.0781 lr 2.21e-05 0.237s/step
+23:42:00 step 33200 weather loss 0.0812 lr 2.09e-05 0.241s/step
+23:42:51 step 33400 weather loss 0.0800 lr 1.97e-05 0.258s/step
+23:43:39 step 33600 uscrn loss 0.0529 lr 1.86e-05 0.238s/step
+23:44:29 step 33800 weather loss 0.0814 lr 1.74e-05 0.253s/step
+23:45:17 step 34000 weather loss 0.0835 lr 1.63e-05 0.238s/step
+23:45:23 VAL step 34000: mean 0.20117 weather 0.2057 air 0.2294 ocean 0.2108 sealevel 0.1730 uscrn 0.0975 rivers 0.2905
+23:45:23   new best -> /content/drive/MyDrive/PWM-EARTH/runs/earth10mC_best.pt
+23:46:11 step 34200 weather loss 0.0800 lr 1.53e-05 0.271s/step
+23:46:59 step 34400 weather loss 0.0804 lr 1.43e-05 0.237s/step
+23:47:46 step 34600 weather loss 0.0800 lr 1.33e-05 0.239s/step
+23:48:39 step 34800 weather loss 0.0826 lr 1.23e-05 0.262s/step
+23:49:28 step 35000 air loss 0.0925 lr 1.14e-05 0.247s/step
+23:50:19 step 35200 air loss 0.0890 lr 1.05e-05 0.252s/step
+23:51:08 step 35400 weather loss 0.0819 lr 9.68e-06 0.246s/step
+23:51:59 step 35600 air loss 0.0969 lr 8.87e-06 0.257s/step
+23:52:49 step 35800 air loss 0.0830 lr 8.09e-06 0.249s/step
+23:53:41 step 36000 weather loss 0.0805 lr 7.34e-06 0.262s/step
+23:53:47 VAL step 36000: mean 0.20090 weather 0.2055 air 0.2292 ocean 0.2107 sealevel 0.1724 uscrn 0.0974 rivers 0.2902
+23:53:47   new best -> /content/drive/MyDrive/PWM-EARTH/runs/earth10mC_best.pt
+23:54:38 step 36200 sealevel loss 0.0501 lr 6.63e-06 0.281s/step
+23:55:25 step 36400 rivers loss 0.1102 lr 5.96e-06 0.236s/step
+23:56:16 step 36600 rivers loss 0.1269 lr 5.32e-06 0.256s/step
+23:57:08 step 36800 weather loss 0.0798 lr 4.71e-06 0.258s/step
+23:57:56 step 37000 uscrn loss 0.0573 lr 4.14e-06 0.241s/step
+23:58:44 step 37200 air loss 0.0922 lr 3.61e-06 0.243s/step
+23:59:31 step 37400 weather loss 0.0786 lr 3.12e-06 0.233s/step
+00:00:22 step 37600 uscrn loss 0.0505 lr 2.66e-06 0.253s/step
+00:01:10 step 37800 ocean loss 0.0577 lr 2.23e-06 0.242s/step
+00:02:01 step 38000 uscrn loss 0.0499 lr 1.85e-06 0.255s/step
+00:02:07 VAL step 38000: mean 0.20088 weather 0.2055 air 0.2291 ocean 0.2106 sealevel 0.1721 uscrn 0.0974 rivers 0.2905
+00:02:07   new best -> /content/drive/MyDrive/PWM-EARTH/runs/earth10mC_best.pt
+00:02:58 step 38200 weather loss 0.0772 lr 1.50e-06 0.287s/step
+00:03:45 step 38400 weather loss 0.0807 lr 1.18e-06 0.235s/step
+00:04:34 step 38600 air loss 0.0904 lr 9.06e-07 0.244s/step
+00:05:25 step 38800 uscrn loss 0.0482 lr 6.66e-07 0.252s/step
+00:06:15 step 39000 weather loss 0.0783 lr 4.62e-07 0.253s/step
+00:07:05 step 39200 weather loss 0.0813 lr 2.96e-07 0.251s/step
+00:07:51 step 39400 air loss 0.0995 lr 1.67e-07 0.231s/step
+00:08:43 step 39600 air loss 0.0823 lr 7.40e-08 0.258s/step
+00:09:32 step 39800 weather loss 0.0795 lr 1.85e-08 0.245s/step
+00:10:20 step 40000 ocean loss 0.0568 lr 0.00e+00 0.241s/step
+00:10:26 VAL step 40000: mean 0.20094 weather 0.2055 air 0.2291 ocean 0.2106 sealevel 0.1723 uscrn 0.0975 rivers 0.2906
+00:10:26 done: best mean validation error 0.20088; checkpoint /content/drive/MyDrive/PWM-EARTH/runs/earth10mC_best.pt
+done: v3 and Control C trained

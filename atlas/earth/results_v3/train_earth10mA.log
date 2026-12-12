@@ -1,0 +1,301 @@
+19:18:31 PREREG_EARTH_V3 variant v3: weather guidance 30 channels, per-system dropout 0.3, seed 901, split ('2026-09-01', '2026-12-01', '2027-03-01')
+19:21:17 weather: 8791 sites x 105192 h x 5 vars; present 0.676; split {'train': (0, 87648), 'val': (87648, 96432), 'test': (96432, 105192)}
+19:21:28 air: 1281 sites x 105192 h x 3 vars; present 0.107; split {'train': (0, 87648), 'val': (87648, 96432), 'test': (96432, 105192)}
+19:21:32 ocean: 376 sites x 105192 h x 3 vars; present 0.491; split {'train': (0, 87648), 'val': (87648, 96432), 'test': (96432, 105192)}
+19:21:33 sealevel: 4 sites left out (< 5% of training steps present): [np.str_('uhslc289'), np.str_('uhslc429'), np.str_('uhslc434'), np.str_('uhslc545')]
+19:21:33 sealevel: 200 sites x 105192 h x 1 vars; present 0.884; split {'train': (0, 87648), 'val': (87648, 96432), 'test': (96432, 105192)}
+19:21:37 uscrn: 155 sites x 105192 h x 7 vars; present 0.777; split {'train': (0, 87648), 'val': (87648, 96432), 'test': (96432, 105192)}
+19:21:38 rivers: 137 sites left out (< 5% of training steps present): [np.str_('01029100'), np.str_('011151843'), np.str_('0112779610'), np.str_('01573684'), np.str_('01576381'), np.str_('0163287828'), np.str_('01671200'), np.str_('02086799'), np.str_('02103770'), np.str_('0215329875'), np.str_('0216239615'), np.str_('021624101')]
+19:21:40 rivers: 8478 sites x 4383 D x 1 vars; present 0.933; split {'train': (0, 3652), 'val': (3652, 4018), 'test': (4018, 4383)}
+19:21:40 slow: 7 sites x 912 M x 1 vars; present 0.857; split {'train': (0, 780), 'val': (780, 816), 'test': (816, 912)}
+19:21:52 weather: + 8016 steps of 2026 (8791/8791 sites matched); steps 105192 -> 113208; test (96432, 105192)
+19:21:53 air: + 8016 steps of 2026 (1281/1281 sites matched); steps 105192 -> 113208; test (96432, 105192)
+19:21:53 ocean: + 8016 steps of 2026 (376/376 sites matched); steps 105192 -> 113208; test (96432, 105192)
+19:21:53 sealevel: + 8016 steps of 2026 (200/200 sites matched); steps 105192 -> 113208; test (96432, 105192)
+19:21:53 uscrn: + 8016 steps of 2026 (155/155 sites matched); steps 105192 -> 113208; test (96432, 105192)
+19:21:54 rivers: + 334 steps of 2026 (8478/8478 sites matched); steps 4383 -> 4717; test (4018, 4383)
+19:22:53 guidance weather ifs: 999 days with a run
+19:23:56 guidance weather gfs: 1034 days with a run
+19:24:34 guidance weather aifs: 991 days with a run
+19:24:34 guidance weather: 999 of 1124 days, site-days present 0.889
+19:25:47 guidance weather (v3): trailing 30-day bias, |b| mean T ifs 0.91 gfs 1.14 aifs 0.45
+19:25:49 guidance ocean: 1034 of 1124 days, site-days present 0.694
+19:25:49 guidance uscrn: 1034 of 1124 days, site-days present 0.920
+19:25:51 Atlas-Earth-10M-H: ['weather', 'air', 'ocean', 'sealevel', 'uscrn', 'rivers', 'slow']; d=448; 9,944,048 trainable parameters (limit 10,000,000); v1 /content/drive/MyDrive/PWM-EARTH/runs/earth10m_best.pt sha256 4eab8ad2ea8d444fbe5ceb8ac34e03021c0de4ee6c4edb18d32145fb9161839b
+19:25:53 function-preserving check: max |v2 - v1| at step 0 = 0
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [4,0,0], thread: [64,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [4,0,0], thread: [65,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [6,0,0], thread: [96,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [6,0,0], thread: [97,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [2,0,0], thread: [32,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [2,0,0], thread: [33,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [8,0,0], thread: [2,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [8,0,0], thread: [3,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [8,0,0], thread: [4,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [8,0,0], thread: [5,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [8,0,0], thread: [6,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [8,0,0], thread: [7,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [8,0,0], thread: [115,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [4,0,0], thread: [112,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [4,0,0], thread: [113,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [4,0,0], thread: [114,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [4,0,0], thread: [115,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [4,0,0], thread: [116,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [4,0,0], thread: [117,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [10,0,0], thread: [10,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [10,0,0], thread: [11,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [10,0,0], thread: [12,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [10,0,0], thread: [13,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [10,0,0], thread: [14,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [10,0,0], thread: [15,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [2,0,0], thread: [30,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [2,0,0], thread: [31,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [6,0,0], thread: [93,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [6,0,0], thread: [94,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [6,0,0], thread: [95,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [4,0,0], thread: [60,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [4,0,0], thread: [61,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [4,0,0], thread: [62,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [4,0,0], thread: [63,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [93,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [94,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [95,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [5,0,0], thread: [26,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [5,0,0], thread: [27,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [5,0,0], thread: [28,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [5,0,0], thread: [29,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [5,0,0], thread: [30,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [5,0,0], thread: [31,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+Traceback (most recent call last):
+  File "/content/pwm/atlas/earth/train_earth_v3.py", line 231, in <module>
+    selftest(a) if a.selftest else train(a)
+                                   ~~~~~^^^
+  File "/content/pwm/atlas/earth/train_earth_v3.py", line 153, in train
+    V.train(a)
+    ~~~~~~~^^^
+  File "/content/pwm/atlas/earth/train_earth_v2.py", line 348, in train
+    sm = sample_guided(el, G, "train", a.batch, gen) if G is not None else el.sample("train", a.batch, gen)
+                                                                           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/pwm/atlas/earth/train_earth.py", line 232, in sample
+    ok = torch.isfinite(tgt.float()).any(-1).float().mean(1).cpu() >= 0.25
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+torch.AcceleratorError: CUDA error: device-side assert triggered
+Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+The CUDA driver logged these messages, which may provide useful details:
+Returning 710 (CUDA_ERROR_ASSERT) from cuMemcpyDtoHAsync_v2
+
+
+19:32:52 PREREG_EARTH_V3 variant v3: weather guidance 30 channels, per-system dropout 0.3, seed 901, split ('2026-09-01', '2026-12-01', '2027-03-01')
+19:35:35 weather: 8791 sites x 105192 h x 5 vars; present 0.676; split {'train': (0, 87648), 'val': (87648, 96432), 'test': (96432, 105192)}
+19:35:47 air: 1281 sites x 105192 h x 3 vars; present 0.107; split {'train': (0, 87648), 'val': (87648, 96432), 'test': (96432, 105192)}
+19:35:50 ocean: 376 sites x 105192 h x 3 vars; present 0.491; split {'train': (0, 87648), 'val': (87648, 96432), 'test': (96432, 105192)}
+19:35:51 sealevel: 4 sites left out (< 5% of training steps present): [np.str_('uhslc289'), np.str_('uhslc429'), np.str_('uhslc434'), np.str_('uhslc545')]
+19:35:51 sealevel: 200 sites x 105192 h x 1 vars; present 0.884; split {'train': (0, 87648), 'val': (87648, 96432), 'test': (96432, 105192)}
+19:35:55 uscrn: 155 sites x 105192 h x 7 vars; present 0.777; split {'train': (0, 87648), 'val': (87648, 96432), 'test': (96432, 105192)}
+19:35:55 rivers: 137 sites left out (< 5% of training steps present): [np.str_('01029100'), np.str_('011151843'), np.str_('0112779610'), np.str_('01573684'), np.str_('01576381'), np.str_('0163287828'), np.str_('01671200'), np.str_('02086799'), np.str_('02103770'), np.str_('0215329875'), np.str_('0216239615'), np.str_('021624101')]
+19:35:58 rivers: 8478 sites x 4383 D x 1 vars; present 0.933; split {'train': (0, 3652), 'val': (3652, 4018), 'test': (4018, 4383)}
+19:35:58 slow: 7 sites x 912 M x 1 vars; present 0.857; split {'train': (0, 780), 'val': (780, 816), 'test': (816, 912)}
+19:36:10 weather: + 8016 steps of 2026 (8791/8791 sites matched); steps 105192 -> 113208; test (96432, 105192)
+19:36:11 air: + 8016 steps of 2026 (1281/1281 sites matched); steps 105192 -> 113208; test (96432, 105192)
+19:36:11 ocean: + 8016 steps of 2026 (376/376 sites matched); steps 105192 -> 113208; test (96432, 105192)
+19:36:11 sealevel: + 8016 steps of 2026 (200/200 sites matched); steps 105192 -> 113208; test (96432, 105192)
+19:36:12 uscrn: + 8016 steps of 2026 (155/155 sites matched); steps 105192 -> 113208; test (96432, 105192)
+19:36:12 rivers: + 334 steps of 2026 (8478/8478 sites matched); steps 4383 -> 4717; test (4018, 4383)
+19:37:00 PREREG_EARTH_V3 variant v3: weather guidance 30 channels, per-system dropout 0.3, seed 901, split ('2026-09-01', '2026-12-01', '2027-03-01')
+19:37:13 guidance weather ifs: 999 days with a run
+19:38:22 guidance weather gfs: 1034 days with a run
+19:39:07 guidance weather aifs: 991 days with a run
+19:39:07 guidance weather: 999 of 1124 days, site-days present 0.889
+19:40:45 guidance weather (v3): trailing 30-day bias, |b| mean T ifs 0.91 gfs 1.14 aifs 0.45
+19:40:46 guidance ocean: 1034 of 1124 days, site-days present 0.694
+19:40:47 guidance uscrn: 1034 of 1124 days, site-days present 0.920
+19:40:48 Atlas-Earth-10M-H: ['weather', 'air', 'ocean', 'sealevel', 'uscrn', 'rivers', 'slow']; d=448; 9,944,048 trainable parameters (limit 10,000,000); v1 /content/drive/MyDrive/PWM-EARTH/runs/earth10m_best.pt sha256 4eab8ad2ea8d444fbe5ceb8ac34e03021c0de4ee6c4edb18d32145fb9161839b
+19:40:51 function-preserving check: max |v2 - v1| at step 0 = 0
+19:41:48 step 200 air loss 0.0988 lr 6.03e-05 0.273s/step
+19:42:49 step 400 ocean loss 0.0774 lr 1.20e-04 0.300s/step
+19:43:47 step 600 rivers loss 0.1153 lr 1.80e-04 0.294s/step
+19:44:49 step 800 air loss 0.1096 lr 2.40e-04 0.306s/step
+19:45:48 step 1000 weather loss 0.0879 lr 3.00e-04 0.295s/step
+19:46:45 step 1200 ocean loss 0.0718 lr 2.99e-04 0.285s/step
+19:47:41 step 1400 air loss 0.0882 lr 2.99e-04 0.284s/step
+19:48:39 step 1600 air loss 0.1038 lr 2.99e-04 0.286s/step
+19:49:37 step 1800 weather loss 0.0896 lr 2.99e-04 0.290s/step
+19:50:33 step 2000 weather loss 0.0889 lr 2.98e-04 0.283s/step
+19:50:41 VAL step 2000: mean 0.21708 weather 0.2247 air 0.2376 ocean 0.2423 sealevel 0.1877 uscrn 0.1175 rivers 0.2927
+19:50:41   new best -> /content/drive/MyDrive/PWM-EARTH/runs/earth10mA_best.pt
+19:51:36 step 2200 weather loss 0.0907 lr 2.98e-04 0.313s/step
+19:52:33 step 2400 ocean loss 0.0728 lr 2.97e-04 0.288s/step
+19:53:31 step 2600 rivers loss 0.1244 lr 2.97e-04 0.286s/step
+19:54:26 step 2800 weather loss 0.0831 lr 2.96e-04 0.276s/step
+19:55:23 step 3000 ocean loss 0.0650 lr 2.96e-04 0.286s/step
+19:56:24 step 3200 weather loss 0.0845 lr 2.95e-04 0.305s/step
+19:57:21 step 3400 weather loss 0.0868 lr 2.95e-04 0.287s/step
+19:58:17 step 3600 ocean loss 0.0663 lr 2.94e-04 0.276s/step
+19:59:12 step 3800 weather loss 0.0861 lr 2.93e-04 0.274s/step
+20:00:08 step 4000 weather loss 0.0863 lr 2.93e-04 0.284s/step
+20:00:16 VAL step 4000: mean 0.21183 weather 0.2188 air 0.2362 ocean 0.2304 sealevel 0.1821 uscrn 0.1109 rivers 0.2926
+20:00:16   new best -> /content/drive/MyDrive/PWM-EARTH/runs/earth10mA_best.pt
+20:01:13 step 4200 rivers loss 0.1348 lr 2.92e-04 0.324s/step
+20:02:13 step 4400 weather loss 0.0856 lr 2.91e-04 0.297s/step
+20:03:12 step 4600 weather loss 0.0862 lr 2.90e-04 0.295s/step
+20:04:10 step 4800 sealevel loss 0.0573 lr 2.89e-04 0.290s/step
+20:05:09 step 5000 weather loss 0.0874 lr 2.89e-04 0.296s/step
+20:06:07 step 5200 weather loss 0.0846 lr 2.88e-04 0.291s/step
+20:07:02 step 5400 weather loss 0.0842 lr 2.87e-04 0.275s/step
+20:07:57 step 5600 weather loss 0.0878 lr 2.86e-04 0.273s/step
+20:08:55 step 5800 ocean loss 0.0639 lr 2.85e-04 0.292s/step
+20:09:53 step 6000 weather loss 0.0830 lr 2.84e-04 0.288s/step
+20:10:00 VAL step 6000: mean 0.21013 weather 0.2163 air 0.2326 ocean 0.2262 sealevel 0.1842 uscrn 0.1081 rivers 0.2934
+20:10:00   new best -> /content/drive/MyDrive/PWM-EARTH/runs/earth10mA_best.pt
+20:11:00 step 6200 weather loss 0.0842 lr 2.83e-04 0.334s/step
+20:11:54 step 6400 ocean loss 0.0664 lr 2.81e-04 0.269s/step
+20:12:51 step 6600 rivers loss 0.1237 lr 2.80e-04 0.285s/step
+20:13:47 step 6800 weather loss 0.0832 lr 2.79e-04 0.283s/step
+20:14:45 step 7000 weather loss 0.0831 lr 2.78e-04 0.287s/step
+20:15:39 step 7200 weather loss 0.0863 lr 2.77e-04 0.273s/step
+20:16:38 step 7400 weather loss 0.0853 lr 2.75e-04 0.292s/step
+20:17:32 step 7600 air loss 0.0936 lr 2.74e-04 0.273s/step
+20:18:32 step 7800 weather loss 0.0846 lr 2.73e-04 0.298s/step
+20:19:29 step 8000 weather loss 0.0856 lr 2.71e-04 0.287s/step
+20:19:37 VAL step 8000: mean 0.21676 weather 0.2159 air 0.2340 ocean 0.2226 sealevel 0.2273 uscrn 0.1032 rivers 0.2975
+20:20:33 step 8200 weather loss 0.0845 lr 2.70e-04 0.317s/step
+20:21:31 step 8400 air loss 0.0892 lr 2.69e-04 0.294s/step
+20:22:26 step 8600 weather loss 0.0869 lr 2.67e-04 0.274s/step
+20:23:22 step 8800 weather loss 0.0839 lr 2.66e-04 0.278s/step
+20:24:14 step 9000 weather loss 0.0834 lr 2.64e-04 0.261s/step
+20:25:13 step 9200 rivers loss 0.1177 lr 2.63e-04 0.296s/step
+20:26:11 step 9400 weather loss 0.0814 lr 2.61e-04 0.288s/step
+19:09:30 PREREG_EARTH_V3 variant v3: weather guidance 30 channels, per-system dropout 0.3, seed 901, split ('2026-09-01', '2026-12-01', '2027-03-01')
+19:09:30 weather: 13 GB RAM, using the on-disk path
+19:11:55   weather 2014 written to /content/wx_Z.npy
+19:12:13   weather 2015 written to /content/wx_Z.npy
+19:12:31   weather 2016 written to /content/wx_Z.npy
+19:12:50   weather 2017 written to /content/wx_Z.npy
+19:13:07   weather 2018 written to /content/wx_Z.npy
+19:13:25   weather 2019 written to /content/wx_Z.npy
+19:13:42   weather 2020 written to /content/wx_Z.npy
+19:14:02   weather 2021 written to /content/wx_Z.npy
+19:14:21   weather 2022 written to /content/wx_Z.npy
+19:14:55   weather 2023 written to /content/wx_Z.npy
+19:15:30   weather 2024 written to /content/wx_Z.npy
+19:16:02   weather 2025 written to /content/wx_Z.npy
+19:16:06 weather: 8791 sites x 105192 h x 5 vars; present 0.676; split {'train': (0, 87648), 'val': (87648, 96432), 'test': (96432, 105192)}
+19:16:21 air: 1281 sites x 105192 h x 3 vars; present 0.107; split {'train': (0, 87648), 'val': (87648, 96432), 'test': (96432, 105192)}
+19:16:25 ocean: 376 sites x 105192 h x 3 vars; present 0.491; split {'train': (0, 87648), 'val': (87648, 96432), 'test': (96432, 105192)}
+19:16:26 sealevel: 4 sites left out (< 5% of training steps present): [np.str_('uhslc289'), np.str_('uhslc429'), np.str_('uhslc434'), np.str_('uhslc545')]
+19:16:26 sealevel: 200 sites x 105192 h x 1 vars; present 0.884; split {'train': (0, 87648), 'val': (87648, 96432), 'test': (96432, 105192)}
+19:16:30 uscrn: 155 sites x 105192 h x 7 vars; present 0.777; split {'train': (0, 87648), 'val': (87648, 96432), 'test': (96432, 105192)}
+19:16:31 rivers: 137 sites left out (< 5% of training steps present): [np.str_('01029100'), np.str_('011151843'), np.str_('0112779610'), np.str_('01573684'), np.str_('01576381'), np.str_('0163287828'), np.str_('01671200'), np.str_('02086799'), np.str_('02103770'), np.str_('0215329875'), np.str_('0216239615'), np.str_('021624101')]
+19:16:35 rivers: 8478 sites x 4383 D x 1 vars; present 0.933; split {'train': (0, 3652), 'val': (3652, 4018), 'test': (4018, 4383)}
+19:16:35 slow: 7 sites x 912 M x 1 vars; present 0.857; split {'train': (0, 780), 'val': (780, 816), 'test': (816, 912)}
+19:54:13 PREREG_EARTH_V3 variant v3: weather guidance 30 channels, per-system dropout 0.3, seed 901, split ('2026-09-01', '2026-12-01', '2027-03-01')
+19:57:29 weather: 8791 sites x 105192 h x 5 vars; present 0.676; split {'train': (0, 87648), 'val': (87648, 96432), 'test': (96432, 105192)}
+19:57:40 air: 1281 sites x 105192 h x 3 vars; present 0.107; split {'train': (0, 87648), 'val': (87648, 96432), 'test': (96432, 105192)}
+19:57:44 ocean: 376 sites x 105192 h x 3 vars; present 0.491; split {'train': (0, 87648), 'val': (87648, 96432), 'test': (96432, 105192)}
+19:57:44 sealevel: 4 sites left out (< 5% of training steps present): [np.str_('uhslc289'), np.str_('uhslc429'), np.str_('uhslc434'), np.str_('uhslc545')]
+19:57:45 sealevel: 200 sites x 105192 h x 1 vars; present 0.884; split {'train': (0, 87648), 'val': (87648, 96432), 'test': (96432, 105192)}
+19:57:48 uscrn: 155 sites x 105192 h x 7 vars; present 0.777; split {'train': (0, 87648), 'val': (87648, 96432), 'test': (96432, 105192)}
+19:57:49 rivers: 137 sites left out (< 5% of training steps present): [np.str_('01029100'), np.str_('011151843'), np.str_('0112779610'), np.str_('01573684'), np.str_('01576381'), np.str_('0163287828'), np.str_('01671200'), np.str_('02086799'), np.str_('02103770'), np.str_('0215329875'), np.str_('0216239615'), np.str_('021624101')]
+19:57:52 rivers: 8478 sites x 4383 D x 1 vars; present 0.933; split {'train': (0, 3652), 'val': (3652, 4018), 'test': (4018, 4383)}
+19:57:52 slow: 7 sites x 912 M x 1 vars; present 0.857; split {'train': (0, 780), 'val': (780, 816), 'test': (816, 912)}
+19:58:03 weather: + 8016 steps of 2026 (8791/8791 sites matched); steps 105192 -> 113208; test (96432, 105192)
+19:58:04 air: + 8016 steps of 2026 (1281/1281 sites matched); steps 105192 -> 113208; test (96432, 105192)
+19:58:05 ocean: + 8016 steps of 2026 (376/376 sites matched); steps 105192 -> 113208; test (96432, 105192)
+19:58:05 sealevel: + 8016 steps of 2026 (200/200 sites matched); steps 105192 -> 113208; test (96432, 105192)
+19:58:05 uscrn: + 8016 steps of 2026 (155/155 sites matched); steps 105192 -> 113208; test (96432, 105192)
+19:58:05 rivers: + 334 steps of 2026 (8478/8478 sites matched); steps 4383 -> 4717; test (4018, 4383)
+20:01:04 guidance weather ifs: 999 days with a run
+20:03:52 guidance weather gfs: 1034 days with a run
+20:08:11 guidance weather aifs: 991 days with a run
+20:08:11 guidance weather: 999 of 1124 days, site-days present 0.889
+20:09:26 guidance weather (v3): trailing 30-day bias, |b| mean T ifs 0.91 gfs 1.14 aifs 0.45
+20:09:27 guidance ocean: 1034 of 1124 days, site-days present 0.694
+20:09:28 guidance uscrn: 1034 of 1124 days, site-days present 0.920
+20:09:29 Atlas-Earth-10M-H: ['weather', 'air', 'ocean', 'sealevel', 'uscrn', 'rivers', 'slow']; d=448; 9,944,048 trainable parameters (limit 10,000,000); v1 /content/drive/MyDrive/PWM-EARTH/runs/earth10m_best.pt sha256 4eab8ad2ea8d444fbe5ceb8ac34e03021c0de4ee6c4edb18d32145fb9161839b
+20:09:30 function-preserving check: max |v2 - v1| at step 0 = 0
+20:09:41 resumed at step 26000, best 0.20157
+20:10:35 step 26200 air loss 0.1041 lr 7.98e-05 0.270s/step
+20:11:30 step 26400 weather loss 0.0835 lr 7.77e-05 0.276s/step
+20:12:28 step 26600 weather loss 0.0838 lr 7.57e-05 0.288s/step
+20:13:22 step 26800 weather loss 0.0812 lr 7.36e-05 0.269s/step
+20:14:21 step 27000 rivers loss 0.1284 lr 7.16e-05 0.295s/step
+20:15:18 step 27200 weather loss 0.0809 lr 6.96e-05 0.285s/step
+20:16:19 step 27400 weather loss 0.0811 lr 6.76e-05 0.304s/step
+20:17:16 step 27600 ocean loss 0.0574 lr 6.57e-05 0.287s/step
+20:18:16 step 27800 ocean loss 0.0601 lr 6.37e-05 0.299s/step
+20:19:14 step 28000 ocean loss 0.0616 lr 6.18e-05 0.288s/step
+20:19:21 VAL step 28000: mean 0.20162 weather 0.2064 air 0.2296 ocean 0.2110 sealevel 0.1744 uscrn 0.0976 rivers 0.2908
+20:20:20 step 28200 uscrn loss 0.0473 lr 5.99e-05 0.330s/step
+20:21:18 step 28400 air loss 0.0806 lr 5.81e-05 0.292s/step
+20:22:15 step 28600 weather loss 0.0861 lr 5.62e-05 0.282s/step
+20:23:12 step 28800 weather loss 0.0823 lr 5.44e-05 0.288s/step
+20:24:06 step 29000 rivers loss 0.1174 lr 5.26e-05 0.269s/step
+20:25:04 step 29200 air loss 0.0811 lr 5.08e-05 0.289s/step
+20:26:03 step 29400 rivers loss 0.1361 lr 4.90e-05 0.293s/step
+20:27:04 step 29600 weather loss 0.0791 lr 4.73e-05 0.306s/step
+20:28:01 step 29800 rivers loss 0.1342 lr 4.56e-05 0.285s/step
+20:28:58 step 30000 weather loss 0.0857 lr 4.39e-05 0.286s/step
+20:29:05 VAL step 30000: mean 0.20151 weather 0.2060 air 0.2297 ocean 0.2110 sealevel 0.1737 uscrn 0.0974 rivers 0.2913
+20:29:05   new best -> /content/drive/MyDrive/PWM-EARTH/runs/earth10mA_best.pt
+20:30:02 step 30200 air loss 0.0895 lr 4.23e-05 0.320s/step
+20:30:57 step 30400 weather loss 0.0814 lr 4.07e-05 0.277s/step
+20:31:56 step 30600 ocean loss 0.0596 lr 3.91e-05 0.292s/step
+20:33:01 step 30800 weather loss 0.0824 lr 3.75e-05 0.328s/step
+20:34:00 step 31000 ocean loss 0.0570 lr 3.59e-05 0.294s/step
+20:34:59 step 31200 weather loss 0.0803 lr 3.44e-05 0.296s/step
+20:35:54 step 31400 weather loss 0.0808 lr 3.29e-05 0.271s/step
+20:36:51 step 31600 rivers loss 0.1123 lr 3.15e-05 0.290s/step
+20:37:46 step 31800 weather loss 0.0813 lr 3.00e-05 0.273s/step
+20:38:48 step 32000 air loss 0.0902 lr 2.86e-05 0.311s/step
+20:38:55 VAL step 32000: mean 0.20123 weather 0.2057 air 0.2301 ocean 0.2104 sealevel 0.1735 uscrn 0.0976 rivers 0.2900
+20:38:55   new best -> /content/drive/MyDrive/PWM-EARTH/runs/earth10mA_best.pt
+20:39:56 step 32200 weather loss 0.0806 lr 2.73e-05 0.340s/step
+20:40:57 step 32400 weather loss 0.0809 lr 2.59e-05 0.305s/step
+20:41:56 step 32600 uscrn loss 0.0446 lr 2.46e-05 0.295s/step
+20:42:55 step 32800 weather loss 0.0786 lr 2.34e-05 0.293s/step
+20:43:55 step 33000 air loss 0.1091 lr 2.21e-05 0.300s/step
+20:44:52 step 33200 ocean loss 0.0589 lr 2.09e-05 0.284s/step
+20:45:47 step 33400 rivers loss 0.1208 lr 1.97e-05 0.275s/step
+20:46:45 step 33600 weather loss 0.0769 lr 1.86e-05 0.294s/step
+20:47:40 step 33800 rivers loss 0.1101 lr 1.74e-05 0.273s/step
+20:48:41 step 34000 sealevel loss 0.0540 lr 1.63e-05 0.306s/step
+20:48:48 VAL step 34000: mean 0.20108 weather 0.2055 air 0.2297 ocean 0.2103 sealevel 0.1729 uscrn 0.0977 rivers 0.2903
+20:48:48   new best -> /content/drive/MyDrive/PWM-EARTH/runs/earth10mA_best.pt
+20:49:44 step 34200 uscrn loss 0.0510 lr 1.53e-05 0.316s/step
+20:50:45 step 34400 uscrn loss 0.0496 lr 1.43e-05 0.302s/step
+20:51:45 step 34600 air loss 0.0844 lr 1.33e-05 0.302s/step
+20:52:40 step 34800 air loss 0.0828 lr 1.23e-05 0.274s/step
+20:53:39 step 35000 weather loss 0.0765 lr 1.14e-05 0.294s/step
+20:54:36 step 35200 rivers loss 0.1139 lr 1.05e-05 0.284s/step
+20:55:30 step 35400 weather loss 0.0860 lr 9.68e-06 0.271s/step
+20:56:33 step 35600 rivers loss 0.1160 lr 8.87e-06 0.314s/step
+20:57:32 step 35800 air loss 0.0927 lr 8.09e-06 0.296s/step
+20:58:31 step 36000 weather loss 0.0825 lr 7.34e-06 0.296s/step
+20:58:38 VAL step 36000: mean 0.20110 weather 0.2054 air 0.2298 ocean 0.2105 sealevel 0.1727 uscrn 0.0973 rivers 0.2909
+20:59:35 step 36200 rivers loss 0.1261 lr 6.63e-06 0.318s/step
+21:00:36 step 36400 sealevel loss 0.0526 lr 5.96e-06 0.305s/step
+21:01:34 step 36600 weather loss 0.0809 lr 5.32e-06 0.291s/step
+21:02:31 step 36800 uscrn loss 0.0496 lr 4.71e-06 0.284s/step
+21:03:28 step 37000 weather loss 0.0812 lr 4.14e-06 0.286s/step
+21:04:26 step 37200 air loss 0.0827 lr 3.61e-06 0.293s/step
+21:05:22 step 37400 ocean loss 0.0605 lr 3.12e-06 0.279s/step
+21:06:20 step 37600 uscrn loss 0.0497 lr 2.66e-06 0.290s/step
+21:07:17 step 37800 uscrn loss 0.0612 lr 2.23e-06 0.281s/step
+21:08:13 step 38000 weather loss 0.0800 lr 1.85e-06 0.281s/step
+21:08:20 VAL step 38000: mean 0.20081 weather 0.2053 air 0.2295 ocean 0.2102 sealevel 0.1725 uscrn 0.0973 rivers 0.2900
+21:08:20   new best -> /content/drive/MyDrive/PWM-EARTH/runs/earth10mA_best.pt
+21:09:15 step 38200 weather loss 0.0782 lr 1.50e-06 0.310s/step
+21:10:12 step 38400 weather loss 0.0792 lr 1.18e-06 0.286s/step
+21:11:08 step 38600 air loss 0.0939 lr 9.06e-07 0.280s/step
+21:12:05 step 38800 air loss 0.0820 lr 6.66e-07 0.285s/step
+21:13:03 step 39000 weather loss 0.0801 lr 4.62e-07 0.289s/step
+21:14:01 step 39200 rivers loss 0.1239 lr 2.96e-07 0.290s/step
+21:14:57 step 39400 air loss 0.0738 lr 1.67e-07 0.281s/step
+21:15:57 step 39600 weather loss 0.0799 lr 7.40e-08 0.301s/step
+21:16:51 step 39800 weather loss 0.0792 lr 1.85e-08 0.269s/step
+21:17:50 step 40000 rivers loss 0.1177 lr 0.00e+00 0.294s/step
+21:17:56 VAL step 40000: mean 0.20080 weather 0.2053 air 0.2296 ocean 0.2102 sealevel 0.1725 uscrn 0.0973 rivers 0.2900
+21:17:57   new best -> /content/drive/MyDrive/PWM-EARTH/runs/earth10mA_best.pt
+21:17:57 done: best mean validation error 0.20080; checkpoint /content/drive/MyDrive/PWM-EARTH/runs/earth10mA_best.pt

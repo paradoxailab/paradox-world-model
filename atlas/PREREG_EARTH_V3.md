@@ -159,3 +159,30 @@ tested" only for a family won against every opponent above. Never "best in the w
 2. **Compute:** on 11 Dec Colab refused GPUs on the Pro+ account (usage limits). Training resumes from the saved
    checkpoint when a GPU is granted again. Waiting changes nothing in the test, which begins 2026-12-01 and is scored
    only after 2027-02-28.
+
+## Addendum 4 (12 Dec 2026, 13:00 IST; step 3 done: v3 and Control C trained and selected, no test-period data read)
+
+1. **Training finished.** Logs, validation histories and the run output are in
+   [`earth/results_v3/`](earth/results_v3/TRAINING.md).
+   - **v3** resumed at step 26,000 on 11 Dec (log: `resumed at step 26000, best 0.20157`) and finished 40,000 steps.
+   - **Control C** then ran all 40,000 steps.
+   - Both runs used a Tesla T4 with 53 GB RAM, including v3's first 26,000 steps on 8 Dec. On a T4 the training loop
+     uses float16 with a gradient scaler, because the T4 has no bfloat16. Model, data, optimiser, schedule, seed and
+     step count are as pre-registered.
+2. **Selected checkpoints** (lowest mean validation error, 2026-09-01 → 2026-11-30, as §3):
+
+   | Run | Selected step | Mean | Weather | Air | Ocean | Sea level | USCRN | Rivers |
+   |---|---|---|---|---|---|---|---|---|
+   | v3 (`earth10mA_best.pt`) | 40,000 | 0.20080 | 0.2053 | 0.2296 | 0.2102 | 0.1725 | 0.0973 | 0.2900 |
+   | Control C (`earth10mC_best.pt`) | 38,000 | 0.20088 | 0.2055 | 0.2291 | 0.2106 | 0.1721 | 0.0974 | 0.2905 |
+
+   On validation the two are within 0.2% of each other in every element. Validation chose the checkpoints and
+   decides nothing else. Predictions A-1 … A-10 are graded only on the test.
+3. **Frozen files.** `earth10mA_best.pt` (39,867,735 bytes, written 2026-12-11 21:18 UTC) and `earth10mC_best.pt`
+   (39,860,823 bytes, written 2026-12-12 00:10 UTC) are not retrained or edited from here on. The scoring run prints
+   the SHA-256 of every checkpoint it scores (addendum 2 item 3); the sizes and write times above let anyone check
+   that the scored files are these.
+4. **Correction to addendum 2 item 4.** That item said the best step so far was 6,000. Drive's copy of the log had
+   stopped at step 9,400. The full log shows new bests up to step 26,000 (0.20157).
+5. **Next (step 4):** guidance for 2026-12, 2027-01 and 2027-02, fetched as each month ends. Then the test-period
+   observations after 2027-02-28, and one scoring run.

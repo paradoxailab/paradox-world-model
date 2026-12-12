@@ -219,3 +219,10 @@ tested" only for a family won against every opponent above. Never "best in the w
 4. The exploratory India validation check (addendum 5) is repeated for the replicates. Like the original, it grades
    nothing.
 5. A replicate that has not finished training by 2027-02-28 is reported as not run. Nothing else changes.
+6. **Note (12 Dec 2026, 16:30 IST; before any replicate finished).** The first Kaggle attempt was stopped at step
+   2,000, when its weather validation error was 0.49 against seed 901's 0.22. The on-disk path had recomputed the
+   weather scalers from the data, and they differ from the scalers v1 stored and every Atlas-Earth model uses
+   (computed: mean T 12.61, SLP 1014.97; v1: 6.84, 552.36). v1's in-memory statistics were accumulated in float32 over
+   about 10⁸ values. They are not the exact means, but they are one fixed affine scaling that v1, v2, v3 and Control C
+   all train and score with, so they are kept. The replicates now load v1's stored scalers (`ATLAS_WX_SCALERS`). On
+   the restart, seed 902's weather validation error at step 2,000 is 0.2238 (seed 901: 0.2247). Nothing else changed.

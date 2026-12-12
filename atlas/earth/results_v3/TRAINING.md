@@ -19,6 +19,9 @@ every element. So far there is no sign that the bias-adaptive guidance helps ove
 AIFS's bias shifted in 2026, and for the test period, which neither model has seen. The pre-registered predictions
 (A-1 to A-10) are about India and the rest of the world on the test, and only the test can grade them.
 
+**India check (exploratory, validation only):** [val_india/VAL_INDIA.md](val_india/VAL_INDIA.md). India day-1 temperature
+error is v3 0.869 °C, Control C 0.888, v2 1.166 and v1 1.055; v2's +0.64 °C warm bias is gone.
+
 Files: `train_earth10mA.log`, `train_earth10mC.log`, `earth10mA_hist.json`, `earth10mC_hist.json`,
 `colab_earth_v3.out` (every Colab attempt since 8 Dec, including the failed ones), `figs/`
 (`python3 atlas/earth/figs_v3_train.py`).

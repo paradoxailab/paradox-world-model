@@ -33,8 +33,11 @@ def plan(runs):
     for p in sorted(glob.glob(os.path.join(res, "*"))):
         if os.path.isfile(p) and not p.endswith("_hist.json"):
             files[f"results/{os.path.basename(p)}"] = p
-    for p in sorted(glob.glob(os.path.join(res, "figs", "*.png"))):
+    for p in sorted(glob.glob(os.path.join(res, "figs", "*.png"))) + sorted(glob.glob(os.path.join(res, "val_india", "*.png"))):
         files[f"figs/{os.path.basename(p)}"] = p
+    for p in sorted(glob.glob(os.path.join(res, "val_india", "*"))):
+        if os.path.isfile(p) and not p.endswith(".png"):
+            files[f"val_india/{os.path.basename(p)}"] = p
     return files, missing
 
 

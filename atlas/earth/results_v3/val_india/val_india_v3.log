@@ -1,0 +1,51 @@
+13:51:13 v1: <runs>/earth10m_best.pt sha256 4eab8ad2ea8d444fbe5ceb8ac34e03021c0de4ee6c4edb18d32145fb9161839b
+13:51:13 v2: <runs>/earth10mH_best.pt sha256 5a598344cbf470b14bdb73f3811ac2eeb7ef241a46f390c2d053f993faee1cbe
+13:51:13 control: <runs>/earth10mC_best.pt sha256 82a5de1c84f6ad9041dba63c028babf89ba83bbaa88fcf88ea1ff3e2ccedc428
+13:51:13 v3: <runs>/earth10mA_best.pt sha256 174518c9f54ebcadd1e45c6eb1d9dcec966f36b390200952dcb7d631b54b532f
+13:51:21 weather 2026: 8791/8791 stations matched, 8016 h
+13:51:23 weather: 8791 sites x 8016 h x 5 vars; present 0.622; split {'train': (0, -17544), 'val': (-17544, -8760), 'test': (-8760, 0)}
+13:51:24 Atlas-Earth-10M (v1): <runs>/earth10m_best.pt step 116000, 9,889,808 parameters
+13:51:24 Atlas-Earth-10M-H (v2): <runs>/earth10mH_best.pt step 40000, 9,942,320 parameters
+13:51:25 Control C: <runs>/earth10mC_best.pt step 38000, 9,942,320 parameters
+13:51:25 Atlas-Earth-10M-A (v3): <runs>/earth10mA_best.pt step 40000, 9,944,048 parameters
+13:51:26 guidance weather ifs: 151 days with a run
+13:51:27 guidance weather gfs: 153 days with a run
+13:51:28 guidance weather aifs: 153 days with a run
+13:51:28 guidance weather: 151 of 153 days, site-days present 0.987
+13:51:36 guidance weather (v3): trailing 30-day bias, |b| mean T ifs 0.81 gfs 0.99 aifs 0.42
+13:51:37 guidance weather ifs: 151 days with a run
+13:51:38 guidance weather gfs: 153 days with a run
+13:51:39 guidance weather aifs: 153 days with a run
+13:51:39 guidance weather: 151 of 153 days, site-days present 0.987
+13:51:39 validation starts 2026-09-01T00 .. 2026-11-29T00 (90)
+13:51:39 ifs: 3 monthly files for ['202609', '202610', '202611']
+13:51:40 gfs: 3 monthly files for ['202609', '202610', '202611']
+13:51:40 aifs: 3 monthly files for ['202609', '202610', '202611']
+13:51:44   weather: start 1/90 (sites 3181-3292)
+13:52:02   weather: start 51/90 (sites 3181-3292)
+13:52:16 India: v1 done
+13:52:17   weather: start 1/90 (sites 3181-3292)
+13:52:36   weather: start 51/90 (sites 3181-3292)
+13:52:51 India: v2 done
+13:52:51   weather: start 1/90 (sites 3181-3292)
+13:53:11   weather: start 51/90 (sites 3181-3292)
+13:53:27 India: control done
+13:53:28   weather: start 1/90 (sites 3181-3292)
+13:53:50   weather: start 51/90 (sites 3181-3292)
+13:54:08 India: v3 done
+13:54:11   weather: start 1/90 (sites 21-8790)
+13:55:18   weather: start 51/90 (sites 21-8790)
+13:56:11 rest of world (400 random): v1 done
+13:56:13   weather: start 1/90 (sites 21-8790)
+13:57:28   weather: start 51/90 (sites 21-8790)
+13:58:28 rest of world (400 random): v2 done
+13:58:29   weather: start 1/90 (sites 21-8790)
+13:59:42   weather: start 51/90 (sites 21-8790)
+14:00:33 rest of world (400 random): control done
+14:00:35   weather: start 1/90 (sites 21-8790)
+14:01:50   weather: start 51/90 (sites 21-8790)
+14:02:47 rest of world (400 random): v3 done
+/home/claude/paradox-world-model/atlas/earth/val_india_v3.py:77: RuntimeWarning: Mean of empty slice
+  return np.nanmean(x, axis=axis)
+14:02:50 done: <work>/out/val_india_v3.json
+EXIT 0

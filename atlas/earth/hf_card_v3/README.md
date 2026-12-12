@@ -57,6 +57,22 @@ element. Validation shows no overall gain from the fix. It was built for India a
 seen. The ten pre-registered predictions (for example A-1: "India day-1 T, v3 beats v2", probability 0.70) are graded
 only on the test.
 
+## India validation check (exploratory; Sep–Nov 2026, 112 stations; not the test)
+
+![India validation](figs/india_validation.png)
+
+| Day-1 MAE, India | v1 | v2 | Control C | **v3** |
+|---|---|---|---|---|
+| Temperature (°C) | 1.055 | 1.166 | 0.888 | **0.869** |
+| Dew point (°C) | 1.101 | 1.387 | 0.991 | 0.998 |
+
+- v2's India warm bias (+0.64 °C) is gone in both new models; v3's is −0.02 °C.
+- v3 beats Control C on India temperature by 2% (−0.020 °C, 95% interval −0.030 to −0.011). Outside India it is
+  worse on dew point and sea-level pressure.
+- Bias-corrected AIFS is still 0.022 °C better than v3 on India temperature.
+- v3 and Control C chose their checkpoint on this period, so the comparison with v1 and v2 favours them. Details:
+  [VAL_INDIA.md](https://github.com/paradoxailab/paradox-world-model/blob/main/atlas/earth/results_v3/val_india/VAL_INDIA.md).
+
 ## Use
 
 ```python

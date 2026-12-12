@@ -239,13 +239,21 @@ def openaq_json(path, key):
 def update_monitors(state, cities, key):
     p = os.path.join(state, "aq", "monitors.json")
     mon = jload(p, {})
-    if mon and (np.datetime64(mon.get("_made", "2000-01-01T00:00"), "m") > now_utc() - np.timedelta64(7, "D")):
+    found = sum(len(v) for k, v in mon.items() if k != "_made")
+    if found and (np.datetime64(mon.get("_made", "2000-01-01T00:00"), "m") > now_utc() - np.timedelta64(7, "D")):
         return mon
     recent = now_utc() - np.timedelta64(7, "D")
     out = {"_made": str(now_utc())}
     for c in cities:
         try:
-            res = openaq_json(f"/locations?coordinates={c['lat']},{c['lon']}&radius=20000&limit=100&parameters_id=2", key)["results"]
+            res, page = [], 1
+            while page <= 3:                                       # same query as the Delhi live log (works there)
+                r = openaq_json(f"/locations?coordinates={c['lat']},{c['lon']}&radius=20000&limit=100&page={page}", key)["results"]
+                res += r; page += 1
+                if len(r) < 100:
+                    break
+                time.sleep(1.1)
+            raw = STATUS.setdefault("openaq_locations_raw", {}); raw[c["city"]] = len(res)
         except Exception as e:
             STATUS.setdefault("warnings", []).append(f"OpenAQ locations {c['city']}: {str(e)[:120]}")
             out[c["city"]] = mon.get(c["city"], []); continue

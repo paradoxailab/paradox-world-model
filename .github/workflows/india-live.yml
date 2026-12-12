@@ -1,0 +1,52 @@
+# India city live board (atlas/PREREG_INDIA_LIVE.md). After every Atlas-WX live forecast, and every 3 hours for fresh
+# observations: extract the 43 cities, add real-time METAR, OpenAQ PM2.5 and one CAMS forecast fetch, score by the
+# registered rules, and commit everything to the branch `india-live`. paradoxailab.com/live reads
+# india-live/site/india_live.json. Nothing here touches the Atlas-WX runner, its model or the registered live test.
+name: india-live
+on:
+  workflow_run:
+    workflows: [wx-live]
+    types: [completed]
+  schedule:
+    - cron: "23 */3 * * *"
+  push:
+    branches: [main]
+    paths: ["atlas/live_india/**", ".github/workflows/india-live.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: india-live
+  cancel-in-progress: false
+jobs:
+  board:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: code
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q numpy
+      - name: Check out (or start) the board branch, and the forecast log with its history
+        run: |
+          git clone -q --depth 1 --branch india-live "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" board \
+            || (mkdir board && cd board && git init -q -b india-live && git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git")
+          git clone -q --branch wx-live-log "https://github.com/${{ github.repository }}.git" wxlog
+      - name: Build the board
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OPENAQ_API_KEY: ${{ secrets.OPENAQ_API_KEY }}
+        run: python3 -u code/atlas/live_india/build_feed.py --state board --wxlog wxlog --tmp tmp_wx
+      - name: Commit
+        if: always()
+        run: |
+          cd board
+          git config user.name "ParadoxAI Lab live board"
+          git config user.email "contact.paradoxailab@gmail.com"
+          cp ../code/atlas/PREREG_INDIA_LIVE.md README_PREREG.md 2>/dev/null || true
+          git add -A
+          git commit -q -m "India live board $(date -u +%Y-%m-%dT%H:%MZ)" || exit 0
+          git push -q origin HEAD:india-live

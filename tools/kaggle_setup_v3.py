@@ -1,7 +1,8 @@
 """Run the Atlas-Earth v3 seed replicates on Kaggle (PREREG_EARTH_V3 addendum 6). Run in Colab with Drive mounted.
 
-Kaggle credentials come only from the Colab secrets KAGGLE_USERNAME and KAGGLE_KEY (read into the environment, never
-printed or written to disk).
+Kaggle credentials come only from Colab secrets, read into the environment and never printed or written to disk:
+KAGGLE_API_TOKEN (an API token, kaggle CLI >= 1.8), or the legacy KAGGLE_USERNAME + KAGGLE_KEY. The Kaggle user name
+for dataset and notebook ids is KAGGLE_USERNAME if set, else aditya16kumar.
 
   python3 tools/kaggle_setup_v3.py dataset   # Drive -> private Kaggle dataset <user>/atlas-earth-train-data (flat)
   python3 tools/kaggle_setup_v3.py push      # private GPU notebooks <user>/atlas-earth-v3-seed902 and -seed903
@@ -26,10 +27,9 @@ def kaggle(*args, check=True):
 
 
 def user():
-    u = os.environ.get("KAGGLE_USERNAME")
-    if not u or not os.environ.get("KAGGLE_KEY"):
-        sys.exit("set the Colab secrets KAGGLE_USERNAME and KAGGLE_KEY (Secrets panel, notebook access on)")
-    return u
+    if not (os.environ.get("KAGGLE_API_TOKEN") or (os.environ.get("KAGGLE_USERNAME") and os.environ.get("KAGGLE_KEY"))):
+        sys.exit("set the Colab secret KAGGLE_API_TOKEN (Secrets panel, notebook access on)")
+    return os.environ.get("KAGGLE_USERNAME") or "aditya16kumar"
 
 
 def dataset(a):

@@ -305,3 +305,8 @@ How the live test (§2 "Live", W10, §6) runs; nothing in it can be changed afte
 ## Outcome (3 Dec 2026, recorded after the single scoring run)
 
 The 2025 test ran once (scored 2 Dec 2026, 16:49 UTC). Result: [`wx/results/TEST_2025.md`](wx/results/TEST_2025.md) — 739 WIN, 40 TIE, 21 LOSS, 10 not scorable of 810 cells; W3–W8 held. Nothing above was changed after the run.
+
+- **12 Dec 2026 — a separate public board, not a change to the live test.** A public India city scoreboard
+  (`PREREG_INDIA_LIVE.md`) shows running METAR-verified errors at 43 Indian stations from the same live forecast files.
+  It is a separate study. The live test's rules, stations, opponents, verification (GHCNh), single scoring and end date
+  are unchanged. The model and runner are frozen, so nothing the board shows can change what Atlas-WX forecasts.

@@ -1,4 +1,4 @@
-\begin{thebibliography}{20}
+\begin{thebibliography}{34}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -11,6 +11,15 @@ Ansari, A.~F., Stella, L., Turkmen, C., Zhang, X., Mercado, P., Shen, H.,
   Shchur, O., Rangapuram, S.~S., Pineda~Arango, S., Kapoor, S., et~al.
 \newblock Chronos: Learning the language of time series.
 \newblock \emph{Transactions on Machine Learning Research}, 2024.
+
+\bibitem[Ben~Bouall{\`e}gue et~al.(2024)Ben~Bouall{\`e}gue, Clare, Magnusson,
+  et~al.]{benbouallegue2024rise}
+Ben~Bouall{\`e}gue, Z., Clare, M. C.~A., Magnusson, L., et~al.
+\newblock The rise of data-driven weather forecasting: A first statistical
+  assessment of machine learning-based weather forecasts in an operational-like
+  context.
+\newblock \emph{Bulletin of the American Meteorological Society}, 2024.
+\newblock \doi{10.1175/BAMS-D-23-0162.1}.
 
 \bibitem[Bi et~al.(2023)Bi, Xie, Zhang, Chen, Gu, and Tian]{bi2023pangu}
 Bi, K., Xie, L., Zhang, H., Chen, X., Gu, X., and Tian, Q.
@@ -25,10 +34,22 @@ Bodnar, C., Bruinsma, W.~P., Lucic, A., Stanley, M., Allen, A., Brandstetter,
 \newblock A foundation model for the {Earth} system.
 \newblock \emph{Nature}, 641:\penalty0 1180--1187, 2025.
 
+\bibitem[Bouthillier et~al.(2021)Bouthillier, Delaunay, Bronzi,
+  et~al.]{bouthillier2021variance}
+Bouthillier, X., Delaunay, P., Bronzi, M., et~al.
+\newblock Accounting for variance in machine learning benchmarks.
+\newblock In \emph{Proceedings of Machine Learning and Systems (MLSys)}, 2021.
+
 \bibitem[Caruana(1997)]{caruana1997multitask}
 Caruana, R.
 \newblock Multitask learning.
 \newblock \emph{Machine Learning}, 28:\penalty0 41--75, 1997.
+
+\bibitem[Cui et~al.(2012)Cui, Toth, Zhu, and Hou]{cui2012bias}
+Cui, B., Toth, Z., Zhu, Y., and Hou, D.
+\newblock Bias correction for global ensemble forecast.
+\newblock \emph{Weather and Forecasting}, 27\penalty0 (2):\penalty0 396--410,
+  2012.
 
 \bibitem[Das et~al.(2024)Das, Kong, Sen, and Zhou]{das2024timesfm}
 Das, A., Kong, W., Sen, R., and Zhou, Y.
@@ -40,6 +61,13 @@ Diebold, F.~X. and Mariano, R.~S.
 \newblock Comparing predictive accuracy.
 \newblock \emph{Journal of Business \& Economic Statistics}, 13\penalty0
   (3):\penalty0 253--263, 1995.
+
+\bibitem[Glahn \& Lowry(1972)Glahn and Lowry]{glahn1972mos}
+Glahn, H.~R. and Lowry, D.~A.
+\newblock The use of model output statistics ({MOS}) in objective weather
+  forecasting.
+\newblock \emph{Journal of Applied Meteorology}, 11\penalty0 (8):\penalty0
+  1203--1211, 1972.
 
 \bibitem[Han et~al.(2026)Han, Guo, Chen, Xu, and Bai]{han2026weather5k}
 Han, T., Guo, S., Chen, Z., Xu, W., and Bai, L.
@@ -55,6 +83,13 @@ Han, T., Guo, S., Chen, Z., Xu, W., and Bai, L.
 Hernandez, D., Kaplan, J., Henighan, T., and McCandlish, S.
 \newblock Scaling laws for transfer.
 \newblock \emph{arXiv preprint arXiv:2102.01293}, 2021.
+
+\bibitem[Hersbach et~al.(2020)Hersbach, Bell, Berrisford,
+  et~al.]{hersbach2020era5}
+Hersbach, H., Bell, B., Berrisford, P., et~al.
+\newblock The {ERA5} global reanalysis.
+\newblock \emph{Quarterly Journal of the Royal Meteorological Society},
+  146:\penalty0 1999--2049, 2020.
 
 \bibitem[Hestness et~al.(2017)Hestness, Narang, Ardalani, Diamos, Jun,
   Kianinejad, Patwary, Yang, and Zhou]{hestness2017deep}
@@ -107,6 +142,25 @@ Lang, S., Alexe, M., Chantry, M., et~al.
 \newblock {AIFS} -- {ECMWF}'s data-driven forecasting system.
 \newblock \emph{arXiv preprint arXiv:2406.01465}, 2024.
 
+\bibitem[Li et~al.(2018)Li, Yu, Shahabi, and Liu]{li2018dcrnn}
+Li, Y., Yu, R., Shahabi, C., and Liu, Y.
+\newblock Diffusion convolutional recurrent neural network: Data-driven traffic
+  forecasting.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2018.
+
+\bibitem[Liang et~al.(2018)Liang, Ke, Zhang, Yi, and Zheng]{liang2018geoman}
+Liang, Y., Ke, S., Zhang, J., Yi, X., and Zheng, Y.
+\newblock {GeoMAN}: Multi-level attention networks for geo-sensory time series
+  prediction.
+\newblock In \emph{International Joint Conference on Artificial Intelligence
+  (IJCAI)}, 2018.
+
+\bibitem[Lipton \& Steinhardt(2019)Lipton and Steinhardt]{lipton2019troubling}
+Lipton, Z.~C. and Steinhardt, J.
+\newblock Troubling trends in machine learning scholarship.
+\newblock \emph{ACM Queue}, 17\penalty0 (1), 2019.
+
 \bibitem[Newey \& West(1987)Newey and West]{newey1987hac}
 Newey, W.~K. and West, K.~D.
 \newblock A simple, positive semi-definite, heteroskedasticity and
@@ -138,5 +192,46 @@ Price, I., Sanchez-Gonzalez, A., Alet, F., Andersson, T.~R., El-Kadi, A.,
   Willson, M.
 \newblock Probabilistic weather forecasting with machine learning.
 \newblock \emph{Nature}, 637:\penalty0 84--90, 2025.
+
+\bibitem[Rasp \& Lerch(2018)Rasp and Lerch]{rasp2018postprocessing}
+Rasp, S. and Lerch, S.
+\newblock Neural networks for postprocessing ensemble weather forecasts.
+\newblock \emph{Monthly Weather Review}, 146\penalty0 (11):\penalty0
+  3885--3900, 2018.
+\newblock \doi{10.1175/MWR-D-18-0187.1}.
+
+\bibitem[Rasp et~al.(2024)Rasp, Hoyer, Merose, Langmore, Battaglia,
+  et~al.]{rasp2024weatherbench2}
+Rasp, S., Hoyer, S., Merose, A., Langmore, I., Battaglia, P., et~al.
+\newblock {WeatherBench} 2: A benchmark for the next generation of data-driven
+  global weather models.
+\newblock \emph{Journal of Advances in Modeling Earth Systems}, 16:\penalty0
+  e2023MS004019, 2024.
+
+\bibitem[Vannitsem et~al.(2021)]{vannitsem2021postprocessing}
+Vannitsem, S. et~al.
+\newblock Statistical postprocessing for weather forecasts: Review, challenges,
+  and avenues in a big data world.
+\newblock \emph{Bulletin of the American Meteorological Society}, 102\penalty0
+  (3):\penalty0 E681--E699, 2021.
+
+\bibitem[Woo et~al.(2024)Woo, Liu, Kumar, Xiong, Savarese, and
+  Sahoo]{woo2024moirai}
+Woo, G., Liu, C., Kumar, A., Xiong, C., Savarese, S., and Sahoo, D.
+\newblock Unified training of universal time series forecasting transformers.
+\newblock In \emph{International Conference on Machine Learning (ICML)}, 2024.
+
+\bibitem[Wu et~al.(2019)Wu, Pan, Long, Jiang, and Zhang]{wu2019graphwavenet}
+Wu, Z., Pan, S., Long, G., Jiang, J., and Zhang, C.
+\newblock Graph {WaveNet} for deep spatial-temporal graph modeling.
+\newblock In \emph{International Joint Conference on Artificial Intelligence
+  (IJCAI)}, 2019.
+
+\bibitem[Zheng et~al.(2015)Zheng, Yi, Li, Li, Shan, Chang, and
+  Li]{zheng2015airquality}
+Zheng, Y., Yi, X., Li, M., Li, R., Shan, Z., Chang, E., and Li, T.
+\newblock Forecasting fine-grained air quality based on big data.
+\newblock In \emph{ACM SIGKDD Conference on Knowledge Discovery and Data Mining
+  (KDD)}, 2015.
 
 \end{thebibliography}

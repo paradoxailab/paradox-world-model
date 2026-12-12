@@ -9,6 +9,7 @@
 \usepackage{microtype}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{longtable}
 \usepackage{hyperref}
 \newcommand{\theHalgorithm}{\arabic{algorithm}}
 \usepackage{icml2026}
@@ -46,7 +47,10 @@ station-days). Size pays only once data is there: with all data 10M beats 1M by 
 quarter it does not, and a single size--data law failed its pre-registered test, so we extrapolate nothing. At a fixed
 10M parameters, reading issued ECMWF and NOAA forecasts wins 739 of 810 pre-registered comparisons on a held-out year
 at 8,791 stations, while models grown to 252M were worse, and sharing one budget across seven Earth-system tasks costs
-weather 3.19\%.
+weather 3.19\%. When one of those inputs changed (an upgrade of ECMWF's AIFS), a model that had learned a fixed
+correction for it regressed in India; a pre-registered repair that reads each forecast net of its own recent bias is
+trained and frozen, and its test is pending. Across \LedgerTotal\ pre-registered predictions, \LedgerHeld\ held and
+\LedgerFailed\ failed (Brier score \LedgerBrier).
 \end{abstract}
 
 \section{Introduction}
@@ -72,7 +76,38 @@ size threshold moves with data, and a pre-registered negative result for a singl
 (Section~\ref{sec:grid}). (3) Evidence on 8,791 stations that information read as input (issued numerical weather
 prediction) is worth far more than parameters at fixed data (Section~\ref{sec:input}). (4) The cost of sharing a fixed
 budget across seven Earth-system tasks, and the value of pre-training for a data-poor region (Section~\ref{sec:share}).
-(5) A prospective live test whose forecasts are committed before the weather happens (Section~\ref{sec:live}).
+(5) A case where an input itself changed, its diagnosis, and a pre-registered repair trained and frozen before its
+test (Section~\ref{sec:shift}). (6) Prospective tests whose forecasts or checkpoints are committed before the outcome,
+and a complete ledger of every pre-registered prediction with its probability and outcome (Section~\ref{sec:live},
+Appendix~\ref{app:ledger}).
+
+\section{Related work}\label{sec:related}
+\paragraph{Scaling laws.} Power laws in data and parameters describe language and vision models
+\citep{hestness2017deep,kaplan2020scaling,hoffmann2022chinchilla}, and the value of pre-training can be written as
+effective data \citep{hernandez2021scaling}. We test such forms prospectively on small physical-system models, where
+data, not compute, is usually the binding constraint, and adopt a law only if it beats a nearest-cell baseline on held-out
+cells.
+
+\paragraph{Learned weather models.} Global models trained on reanalysis
+\citep{hersbach2020era5,pathak2022fourcastnet,lam2023graphcast,bi2023pangu,price2025gencast,lang2024aifs,bodnar2025aurora}
+now rival physics-based systems on gridded scores \citep{rasp2024weatherbench2} and in operational-like settings
+\citep{benbouallegue2024rise}. Our models are much smaller and work at stations; we use these systems' issued forecasts as
+inputs and as opponents rather than competing with them on the grid.
+
+\paragraph{Post-processing and station forecasts.} Correcting numerical forecasts at stations is old: model output
+statistics \citep{glahn1972mos}, decaying-average bias correction \citep{cui2012bias} and neural post-processing
+\citep{rasp2018postprocessing}; see \citet{vannitsem2021postprocessing} for a review. Our hybrids are post-processors
+in this sense, but one network serves every station and lead and also reads the station's own recent history. Section~\ref{sec:shift} meets
+the field's known hazard: a learned correction goes stale when the forecasting system it corrects is upgraded.
+
+\paragraph{Spatio-temporal and time-series models.} Station graphs are standard in traffic and air quality
+\citep{li2018dcrnn,wu2019graphwavenet,zheng2015airquality,liang2018geoman}, and time-series foundation models are
+increasingly applied zero-shot \citep{das2024timesfm,ansari2024chronos,woo2024moirai}. We use the latter as opponents.
+
+\paragraph{Pre-registration and reporting.} Committing the analysis before the data is standard in clinical science
+\citep{nosek2018prereg}; in machine learning, unreported variance and post-hoc choices are known to inflate claims
+\citep{lipton2019troubling,bouthillier2021variance}. We register rules, tests, pass/fail criteria and probability-weighted
+predictions, score each test once, report seed replicates where we can, and publish every failed prediction.
 
 \section{Setup}
 \paragraph{Model.} \atlas encodes each station's last $L$ hours (values, observed flags and time-of-day/season forcing)
@@ -87,6 +122,11 @@ step-0 check).
 validation 2022 \citep{han2026weather5k}; GHCNh, 8,791 stations frozen by a data-only rule, train 1995--2022, validation
 2023, test 2025; and seven Earth elements (weather, air quality, ocean buoys, tide gauges, river gauges, sunlight and
 soil, slow climate indices) released with SHA-256 digests.
+
+\paragraph{Protocol.} Each study's rules (data, splits, opponents, statistics, the claim rule and dated predictions with
+probabilities) are committed to the public repository before the first run. Later changes are dated addenda written
+before the result they could affect. Each test is scored once; checkpoints are frozen with their SHA-256 before their
+test; a result is called ``best'' only among the systems tested.
 
 \paragraph{Error measure and verdicts.} On WEATHER-5K and GHCNh, $E$ is the mean over the five variables of MAE divided
 by the benchmark's per-variable scale. Comparisons against operational systems use Diebold--Mariano tests with
@@ -200,6 +240,53 @@ starts identical to the pure model) was pre-registered with nine predictions and
 persistence and climatology. *Slow indices: one series each, verdicts indicative.}\label{fig:earth}
 \end{figure}
 
+\section{When an input changes}\label{sec:shift}
+Reading other systems' forecasts makes a model depend on those systems. Atlas-Earth-10M-H (v2) beat v1 in 41 of 44
+shared families on 2026 but lost all three India weather families (temperature, dew point, pressure). A diagnosis after
+the single scoring run (it changes no verdict) found the cause in one input. v2 had been 17\% better than v1 in India on
+its Sep--Dec 2025 validation (day-1 T MAE 0.837 vs.\ 1.007\,$^\circ$C). With all guidance switched off it equalled v1
+in 2026 (1.178 vs.\ 1.176), and without AIFS alone its error fell from 1.286 to 1.206\,$^\circ$C. AIFS's afternoon
+temperature bias at the 112 Indian stations had been $-0.4$ to $-0.9\,^\circ$C through v2's training window and moved to
+about $+0.2\,^\circ$C in mid-2026, around the operational upgrade of 12 May 2026 (Figure~\ref{fig:v3}a). v2 had learned
+a fixed correction for a bias that went away.
+
+\paragraph{A pre-registered repair.} Before any new code we registered v3: each system's forecast enters net of its own
+trailing 30-day bias at each station and lead, the bias is also given as a channel, and each system is dropped at random
+in training (probability 0.3). A control trained exactly as v2 on the same, longer window separates the repair from the
+newer data. Both start from v1, train 40,000 steps and are selected on Sep--Nov 2026; their checkpoints were published
+with their SHA-256 before the test, with ten predictions. On validation the two are equal when pooled
+(\VThreeValMean\ vs.\ \CtrlValMean; no element differs by more than \VThreeValMaxDiff\%). At the Indian stations
+(Figure~\ref{fig:v3}b, Table~\ref{tab:v3}) the newer data removes most of v2's regression and v2's warm bias
+(\ValIndiaTBiasTwo\ to \ValIndiaTBiasThree\,$^\circ$C), and the repair adds a small further gain on temperature
+(\ValIndiaTDiff\,$^\circ$C, 95\% site-block interval [\ValIndiaTLo, \ValIndiaTHi]; better at \ValIndiaStBetter\
+of 112 stations), none on dew point, and costs dew point elsewhere (\ValWorldTdDiff\,$^\circ$C). Bias-corrected AIFS
+remains better on India temperature (\ValIndiaAifsBc\ vs.\ \ValIndiaAifsBcVthree\ on its lead hours). v3 and the
+control chose their checkpoints on this period, so this check favours them over v1 and v2 and grades no prediction.
+\ReplicateStatus\ \VThreeTestStatus
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{figures/fig_v3.pdf}
+\caption{(a) Raw AIFS afternoon temperature bias by month at the 112 Indian stations and 400 other stations: the input v2
+had learned to correct moved after the AIFS upgrade. (b) India day-1 temperature MAE on Sep--Nov 2026 validation, same
+site-hours for all four models (exploratory; v3 and Control C were selected on this period).}\label{fig:v3}
+\end{figure*}
+
+\begin{table}[t]
+\centering\small
+\caption{Day-1 MAE (\,$^\circ$C) on Sep--Nov 2026 validation, same site-hours per row. Exploratory; not the test.}
+\label{tab:v3}
+\begin{tabular}{lcccc}
+\toprule
+ & v1 & v2 & Control C & v3\\
+\midrule
+India T & \ValIndiaTOne & \ValIndiaTTwo & \ValIndiaTCtrl & \textbf{\ValIndiaTThree}\\
+India Td & \ValIndiaTdOne & \ValIndiaTdTwo & \textbf{\ValIndiaTdCtrl} & \ValIndiaTdThree\\
+Other T & \ValWorldTOne & \ValWorldTTwo & \ValWorldTCtrl & \textbf{\ValWorldTThree}\\
+Other Td & \ValWorldTdOne & \ValWorldTdTwo & \textbf{\ValWorldTdCtrl} & \ValWorldTdThree\\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \section{Sharing information across regions and tasks}\label{sec:share}
 \paragraph{Across regions: transfer.} Across 14 Indian networks, the error ratio to TimesFM 2.5 of a model trained from
 scratch follows $r=c_X+2.18\,n^{-0.080}$ in its own training windows $n$; pre-training on the other 13 networks is worth
@@ -216,18 +303,28 @@ budget, information about other tasks is not free. In exchange the shared model 
 monitors almost zero-shot and beat CAMS \citep{inness2019cams}, raw and bias-corrected, on PM$_{2.5}$, NO$_2$ and
 O$_3$ (PM$_{2.5}$ day-1 MAE 18.8 vs.\ 29.8 and 25.6\,$\mu$g\,m$^{-3}$).
 
-\section{A prospective live test}\label{sec:live}
+\section{Prospective tests and the prediction ledger}\label{sec:live}
 Retrospective tests can leak. The GHCNh hybrid therefore runs a 90-day live test: every 00 and 12 UTC it issues
 forecasts for all 8,791 stations from data available at that time, publishes the forecast file and commits its SHA-256
 to a public branch before the weather happens. As of \LiveUpdated, \LiveCommitted\ of \LiveDue\ due forecasts have been
 committed (first \LiveFirst, latest \LiveLast; missed: \LiveMissedList, kept as missed and never back-filled). The test
-is scored once, at its end, by rules written before any scoring; no interim score is computed.
+is scored once, at its end, by rules written before any scoring; no interim score is computed. \LiveScoreStatus
+
+\paragraph{The ledger.} Appendix~\ref{app:ledger} lists all \LedgerTotal\ predictions registered across the lab's
+station-model studies, with their probabilities and outcomes: \LedgerHeld\ held, \LedgerFailed\ failed,
+\LedgerNotTested\ were not tested and \LedgerPending\ are pending. Over the \LedgerGraded\ graded predictions with a
+probability the Brier score is \LedgerBrier\ (0.25 for always saying one half); we expected \LedgerExpected\ to hold
+and \LedgerObserved\ did, so on balance we were overconfident. Pending outcomes are filled in from the committed result
+files as each test is scored.
 
 \section{Limitations}
 Sizes above 10M were tested only by growth with early stopping, so we make no claim about large models trained from
 scratch. The threshold function is verified for one size (1M) on one benchmark; across sizes no law passed. The
 information-versus-parameters contrast compares interventions, not a single ablated factor. Station networks over-sample
 North America, Europe and East Asia; India's networks are short and young, which is why transfer matters there.
+Models that read other systems' forecasts inherit their changes (Section~\ref{sec:shift}); we found one such shift after
+the fact, and the repair is not yet tested. Most comparisons use one seed; seed replicates exist for two grid cells and
+are running for v3.
 Opponents we could not obtain (FGN2, FourCastNet v2, Aurora; for rivers the National Water Model) are listed as
 untested, and no ``best'' claim is made beyond the systems tested.
 
@@ -246,4 +343,30 @@ tested on, which is why every test, including the failed ones, is pre-registered
 
 \bibliography{refs}
 \bibliographystyle{icml2026}
+
+\newpage
+\appendix
+\onecolumn
+\section{Every pre-registered prediction}\label{app:ledger}
+All predictions registered before their runs in the lab's station-model studies, shortened from the registration files
+named in each block (exact wording there). $P$ is the registered probability that the prediction holds; ``--'' marks
+directional predictions registered without one. Outcomes are copied from the result files; \emph{pending} outcomes are
+filled in automatically when their results are committed. Generated by \texttt{update\_numbers.py} from
+\texttt{ledger.json} on \LiveUpdated.
+
+\input{ledger}
+
+\section{Every model}\label{app:models}
+The lab has trained \ModelsTotal\ models in \ModelFamilies\ families; every one is listed, with losses and models that
+were not adopted, in \texttt{MODELS\_ALL.md}, and the weights are public with their SHA-256.
+
+\begin{center}
+\input{models}
+\end{center}
+
+\section{Reproducibility}\label{app:repro}
+Code, registrations (with commit dates), data releases (with SHA-256 digests), training logs, raw scoring output and
+figure scripts are in the public repository; this paper's numbers are regenerated daily from those files by
+\texttt{atlas/paper5/update\_numbers.py} and \texttt{figs5.py}. Third-party forecasts (IFS, GFS, AIFS, CAMS, GFS-Wave,
+WAM) are fetched from their public archives by the scripts that score them.
 \end{document}

@@ -71,3 +71,33 @@ ax.set_yticks(y); ax.set_yticklabels([lab[e] for e in order])
 ax.set_xlabel("comparisons (WIN / TIE / LOSS)"); style(ax); ax.grid(axis="y", visible=False)
 fig.tight_layout(); fig.savefig(os.path.join(OUT, "fig_earth.pdf")); plt.close(fig)
 print("display refit, form B on 4 shares: c=%.4f a=%.4f alpha=%.3f" % tuple(pB))
+
+# ---- Figure 4: an input that changed (AIFS bias at Indian stations) and the pre-registered repair (v3) -------------
+# From atlas/earth/results_v2/diag_india/diag_india_nwp.json and atlas/earth/results_v3/val_india/val_india_v3.json.
+EA = os.path.join(HERE, "..", "earth")
+nwp = json.load(open(os.path.join(EA, "results_v2", "diag_india", "diag_india_nwp.json")))["monthly"]
+val = json.load(open(os.path.join(EA, "results_v3", "val_india", "val_india_v3.json")))
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(6.75, 2.1), dpi=300, gridspec_kw=dict(width_ratios=[1.6, 1]))
+months_ = sorted({k.split(" | ")[0] for k in nwp})
+x = np.arange(len(months_))
+for grp, col, lab in (("India", "#c2410c", "112 Indian stations"), ("other", "#8a8a8a", "400 other stations")):
+    y = [nwp.get(f"{m} | {grp} | aifs", {}).get("T", {}).get("bias_06_12utc", np.nan) for m in months_]
+    a1.plot(x, y, color=col, lw=1.3, marker="o", ms=2.2, label=lab)
+a1.axhline(0, color=MUTED, lw=0.6)
+cut = months_.index("2026-05") + 0.4 if "2026-05" in months_ else None
+if cut is not None:
+    a1.axvline(cut, color=INK, lw=0.7, ls="--"); a1.text(cut + 0.3, -0.85, "AIFS Single v2\noperational", fontsize=6, color=INK)
+tick = [i for i, m in enumerate(months_) if m.endswith(("-01", "-07"))]
+a1.set_xticks(tick); a1.set_xticklabels([months_[i] for i in tick], fontsize=6)
+a1.set_ylabel("raw AIFS T bias, 06-12 UTC (°C)"); a1.set_title("(a) the input shifts", fontsize=8, loc="left")
+style(a1); a1.legend(frameon=False, fontsize=6, loc="upper left")
+names = ["v1", "v2", "Control C", "v3"]; keys = ["v1", "v2", "control", "v3"]
+vals = [val["India"]["T"]["MAE"][k] for k in keys]
+a2.bar(range(4), vals, color=["#a3a3a3", "#c2410c", "#d9a441", "#2a6fdb"], width=0.62, edgecolor="white")
+for i, v in enumerate(vals):
+    a2.text(i, v + 0.015, f"{v:.3f}", ha="center", fontsize=6, color=INK)
+a2.set_xticks(range(4)); a2.set_xticklabels(names, fontsize=7); a2.set_ylim(0, max(vals) * 1.2)
+a2.set_ylabel("India day-1 T MAE (°C)"); a2.set_title("(b) validation, Sep-Nov 2026", fontsize=8, loc="left")
+style(a2)
+fig.tight_layout(); fig.savefig(os.path.join(OUT, "fig_v3.pdf")); plt.close(fig)
+print("figures written")

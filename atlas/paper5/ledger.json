@@ -1,0 +1,812 @@
+[
+ {
+  "study": "Data threshold (WEATHER-5K, 1M)",
+  "id": "D-1",
+  "text": "Error falls smoothly with data (no step)",
+  "p": null,
+  "outcome": "held",
+  "note": "",
+  "source": "atlas/THRESHOLD_FUNCTIONS.md"
+ },
+ {
+  "study": "Data threshold (WEATHER-5K, 1M)",
+  "id": "D-2",
+  "text": "Floor + power law verified; pure power law misses by > 3% at the largest share",
+  "p": null,
+  "outcome": "held",
+  "note": "",
+  "source": "atlas/THRESHOLD_FUNCTIONS.md"
+ },
+ {
+  "study": "Data threshold (WEATHER-5K, 1M)",
+  "id": "D-3",
+  "text": "Exponent between 0.1 and 0.5",
+  "p": null,
+  "outcome": "held",
+  "note": "0.268",
+  "source": "atlas/THRESHOLD_FUNCTIONS.md"
+ },
+ {
+  "study": "Data threshold (WEATHER-5K, 1M)",
+  "id": "D-4",
+  "text": "All data within 2% of the 1/2 share",
+  "p": null,
+  "outcome": "held",
+  "note": "-0.18%",
+  "source": "atlas/THRESHOLD_FUNCTIONS.md"
+ },
+ {
+  "study": "Data threshold (WEATHER-5K, 1M)",
+  "id": "D-5",
+  "text": "Addendum: each of three held-out predictions within 1.5%",
+  "p": null,
+  "outcome": "held",
+  "note": "3 of 3",
+  "source": "atlas/THRESHOLD_FUNCTIONS.md"
+ },
+ {
+  "study": "Data threshold (WEATHER-5K, 1M)",
+  "id": "D-6",
+  "text": "Size-data law beats copying the nearest measured cell on 8 held-out cells",
+  "p": null,
+  "outcome": "failed",
+  "note": "0.82% / 2.16% vs 0.64%",
+  "source": "atlas/THRESHOLD_FUNCTIONS.md"
+ },
+ {
+  "study": "Data threshold (WEATHER-5K, 1M)",
+  "id": "D-7",
+  "text": "Transfer: pre-training lowers n* on 3 of 4 Indian networks",
+  "p": null,
+  "outcome": "held",
+  "note": "confirmed",
+  "source": "atlas/THRESHOLD_FUNCTIONS.md"
+ },
+ {
+  "study": "Atlas-WX Stage 1 (GHCNh sizes)",
+  "id": "W1",
+  "text": "Selected size is a larger candidate, not 10M",
+  "p": 0.7,
+  "outcome": "failed",
+  "note": "10M selected",
+  "source": "atlas/wx/results/STAGE1.md"
+ },
+ {
+  "study": "Atlas-WX Stage 1 (GHCNh sizes)",
+  "id": "W2",
+  "text": "97.6M beats 10M on validation E by >= 1%",
+  "p": 0.5,
+  "outcome": "failed",
+  "note": "1.14% worse",
+  "source": "atlas/wx/results/STAGE1.md"
+ },
+ {
+  "study": "Atlas-WX Stage 1 (GHCNh sizes)",
+  "id": "W11",
+  "text": "251.9M is selected",
+  "p": 0.25,
+  "outcome": "failed",
+  "note": "",
+  "source": "atlas/wx/results/STAGE1.md"
+ },
+ {
+  "study": "Atlas-WX Stage 1 (GHCNh sizes)",
+  "id": "W12",
+  "text": "185.3M validation E below 97.6M",
+  "p": 0.6,
+  "outcome": "held",
+  "note": "by 0.04%",
+  "source": "atlas/wx/results/STAGE1.md"
+ },
+ {
+  "study": "Atlas-WX Stage 1 (GHCNh sizes)",
+  "id": "W13",
+  "text": "251.9M below 185.3M by more than 0.5%",
+  "p": 0.4,
+  "outcome": "failed",
+  "note": "0.11% worse",
+  "source": "atlas/wx/results/STAGE1.md"
+ },
+ {
+  "study": "Atlas-WX hybrid, 2025 test",
+  "id": "W3",
+  "text": "Day-1 T: WIN against raw IFS in all five regions",
+  "p": 0.85,
+  "outcome": "held",
+  "note": "",
+  "source": "atlas/wx/results/TEST_2025_predictions.json"
+ },
+ {
+  "study": "Atlas-WX hybrid, 2025 test",
+  "id": "W4",
+  "text": "Day-1 T: WIN against bias-corrected IFS in all five regions",
+  "p": 0.65,
+  "outcome": "held",
+  "note": "",
+  "source": "atlas/wx/results/TEST_2025_predictions.json"
+ },
+ {
+  "study": "Atlas-WX hybrid, 2025 test",
+  "id": "W5",
+  "text": "Day-1 T: WIN against MOS in all five regions",
+  "p": 0.4,
+  "outcome": "held",
+  "note": "",
+  "source": "atlas/wx/results/TEST_2025_predictions.json"
+ },
+ {
+  "study": "Atlas-WX hybrid, 2025 test",
+  "id": "W6",
+  "text": "Day-1 SLP: not a WIN against bias-corrected IFS in Europe",
+  "p": 0.55,
+  "outcome": "held",
+  "note": "",
+  "source": "atlas/wx/results/TEST_2025_predictions.json"
+ },
+ {
+  "study": "Atlas-WX hybrid, 2025 test",
+  "id": "W7",
+  "text": "Days 4-7 T: WIN against bias-corrected IFS in all five regions",
+  "p": 0.3,
+  "outcome": "held",
+  "note": "",
+  "source": "atlas/wx/results/TEST_2025_predictions.json"
+ },
+ {
+  "study": "Atlas-WX hybrid, 2025 test",
+  "id": "W8",
+  "text": "Day-1 P6 CRPS: WIN against bias-corrected IFS in India",
+  "p": 0.4,
+  "outcome": "held",
+  "note": "",
+  "source": "atlas/wx/results/TEST_2025_predictions.json"
+ },
+ {
+  "study": "Atlas-WX hybrid, 2025 test",
+  "id": "W9",
+  "text": "Day-1 T: WIN against WeatherNext 2 ensemble mean, if tested",
+  "p": 0.45,
+  "outcome": "not tested",
+  "note": "",
+  "source": "atlas/wx/results/TEST_2025_predictions.json"
+ },
+ {
+  "study": "Atlas-WX hybrid, 2025 test",
+  "id": "W10",
+  "text": "Live test agrees with the 2025 test in >= 80% of families",
+  "p": 0.7,
+  "outcome": "pending",
+  "note": "live test ends Mar 2027",
+  "source": "atlas/wx/results/TEST_2025_predictions.json"
+ },
+ {
+  "study": "Atlas-Earth-10M (v1), 2025 test",
+  "id": "E-1",
+  "text": "India day-1 T: WIN against raw IFS, GFS, AIFS",
+  "p": 0.8,
+  "outcome": "held",
+  "note": "",
+  "source": "atlas/earth/results/SUMMARY.md"
+ },
+ {
+  "study": "Atlas-Earth-10M (v1), 2025 test",
+  "id": "E-2",
+  "text": "Worse than Atlas-WX Stage 2 on India day-1 T",
+  "p": 0.85,
+  "outcome": "held",
+  "note": "indicative only",
+  "source": "atlas/earth/results/SUMMARY.md"
+ },
+ {
+  "study": "Atlas-Earth-10M (v1), 2025 test",
+  "id": "E-3",
+  "text": "India day-1 PM2.5: WIN against raw CAMS",
+  "p": 0.8,
+  "outcome": "held",
+  "note": "",
+  "source": "atlas/earth/results/SUMMARY.md"
+ },
+ {
+  "study": "Atlas-Earth-10M (v1), 2025 test",
+  "id": "E-4",
+  "text": "India day-1 PM2.5: WIN against bias-corrected CAMS",
+  "p": 0.5,
+  "outcome": "held",
+  "note": "",
+  "source": "atlas/earth/results/SUMMARY.md"
+ },
+ {
+  "study": "Atlas-Earth-10M (v1), 2025 test",
+  "id": "E-5",
+  "text": "Day-1 wave height: WIN against raw GFS-Wave",
+  "p": 0.35,
+  "outcome": "failed",
+  "note": "",
+  "source": "atlas/earth/results/SUMMARY.md"
+ },
+ {
+  "study": "Atlas-Earth-10M (v1), 2025 test",
+  "id": "E-6",
+  "text": "Day-1 sea level: WIN against tide + surge persistence",
+  "p": 0.45,
+  "outcome": "held",
+  "note": "TIE in India",
+  "source": "atlas/earth/results/SUMMARY.md"
+ },
+ {
+  "study": "Atlas-Earth-10M (v1), 2025 test",
+  "id": "E-7",
+  "text": "Rivers days 1-3: WIN against the National Water Model",
+  "p": 0.3,
+  "outcome": "not tested",
+  "note": "",
+  "source": "atlas/earth/results/SUMMARY.md"
+ },
+ {
+  "study": "Atlas-Earth-10M (v1), 2025 test",
+  "id": "E-8",
+  "text": "Sunlight day 1: WIN against raw GFS DSWRF",
+  "p": 0.55,
+  "outcome": "held",
+  "note": "",
+  "source": "atlas/earth/results/SUMMARY.md"
+ },
+ {
+  "study": "Atlas-Earth-10M (v1), 2025 test",
+  "id": "E-9",
+  "text": "Nino 3.4 months 1-3: TIE or LOSS against damped persistence",
+  "p": 0.7,
+  "outcome": "held",
+  "note": "",
+  "source": "atlas/earth/results/SUMMARY.md"
+ },
+ {
+  "study": "Atlas-Earth-10M (v1), 2025 test",
+  "id": "E-10",
+  "text": "Joint training within 3% of weather-only on weather",
+  "p": 0.5,
+  "outcome": "failed",
+  "note": "3.19%",
+  "source": "atlas/earth/results/SUMMARY.md"
+ },
+ {
+  "study": "Atlas-Earth-10M-H (v2), 2026 test",
+  "id": "H-1",
+  "text": "Day-1 T, rest of world and India: WIN against v1",
+  "p": 0.85,
+  "outcome": "failed",
+  "note": "India LOSS",
+  "source": "atlas/earth/results_v2/PREDICTIONS.md"
+ },
+ {
+  "study": "Atlas-Earth-10M-H (v2), 2026 test",
+  "id": "H-2",
+  "text": "Day-1 T, rest of world: WIN against bias-corrected IFS",
+  "p": 0.55,
+  "outcome": "failed",
+  "note": "TIE",
+  "source": "atlas/earth/results_v2/PREDICTIONS.md"
+ },
+ {
+  "study": "Atlas-Earth-10M-H (v2), 2026 test",
+  "id": "H-3",
+  "text": "Day-1 T, India: WIN against bias-corrected AIFS",
+  "p": 0.45,
+  "outcome": "failed",
+  "note": "LOSS",
+  "source": "atlas/earth/results_v2/PREDICTIONS.md"
+ },
+ {
+  "study": "Atlas-Earth-10M-H (v2), 2026 test",
+  "id": "H-4",
+  "text": "Day-1 SLP, rest of world: no LOSS against any NWP",
+  "p": 0.5,
+  "outcome": "failed",
+  "note": "",
+  "source": "atlas/earth/results_v2/PREDICTIONS.md"
+ },
+ {
+  "study": "Atlas-Earth-10M-H (v2), 2026 test",
+  "id": "H-5",
+  "text": "Day-1 wave height: WIN against raw GFS-Wave",
+  "p": 0.6,
+  "outcome": "held",
+  "note": "",
+  "source": "atlas/earth/results_v2/PREDICTIONS.md"
+ },
+ {
+  "study": "Atlas-Earth-10M-H (v2), 2026 test",
+  "id": "H-6",
+  "text": "Sunlight day 1: WIN against bias-corrected GFS DSWRF",
+  "p": 0.5,
+  "outcome": "held",
+  "note": "",
+  "source": "atlas/earth/results_v2/PREDICTIONS.md"
+ },
+ {
+  "study": "Atlas-Earth-10M-H (v2), 2026 test",
+  "id": "H-7",
+  "text": "India day-1 T: TIE or LOSS against Atlas-WX Stage 2",
+  "p": 0.6,
+  "outcome": "not tested",
+  "note": "",
+  "source": "atlas/earth/results_v2/PREDICTIONS.md"
+ },
+ {
+  "study": "Atlas-Earth-10M-H (v2), 2026 test",
+  "id": "H-8",
+  "text": "Fewer LOSS cells than v1 over shared families",
+  "p": 0.8,
+  "outcome": "held",
+  "note": "24 vs 41",
+  "source": "atlas/earth/results_v2/PREDICTIONS.md"
+ },
+ {
+  "study": "Atlas-Earth-10M-H (v2), 2026 test",
+  "id": "H-9",
+  "text": "India day-1 PM2.5: still WIN against bias-corrected CAMS",
+  "p": 0.6,
+  "outcome": "held",
+  "note": "",
+  "source": "atlas/earth/results_v2/PREDICTIONS.md"
+ },
+ {
+  "study": "Atlas-Earth-10M-A (v3), Dec 2026-Feb 2027 test",
+  "id": "A-1",
+  "text": "India day-1 T: v3 WINs against v2",
+  "p": 0.7,
+  "outcome": "pending",
+  "note": "",
+  "source": "atlas/PREREG_EARTH_V3.md"
+ },
+ {
+  "study": "Atlas-Earth-10M-A (v3), Dec 2026-Feb 2027 test",
+  "id": "A-2",
+  "text": "India day-1 Td: v3 WINs against v2",
+  "p": 0.7,
+  "outcome": "pending",
+  "note": "",
+  "source": "atlas/PREREG_EARTH_V3.md"
+ },
+ {
+  "study": "Atlas-Earth-10M-A (v3), Dec 2026-Feb 2027 test",
+  "id": "A-3",
+  "text": "India day-1 T: v3 WINs against Control C",
+  "p": 0.55,
+  "outcome": "pending",
+  "note": "",
+  "source": "atlas/PREREG_EARTH_V3.md"
+ },
+ {
+  "study": "Atlas-Earth-10M-A (v3), Dec 2026-Feb 2027 test",
+  "id": "A-4",
+  "text": "India day-1 T: v3 WINs against v1",
+  "p": 0.55,
+  "outcome": "pending",
+  "note": "",
+  "source": "atlas/PREREG_EARTH_V3.md"
+ },
+ {
+  "study": "Atlas-Earth-10M-A (v3), Dec 2026-Feb 2027 test",
+  "id": "A-5",
+  "text": "Rest of world day-1 T: no LOSS against v2",
+  "p": 0.75,
+  "outcome": "pending",
+  "note": "",
+  "source": "atlas/PREREG_EARTH_V3.md"
+ },
+ {
+  "study": "Atlas-Earth-10M-A (v3), Dec 2026-Feb 2027 test",
+  "id": "A-6",
+  "text": "India day-1 T: |mean error| of v3 < 0.30 C",
+  "p": 0.65,
+  "outcome": "pending",
+  "note": "",
+  "source": "atlas/PREREG_EARTH_V3.md"
+ },
+ {
+  "study": "Atlas-Earth-10M-A (v3), Dec 2026-Feb 2027 test",
+  "id": "A-7",
+  "text": "India day-1 T: v3 WINs against bias-corrected AIFS",
+  "p": 0.3,
+  "outcome": "pending",
+  "note": "",
+  "source": "atlas/PREREG_EARTH_V3.md"
+ },
+ {
+  "study": "Atlas-Earth-10M-A (v3), Dec 2026-Feb 2027 test",
+  "id": "A-8",
+  "text": "Rest of world day-1 T: v3 WINs against bias-corrected AIFS",
+  "p": 0.35,
+  "outcome": "pending",
+  "note": "",
+  "source": "atlas/PREREG_EARTH_V3.md"
+ },
+ {
+  "study": "Atlas-Earth-10M-A (v3), Dec 2026-Feb 2027 test",
+  "id": "A-9",
+  "text": "Rest of world day-1 SLP: v3 still LOSES against bias-corrected IFS",
+  "p": 0.85,
+  "outcome": "pending",
+  "note": "",
+  "source": "atlas/PREREG_EARTH_V3.md"
+ },
+ {
+  "study": "Atlas-Earth-10M-A (v3), Dec 2026-Feb 2027 test",
+  "id": "A-10",
+  "text": "v3 has fewer LOSS cells than v2 over shared weather families",
+  "p": 0.65,
+  "outcome": "pending",
+  "note": "",
+  "source": "atlas/PREREG_EARTH_V3.md"
+ },
+ {
+  "study": "Atlas-100M (98.6M, multi-domain)",
+  "id": "P1",
+  "text": "Grown model reproduces the 24.1M (check G0)",
+  "p": 0.99,
+  "outcome": "held",
+  "note": "",
+  "source": "atlas/m100/RESULTS.md"
+ },
+ {
+  "study": "Atlas-100M (98.6M, multi-domain)",
+  "id": "P2",
+  "text": "Weather validation E <= the 24.1M's",
+  "p": 0.55,
+  "outcome": "held",
+  "note": "",
+  "source": "atlas/m100/RESULTS.md"
+ },
+ {
+  "study": "Atlas-100M (98.6M, multi-domain)",
+  "id": "P3",
+  "text": "Weather validation E <= 0.2700",
+  "p": 0.2,
+  "outcome": "failed",
+  "note": "",
+  "source": "atlas/m100/RESULTS.md"
+ },
+ {
+  "study": "Atlas-100M (98.6M, multi-domain)",
+  "id": "P4",
+  "text": "WIN in all 50 comparisons with ten zero-shot opponents",
+  "p": 0.85,
+  "outcome": "held",
+  "note": "",
+  "source": "atlas/m100/RESULTS.md"
+ },
+ {
+  "study": "Atlas-100M (98.6M, multi-domain)",
+  "id": "P5",
+  "text": "Head-to-head test E lower than the 24.1M",
+  "p": 0.55,
+  "outcome": "failed",
+  "note": "0.274180 vs 0.274173",
+  "source": "atlas/m100/RESULTS.md"
+ },
+ {
+  "study": "Atlas-100M (98.6M, multi-domain)",
+  "id": "P6",
+  "text": "Beats PhysicsFormer on >= 4 of 5 variables",
+  "p": 0.75,
+  "outcome": "held",
+  "note": "",
+  "source": "atlas/m100/RESULTS.md"
+ },
+ {
+  "study": "Atlas-100M (98.6M, multi-domain)",
+  "id": "P7",
+  "text": "Beats PhysicsFormer on pressure",
+  "p": 0.15,
+  "outcome": "failed",
+  "note": "",
+  "source": "atlas/m100/RESULTS.md"
+ },
+ {
+  "study": "Atlas-100M (98.6M, multi-domain)",
+  "id": "P8",
+  "text": "Air quality, trained stations: WIN against every foundation model",
+  "p": 0.6,
+  "outcome": "failed",
+  "note": "7 of 9",
+  "source": "atlas/m100/RESULTS.md"
+ },
+ {
+  "study": "Atlas-100M (98.6M, multi-domain)",
+  "id": "P9",
+  "text": "Air quality, unseen stations: WIN against every foundation model",
+  "p": 0.35,
+  "outcome": "failed",
+  "note": "2 of 9",
+  "source": "atlas/m100/RESULTS.md"
+ },
+ {
+  "study": "Atlas-100M (98.6M, multi-domain)",
+  "id": "P10",
+  "text": "Air quality: WIN against Atlas-India v1.0",
+  "p": 0.45,
+  "outcome": "failed",
+  "note": "TIE",
+  "source": "atlas/m100/RESULTS.md"
+ },
+ {
+  "study": "Atlas-100M (98.6M, multi-domain)",
+  "id": "P11",
+  "text": "Traffic: WIN against every foundation model on >= 5 of 6 networks",
+  "p": 0.6,
+  "outcome": "failed",
+  "note": "",
+  "source": "atlas/m100/RESULTS.md"
+ },
+ {
+  "study": "Atlas-100M (98.6M, multi-domain)",
+  "id": "P12",
+  "text": "Traffic: WIN against three trained specialists on >= 4 of 6",
+  "p": 0.25,
+  "outcome": "failed",
+  "note": "",
+  "source": "atlas/m100/RESULTS.md"
+ },
+ {
+  "study": "Atlas-100M (98.6M, multi-domain)",
+  "id": "P13",
+  "text": "Traffic: lower MAE than PWM-Dyn v0.6r on >= 4 of 6",
+  "p": 0.35,
+  "outcome": "failed",
+  "note": "",
+  "source": "atlas/m100/RESULTS.md"
+ },
+ {
+  "study": "Atlas-100M (98.6M, multi-domain)",
+  "id": "P14",
+  "text": "Hybrid: WIN against raw IFS, AIFS, GFS, GraphCast on T and Td",
+  "p": 0.7,
+  "outcome": "failed",
+  "note": "TIE with raw AIFS",
+  "source": "atlas/m100/RESULTS.md"
+ },
+ {
+  "study": "Atlas-100M (98.6M, multi-domain)",
+  "id": "P15",
+  "text": "Hybrid: WIN against bias-corrected AIFS on T",
+  "p": 0.45,
+  "outcome": "failed",
+  "note": "TIE",
+  "source": "atlas/m100/RESULTS.md"
+ },
+ {
+  "study": "Atlas-100M (98.6M, multi-domain)",
+  "id": "P16",
+  "text": "Hybrid: WIN against raw IFS on SLP",
+  "p": 0.1,
+  "outcome": "failed",
+  "note": "TIE",
+  "source": "atlas/m100/RESULTS.md"
+ },
+ {
+  "study": "Atlas-100M (98.6M, multi-domain)",
+  "id": "P17",
+  "text": "Pure model LOSES to raw IFS on SLP",
+  "p": 0.9,
+  "outcome": "held",
+  "note": "",
+  "source": "atlas/m100/RESULTS.md"
+ },
+ {
+  "study": "Atlas-100M (98.6M, multi-domain)",
+  "id": "P18",
+  "text": "H2: WIN against raw IFS, AIFS, GFS, GraphCast on T and Td",
+  "p": 0.75,
+  "outcome": "failed",
+  "note": "",
+  "source": "atlas/m100/RESULTS.md"
+ },
+ {
+  "study": "Atlas-100M (98.6M, multi-domain)",
+  "id": "P19",
+  "text": "H2: WIN against bias-corrected IFS and AIFS on T",
+  "p": 0.5,
+  "outcome": "failed",
+  "note": "",
+  "source": "atlas/m100/RESULTS.md"
+ },
+ {
+  "study": "Atlas-100M (98.6M, multi-domain)",
+  "id": "P20",
+  "text": "H2: WIN against the registered hybrid on T",
+  "p": 0.6,
+  "outcome": "held",
+  "note": "provisional: GraphCast pending",
+  "source": "atlas/m100/RESULTS.md"
+ },
+ {
+  "study": "Atlas-100M (98.6M, multi-domain)",
+  "id": "P21",
+  "text": "H2: WIN against raw IFS on SLP",
+  "p": 0.15,
+  "outcome": "failed",
+  "note": "TIE",
+  "source": "atlas/m100/RESULTS.md"
+ },
+ {
+  "study": "Atlas-100M (98.6M, multi-domain)",
+  "id": "P22",
+  "text": "H2: WIN against every system's day-1 run on T",
+  "p": 0.3,
+  "outcome": "pending",
+  "note": "GraphCast pending",
+  "source": "atlas/m100/RESULTS.md"
+ },
+ {
+  "study": "Atlas-100M (98.6M, multi-domain)",
+  "id": "P23",
+  "text": "India: WIN against all ten foundation models on T",
+  "p": 0.85,
+  "outcome": "failed",
+  "note": "2 of 10",
+  "source": "atlas/m100/RESULTS.md"
+ },
+ {
+  "study": "Atlas-100M (98.6M, multi-domain)",
+  "id": "P24",
+  "text": "India: >= 90 of 100 comparisons are WIN",
+  "p": 0.55,
+  "outcome": "failed",
+  "note": "19 of 100",
+  "source": "atlas/m100/RESULTS.md"
+ },
+ {
+  "study": "Atlas-100M (98.6M, multi-domain)",
+  "id": "P25",
+  "text": "India: H2 WIN against raw IFS on T",
+  "p": 0.6,
+  "outcome": "pending",
+  "note": "",
+  "source": "atlas/m100/RESULTS.md"
+ },
+ {
+  "study": "Atlas-100M (98.6M, multi-domain)",
+  "id": "P26",
+  "text": "India: H2 WIN against bias-corrected IFS on T",
+  "p": 0.35,
+  "outcome": "pending",
+  "note": "",
+  "source": "atlas/m100/RESULTS.md"
+ },
+ {
+  "study": "Atlas-100M (98.6M, multi-domain)",
+  "id": "P27",
+  "text": "India: pure model LOSES to raw IFS on T",
+  "p": 0.6,
+  "outcome": "pending",
+  "note": "",
+  "source": "atlas/m100/RESULTS.md"
+ },
+ {
+  "study": "Atlas-100M-T (traffic adapter)",
+  "id": "T1",
+  "text": "Check T0 holds",
+  "p": 0.99,
+  "outcome": "held",
+  "note": "",
+  "source": "atlas/m100/RESULTS.md"
+ },
+ {
+  "study": "Atlas-100M-T (traffic adapter)",
+  "id": "T2",
+  "text": "Check W holds",
+  "p": 0.99,
+  "outcome": "held",
+  "note": "",
+  "source": "atlas/m100/RESULTS.md"
+ },
+ {
+  "study": "Atlas-100M-T (traffic adapter)",
+  "id": "T3",
+  "text": "Best validation ratio below 0.7210",
+  "p": 0.9,
+  "outcome": "held",
+  "note": "",
+  "source": "atlas/m100/RESULTS.md"
+ },
+ {
+  "study": "Atlas-100M-T (traffic adapter)",
+  "id": "T4",
+  "text": "WIN against Atlas-100M on >= 5 of 6 networks",
+  "p": 0.7,
+  "outcome": "held",
+  "note": "",
+  "source": "atlas/m100/RESULTS.md"
+ },
+ {
+  "study": "Atlas-100M-T (traffic adapter)",
+  "id": "T5",
+  "text": "WIN against all three specialists on >= 4 of 6",
+  "p": 0.1,
+  "outcome": "failed",
+  "note": "",
+  "source": "atlas/m100/RESULTS.md"
+ },
+ {
+  "study": "Atlas-100M-T (traffic adapter)",
+  "id": "T6",
+  "text": "Lower MAE than PWM-Dyn v0.6r on >= 3 of 6",
+  "p": 0.15,
+  "outcome": "failed",
+  "note": "",
+  "source": "atlas/m100/RESULTS.md"
+ },
+ {
+  "study": "Atlas-100M-T (traffic adapter)",
+  "id": "T7",
+  "text": "WIN against every foundation model on >= 3 of 6",
+  "p": 0.3,
+  "outcome": "failed",
+  "note": "",
+  "source": "atlas/m100/RESULTS.md"
+ },
+ {
+  "study": "Atlas-100M-T (traffic adapter)",
+  "id": "T8",
+  "text": "Validation ratio below Atlas-100M-T's",
+  "p": 0.65,
+  "outcome": "failed",
+  "note": "",
+  "source": "atlas/m100/RESULTS.md"
+ },
+ {
+  "study": "Atlas-100M-T (traffic adapter)",
+  "id": "T9",
+  "text": "WIN against every foundation model on >= 4 of 6",
+  "p": 0.35,
+  "outcome": "failed",
+  "note": "",
+  "source": "atlas/m100/RESULTS.md"
+ },
+ {
+  "study": "Atlas-100M-T (traffic adapter)",
+  "id": "T10",
+  "text": "Lower MAE than PWM-Dyn v0.6r on >= 3 of 6",
+  "p": 0.25,
+  "outcome": "failed",
+  "note": "",
+  "source": "atlas/m100/RESULTS.md"
+ },
+ {
+  "study": "Atlas-100M-T (traffic adapter)",
+  "id": "T11",
+  "text": "Validation ratio below Atlas-100M-T1d's",
+  "p": 0.55,
+  "outcome": "failed",
+  "note": "",
+  "source": "atlas/m100/RESULTS.md"
+ },
+ {
+  "study": "Atlas-100M-T (traffic adapter)",
+  "id": "T12",
+  "text": "WIN against every foundation model on >= 4 of 6",
+  "p": 0.4,
+  "outcome": "failed",
+  "note": "",
+  "source": "atlas/m100/RESULTS.md"
+ },
+ {
+  "study": "Atlas-100M-T (traffic adapter)",
+  "id": "T13",
+  "text": "Lower MAE than PWM-Dyn v0.6r on >= 3 of 6",
+  "p": 0.3,
+  "outcome": "failed",
+  "note": "",
+  "source": "atlas/m100/RESULTS.md"
+ },
+ {
+  "study": "Atlas-100M-T (traffic adapter)",
+  "id": "T14",
+  "text": "WIN against all three specialists on >= 3 of 6",
+  "p": 0.15,
+  "outcome": "failed",
+  "note": "",
+  "source": "atlas/m100/RESULTS.md"
+ }
+]

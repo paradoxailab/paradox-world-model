@@ -58,6 +58,12 @@ def main(a):
         cur_links = cur
     base = cur_links
     new = base[:base.index(A)] + LINKS + base[base.index(B) + len(B):] if A in base and B in base else base.rstrip("\n") + "\n\n" + LINKS + "\n"
+    # model count in the org card text: always the live total from MODELS_ALL.md
+    allmd = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "MODELS_ALL.md")).read()
+    m = re.search(r"\*\*(\d+) models\*\* in (\d+) families", allmd)
+    if m:
+        new = re.sub(r"\b\d+ models with version", f"{m.group(1)} models in {m.group(2)} families with version", new)
+        new = re.sub(r"\b\d+ models in \d+ families in \d+ families", f"{m.group(1)} models in {m.group(2)} families", new)
     print(new[-2500:])
     if a.dry_run or new == orig:
         print("no change" if new == orig else "DRY RUN"); return

@@ -339,7 +339,19 @@ def extend(E, d2):
             v = np.log1p(np.maximum(v, 0))
         z_ = torch.from_numpy(((v - el.mu) / el.sd).astype(np.float16))
         n0 = el.Z.shape[1]
-        el.Z = torch.cat([el.Z.cpu() if isinstance(el.Z, torch.Tensor) else el.Z.float().half(), z_], 1)
+        if isinstance(el.Z, T.MemZ):                       # on-disk path: append on disk, never load 2014-2025 into RAM
+            old = el.Z.mm.filename; new = old[:-4] + "_ext.npy"
+            mm = np.lib.format.open_memmap(new, mode="w+", dtype=np.float16, shape=(el.Z.shape[0], n0 + z_.shape[1], el.Z.shape[2]))
+            for i in range(0, el.Z.shape[0], 256):
+                mm[i:i + 256, :n0] = el.Z.mm[i:i + 256]
+            mm[:, n0:] = z_.numpy(); mm.flush(); del mm
+            el.Z = T.MemZ(np.load(new, mmap_mode="r"))
+            try:
+                os.remove(old)                              # the copy is complete; free the disk
+            except OSError:
+                pass
+        else:
+            el.Z = torch.cat([el.Z.cpu() if isinstance(el.Z, torch.Tensor) else el.Z.float().half(), z_], 1)
         st = el.cfg["step"]; a_, b_, c_ = (T.idx_of(el.t0, st, d) for d in T.SPLIT[st])
         el.split["test"] = (b_, min(c_, el.Z.shape[1]))
         log(f"{name}: + {x.shape[1]} steps of 2026 ({int((rows >= 0).sum())}/{len(rows)} sites matched); "

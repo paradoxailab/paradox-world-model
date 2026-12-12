@@ -201,3 +201,21 @@ tested" only for a family won against every opponent above. Never "best in the w
    at the Indian stations and a fixed random sample of 400 other stations, **validation period 1 Sep – 30 Nov 2026
    only**. It reads no test-period data. It grades no prediction and changes no rule; A-1 … A-10 are graded only on
    the test.
+
+## Addendum 6 (12 Dec 2026, 15:00 IST; before any replicate training and before any test-period observation is fetched for scoring)
+
+1. **Seed replicates.** v3 and Control C are retrained with seeds **902** and **903**. Data, warm start (v1),
+   steps, schedule, batch and checkpoint selection (lowest mean validation error) are exactly as §3. Only the seed
+   differs. They train on Kaggle (GPU, about 29 GB RAM). The 2014–2025 weather is therefore held on disk (the
+   on-disk path of `train_earth.py`, which keeps the same float16 values), and the 2026 data are appended on disk.
+   Mixed precision is float16, as for seed 901 on the T4.
+2. **The graded models do not change.** A-1 … A-10 are graded on the seed-901 checkpoints, whose SHA-256 values are
+   in addendum 5.
+3. **How the replicates are reported** (same test, same scorer, run once with the main scoring): for each weather
+   family, v3 − Control C day-1 MAE for each seed pair (901, 902, 903; v3 seed s against Control C seed s). The
+   effect of the bias fix on a family is called **consistent across seeds** only if the seed-901 verdict is WIN or
+   LOSS **and** all three seed pairs give a difference of the same sign. Otherwise it is called **not
+   distinguishable from seed variation**. No prediction is added or changed.
+4. The exploratory India validation check (addendum 5) is repeated for the replicates. Like the original, it grades
+   nothing.
+5. A replicate that has not finished training by 2027-02-28 is reported as not run. Nothing else changes.

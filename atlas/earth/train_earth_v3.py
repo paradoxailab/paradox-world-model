@@ -46,7 +46,7 @@ class GuideV3(V.Guide):
         t00 = np.array([T.idx_of(el.t0, "h", str(d) + "T00") for d in self.days])
         idx = (t00[:, None] + np.array(self.steps)[None]).reshape(-1)              # [D * S]
         ok_t = idx < el.Z.shape[1]
-        Zc = el.Z.cpu() if isinstance(el.Z, torch.Tensor) else torch.as_tensor(el.Z)
+        Zc = el.Z.cpu() if isinstance(el.Z, torch.Tensor) else el.Z            # T.MemZ (on-disk path) indexes to torch
         B = np.zeros((D, S_, N, 3, len(BVARS)), np.float16)
         for j, (_, ia, ie) in enumerate(BVARS):
             O = np.full((N, D * S_), np.nan, np.float32)
@@ -114,8 +114,12 @@ def v3_split(el):
     el.split = {"train": (0, a), "val": (a, b), "test": (b, c)}
 
 
-def configure(variant, split=SPLIT_V3, g_end=G_END_V3):
-    """Point train_earth_v2's training loop at the v3 setting (module globals are read at call time)."""
+def configure(variant, split=SPLIT_V3, g_end=G_END_V3, seed=None):
+    """Point train_earth_v2's training loop at the v3 setting (module globals are read at call time). `seed`: the
+    pre-registered 901, or a replicate seed (PREREG_EARTH_V3 addendum 6)."""
+    global SEED
+    if seed is not None:
+        SEED = seed
     V.SEED = SEED
     V.SPLIT_V2 = split
     V.G_END = g_end
@@ -155,7 +159,7 @@ def stamp(path, variant):
 
 
 def train(a):
-    configure(a.variant)
+    configure(a.variant, seed=a.seed)
     with_extend(a.extend)
     log(f"PREREG_EARTH_V3 variant {a.variant}: weather guidance {V.GUIDED['weather']} channels, "
         f"per-system dropout {P_SYS if a.variant == 'v3' else 0}, seed {SEED}, split {V.SPLIT_V2['h']}")
@@ -236,5 +240,6 @@ if __name__ == "__main__":
     ap.add_argument("--warmup", type=int, default=1000)
     ap.add_argument("--eval-every", type=int, default=2000)
     ap.add_argument("--eval-n", type=int, default=4096)
+    ap.add_argument("--seed", type=int, default=SEED, help="901 (pre-registered); 902, 903 = replicates (addendum 6)")
     a = ap.parse_args()
     selftest(a) if a.selftest else train(a)

@@ -74,6 +74,10 @@ def main(a):
     assert sha(v1) == V1_SHA, "v1 checkpoint is not the pre-registered one"
     assert sha(v2) == V2_SHA, "v2 checkpoint is not the published one"
     shutil.copy(v1, os.path.join(out, "earth10m_best.pt"))
+    import torch                                           # v1's weather scalers: the on-disk path must use exactly these
+    sc = torch.load(v1, map_location="cpu", weights_only=False)["scalers"]["weather"]
+    scp = os.path.join(TMP, "wx_scalers_v1.json"); json.dump({"mu": sc["mu"], "sd": sc["sd"]}, open(scp, "w"))
+    log("weather scalers (v1)", sc["mu"], sc["sd"])
     tags = {"v3": f"earth10mA_s{a.seed}", "control": f"earth10mC_s{a.seed}"}
     for prev in glob.glob("/kaggle/input/**/runs", recursive=True):     # a previous output of this notebook: resume
         for t in tags.values():
@@ -82,7 +86,7 @@ def main(a):
                 if os.path.exists(src) and not os.path.exists(os.path.join(out, t + suf)):
                     shutil.copy(src, out); log("resume file", src)
     env = dict(os.environ, EARTH_DATA=ed, EARTH_GUIDE=eg, EARTH_V2=e2, WX_DATA=data, NWP_DATA=nwp, ATLAS_OUT=out,
-               ATLAS_LOWMEM="1", ATLAS_LOWMEM_PATH=os.path.join(TMP, "wx_Z.npy"))
+               ATLAS_LOWMEM="1", ATLAS_LOWMEM_PATH=os.path.join(TMP, "wx_Z.npy"), ATLAS_WX_SCALERS=scp)
     for variant, tag in tags.items():
         if os.path.exists(os.path.join(out, f"{tag}_hist.json")):
             log(tag, "already trained"); continue
@@ -94,7 +98,8 @@ def main(a):
             p = subprocess.Popen(cmd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
             for line in p.stdout:
                 lf.write(line); lf.flush()
-                if any(k in line for k in ("VAL", "resumed", "done", "Error", "Traceback", "parameters", "Killed")):
+                if any(k in line for k in ("VAL", "resumed", "done", "Error", "Traceback", "parameters", "Killed", "scalers",
+                                           "guidance weather", "present", "+ 8016", "function-preserving", "step 200 ")):
                     print(line, end="", flush=True)
             assert p.wait() == 0, f"{tag} failed (see runs/{tag}.log)"
     for t in tags.values():

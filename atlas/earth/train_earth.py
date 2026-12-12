@@ -120,11 +120,17 @@ def weather_lowmem(st, n, cfg, path="/content/wx_Z.npy"):
         if y <= 2023:
             v = np.load(os.path.join(WX, f"wx_{y}.npz"))["values"][:n, :, :C].astype(np.float16).astype(np.float32)
             idx = np.arange((7 - t % 7) % 7, L, 7); sub = v[:, idx]
+            sub = sub.astype(np.float64)                      # float32 sums over ~1e8 values lose precision
             ok = np.isfinite(sub); s1 += np.where(ok, sub, 0).sum((0, 1)); s2 += np.where(ok, sub * sub, 0).sum((0, 1)); cnt += ok.sum((0, 1))
             del v, sub
         t += L
     mu = (s1 / np.maximum(cnt, 1)); sd = np.sqrt(np.maximum(s2 / np.maximum(cnt, 1) - mu * mu, 0))
     mu = np.nan_to_num(mu)[None, None].astype(np.float32); sd = np.where(sd > 1e-6, sd, 1.0)[None, None].astype(np.float32)
+    log(f"  weather scalers computed on disk: mu {np.round(mu.ravel(), 3).tolist()} sd {np.round(sd.ravel(), 3).tolist()}")
+    if os.environ.get("ATLAS_WX_SCALERS"):                 # the scalers a checkpoint was trained with (v1's): exact
+        sc = json.load(open(os.environ["ATLAS_WX_SCALERS"]))
+        mu = np.array(sc["mu"], np.float32).reshape(1, 1, -1)[..., :C]; sd = np.array(sc["sd"], np.float32).reshape(1, 1, -1)[..., :C]
+        log(f"  weather scalers from {os.environ['ATLAS_WX_SCALERS']}: mu {np.round(mu.ravel(), 3).tolist()} sd {np.round(sd.ravel(), 3).tolist()}")
     mm = np.lib.format.open_memmap(path, mode="w+", dtype=np.float16, shape=(n, T, C))
     t = 0; present = 0
     for y, L in zip(years, lens):

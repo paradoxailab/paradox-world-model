@@ -257,17 +257,29 @@ def update_monitors(state, cities, key):
         except Exception as e:
             STATUS.setdefault("warnings", []).append(f"OpenAQ locations {c['city']}: {str(e)[:120]}")
             out[c["city"]] = mon.get(c["city"], []); continue
-        keep = []
+        if c["city"] == "Delhi":                                   # one raw record kept, to see the live shape
+            jsave(os.path.join(state, "aq", "locations_sample.json"), res[:2])
+        keep, why = [], {}
         for L in res:
-            last = (L.get("datetime_last") or {}).get("utc")
-            if not L.get("is_monitor") or not last or np.datetime64(last[:16], "m") < recent:
+            dl = L.get("datetime_last", L.get("datetimeLast"))
+            last = dl.get("utc") if isinstance(dl, dict) else dl
+            mon_flag = L.get("is_monitor", L.get("isMonitor"))
+            try:
+                fresh = bool(last) and np.datetime64(str(last)[:16], "m") >= recent
+            except ValueError:
+                fresh = False
+            if mon_flag is False or not fresh:
+                why["not monitor" if mon_flag is False else "not reporting in 7 days"] = why.get(
+                    "not monitor" if mon_flag is False else "not reporting in 7 days", 0) + 1
                 continue
             for s in L.get("sensors", []):
-                if s.get("parameter", {}).get("name") == "pm25":
+                pn = s.get("parameter", {}) or {}
+                if pn.get("name") == "pm25" or pn.get("id") == 2:
                     keep.append(dict(sensor=s["id"], location=L["id"], name=L.get("name"),
-                                     provider=(L.get("provider") or {}).get("name"), km=round(L.get("distance", 0) / 1000, 1)))
+                                     provider=(L.get("provider") or {}).get("name"), km=round((L.get("distance") or 0) / 1000, 1)))
                     break
         out[c["city"]] = sorted(keep, key=lambda x: x["km"])[:6]
+        STATUS.setdefault("openaq_dropped", {})[c["city"]] = why
         time.sleep(1.1)
     jsave(p, out)
     return out

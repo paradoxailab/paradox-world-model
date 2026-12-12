@@ -13,7 +13,7 @@ governs. Losses are listed with wins. No "best in the world" claim is made anywh
 | **Atlas-Earth-10M-H** (v2, hybrid) | 9,942,320 | v1 warm-started, plus guidance from IFS/GFS/AIFS, GFS-Wave and GFS land through a zero-initialised rank-32 layer | **2026 test: 160 WIN, 16 TIE, 24 LOSS** of 200 (frozen v1 on the same 2026 data: 138 / 21 / 41); **vs v1: 41 WIN, 3 LOSS** (losses: India T, Td, SLP); 33 of 46 families won against every system tested | [`atlas/earth/results_v2/SUMMARY.md`](atlas/earth/results_v2/SUMMARY.md) · [HF](https://huggingface.co/PARADOXAIlabs/atlas-earth-10m-h) |
 | Weather-only control | 9,989,650 | Same design, weather only (prediction E-10) | 2024 weather validation 0.25077 vs Atlas-Earth 0.25876: joint training costs weather **3.19%** (E-10 failed, limit 3%) | [`atlas/earth/results/train_wxonly10m.log`](atlas/earth/results/train_wxonly10m.log) |
 
-All 73 models in 7 families (all trained; v3 and Control C await their pre-registered test, and their weights are published with it): [`MODELS_ALL.md`](MODELS_ALL.md).
+All 73 models in 7 families (all trained and on Hugging Face; v3 and Control C await their pre-registered test): [`MODELS_ALL.md`](MODELS_ALL.md).
 
 ## 2. Atlas-Earth-10M in detail
 
@@ -52,6 +52,8 @@ Forecasts committed publicly **before** their weather happens, on branch `wx-liv
 Done 7 Dec 2026: Atlas-Earth-10M published on Hugging Face ([PARADOXAIlabs/atlas-earth-10m](https://huggingface.co/PARADOXAIlabs/atlas-earth-10m)), checkpoint SHA-256 verified.
 
 Done 9 Dec 2026: weather-only control on Hugging Face ([atlas-earth-10m-weather-only](https://huggingface.co/PARADOXAIlabs/atlas-earth-10m-weather-only)); the Atlas-Earth data releases mirrored as the dataset [atlas-earth-data](https://huggingface.co/datasets/PARADOXAIlabs/atlas-earth-data) (332 files, SHA-256 checked). All 71 trained models are on Hugging Face (12 as variants inside `atlas-100m` and `atlas-wx`).
+
+Done 12 Dec 2026: Atlas-Earth-10M-A (v3) and Control C trained and published on Hugging Face before their test ([PARADOXAIlabs/atlas-earth-10m-a](https://huggingface.co/PARADOXAIlabs/atlas-earth-10m-a)), both checkpoints' SHA-256 verified there and recorded in PREREG_EARTH_V3 addendum 5; exploratory India validation check in [VAL_INDIA.md](atlas/earth/results_v3/val_india/VAL_INDIA.md). All 73 trained models are now on Hugging Face.
 
 Done 8 Dec 2026: Atlas-Earth-10M-H trained, scored once on 2026 and published on Hugging Face ([PARADOXAIlabs/atlas-earth-10m-h](https://huggingface.co/PARADOXAIlabs/atlas-earth-10m-h)), checkpoint SHA-256 verified.
 

@@ -10,6 +10,11 @@ A, B = "<!-- paradoxailab-links:start -->", "<!-- paradoxailab-links:end -->"
 LINKS = f"""{A}
 ### Atlas-Earth (December 2026)
 
+**New, 12 Dec 2026: [Atlas-Earth-10M-A (v3)](https://huggingface.co/PARADOXAIlabs/atlas-earth-10m-a)**, trained and
+published *before* its test (weights frozen, SHA-256 public). It corrects each forecast by its own recent bias at each
+station. On Sep–Nov 2026 validation at 112 Indian stations its day-1 temperature error is 0.869 °C (v2 1.166, a
+control trained the old way 0.888). The pre-registered test (Dec 2026 – Feb 2027) is scored once in March.
+
 [**Atlas-Earth-10M-H**](https://huggingface.co/PARADOXAIlabs/atlas-earth-10m-h): one 9.94M model of the Earth elements
 (weather, air quality, ocean, sea level, sunlight and soil, rivers) reading issued NWP forecasts. 2026 test:
 **160 WIN, 16 TIE, 24 LOSS**. Its predecessor [Atlas-Earth-10M](https://huggingface.co/PARADOXAIlabs/atlas-earth-10m)
@@ -61,7 +66,7 @@ def main(a):
     api.create_repo(SPACE, repo_type="space", space_sdk="static", exist_ok=True)
     p = os.path.join(tempfile.mkdtemp(), "README.md"); open(p, "w").write(new)
     api.upload_file(path_or_fileobj=p, path_in_repo="README.md", repo_id=SPACE, repo_type="space",
-                    commit_message="Org card: Anupam Singh LinkedIn, Substack and YouTube in Links; Atlas-Earth section")
+                    commit_message=os.environ.get("HF_MSG", "Org card: links and Atlas-Earth section"))
     print(f"UPDATED https://huggingface.co/{ORG}")
 
 

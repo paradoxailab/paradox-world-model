@@ -187,9 +187,11 @@
      "version": "v3 (bias-adaptive)",
      "parameters": 9944048,
      "data": "v2 architecture; weather guidance corrected by its trailing 30-day bias, per-system dropout; trained to 2026-08-31",
-     "result": "pre-registered (atlas/PREREG_EARTH_V3.md); test 2026-12-01 → 2027-02-28, scored once after March 2027",
-     "status": "trained 12 Dec 2026; awaiting its test (pre-registered)",
-     "source": "atlas/PREREG_EARTH_V3.md"
+     "result": "validation (Sep-Nov 2026) mean 0.20080 vs Control C 0.20088; India day-1 T 0.869 C (v2 1.166, Control C 0.888; exploratory); test 2026-12-01 → 2027-02-28, scored once in March 2027",
+     "status": "trained 12 Dec 2026; awaiting its test (pre-registered); on Hugging Face (frozen before the test)",
+     "hf": "PARADOXAIlabs/atlas-earth-10m-a",
+     "file": "earth10mA_best.pt",
+     "source": "atlas/earth/results_v3/TRAINING.md"
     },
     {
      "name": "Atlas-Earth Control C",
@@ -197,8 +199,10 @@
      "parameters": 9942320,
      "data": "the v2 recipe on v3's training window (separates the fix from the extra data)",
      "result": "pre-registered with v3; same test",
-     "status": "trained 12 Dec 2026; awaiting its test (pre-registered)",
-     "source": "atlas/PREREG_EARTH_V3.md"
+     "status": "trained 12 Dec 2026; awaiting its test (pre-registered); on Hugging Face (frozen before the test)",
+     "hf": "PARADOXAIlabs/atlas-earth-10m-a",
+     "file": "control/earth10mC_best.pt",
+     "source": "atlas/earth/results_v3/TRAINING.md"
     }
    ]
   }

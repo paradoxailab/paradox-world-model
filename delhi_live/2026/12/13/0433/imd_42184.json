@@ -1,0 +1,62 @@
+{
+ "station": "42184",
+ "name": "New Delhi-Ridge",
+ "url": "https://city.imd.gov.in/citywx/citywxnew.php?id=42184",
+ "sha256": "a305789a1f62167c93f023d022735690b8d22c2a36e0116c38cf9325a8223db8",
+ "dated": "Dec 13, 2026",
+ "forecast": [
+  {
+   "date": "13-Dec",
+   "tmin": 11.0,
+   "tmax": 22.0,
+   "weather": "Partly cloudy sky Becoming Mainly Clear Sky"
+  },
+  {
+   "date": "14-Dec",
+   "tmin": 8.0,
+   "tmax": 22.0,
+   "weather": "Moderate Fog"
+  },
+  {
+   "date": "15-Dec",
+   "tmin": 7.0,
+   "tmax": 22.0,
+   "weather": "Moderate Fog"
+  },
+  {
+   "date": "16-Dec",
+   "tmin": 8.0,
+   "tmax": 23.0,
+   "weather": "Moderate Fog"
+  },
+  {
+   "date": "17-Dec",
+   "tmin": 8.0,
+   "tmax": 23.0,
+   "weather": "Moderate Fog"
+  },
+  {
+   "date": "18-Dec",
+   "tmin": 7.0,
+   "tmax": 23.0,
+   "weather": "Moderate Fog"
+  },
+  {
+   "date": "19-Dec",
+   "tmin": 8.0,
+   "tmax": 23.0,
+   "weather": "Moderate Fog"
+  }
+ ],
+ "observed": {
+  "max_temp": "NA",
+  "max_recorded_on": "13/12/26",
+  "min_temp": "10.7",
+  "min_recorded_on": "13/12/26",
+  "rain_24h": "NIL",
+  "rh_0830": "91",
+  "rh_1730": "NA"
+ },
+ "parsed_ok": true,
+ "text": "Weather Report\nLocal Weather Report and Forecast For:\nNew Delhi-Ridge\nDated :Dec 13, 2026\nPast 24 Hours Weather Data |\nMaximum Temp( o C) (Recorded. on 13/12/26)\n|\nNA\n|\nDeparture from Normal( o C)\n|\nNA\n|\nMinimum Temp ( o C) (Recorded. on 13/12/26)\n|\n10.7\n|\nDeparture from Normal( o C)\n|\n0.2\n|\n24 Hours Rainfall (mm) (Recorded from 0830 hrs IST\nof yesterday to 0830 hrs IST of today)\n|\nNIL\n|\nR.H. at 0830 hrs (%)\n|\n91\n|\nR.H. at 1730 hrs (%) (Recorded. on 13/12/26)\n|\nNA\n|\nTodays Sunset (IST)\n|\n17:25\n|\nTommorows Sunrise (IST)\n|\n07:05\n|\nMoonset (IST)\n|\n21:07\n|\nMoonrise (IST)\n|\n10:16\n|\n|\n7 Day's Forecast |\nDate |\nMin Temp |\nMax Temp |\nWeather |\n13-Dec |\n11.0 |\n22.0 |\n|\nPartly cloudy sky Becoming Mainly Clear Sky |\n14-Dec |\n8.0 |\n22.0 |\n|\nModerate Fog |\n15-Dec |\n7.0 |\n22.0 |\n|\nModerate Fog |\n16-Dec |\n8.0 |\n23.0 |\n|\nModerate Fog |\n17-Dec |\n8.0 |\n23.0 |\n|\nModerate Fog |\n18-Dec |\n7.0 |\n23.0 |\n|\nModerate Fog |\n19-Dec |\n8.0 |\n23.0 |\n|\nModerate Fog |\n|\nClimatological & Extreme Weather Information"
+}

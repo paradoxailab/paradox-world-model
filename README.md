@@ -11,12 +11,13 @@
 [![YouTube](https://img.shields.io/badge/YouTube-%40paradoxailab-ff0000?logo=youtube&logoColor=white)](https://www.youtube.com/@paradoxailab)
 [![Discord](https://img.shields.io/badge/Discord-ParadoxAI%20Lab-5865F2?logo=discord&logoColor=white)](https://discord.gg/t5wuqGX2me)
 [![Medium](https://img.shields.io/badge/Medium-ParadoxAI%20Lab-000000?logo=medium&logoColor=white)](https://paradoxailab.medium.com)
+[![Reddit](https://img.shields.io/badge/Reddit-u%2Fparadoxailab-ff4500?logo=reddit&logoColor=white)](https://www.reddit.com/user/paradoxailab/)
 [![Slack](https://img.shields.io/badge/Slack-ParadoxAI%20Lab-4A154B?logo=slack&logoColor=white)](https://join.slack.com/t/paradoxai-lab/shared_invite/zt-4kth91hbk-PdMxwFvLgVUwtmYfKHtGzg)
 [![Pre-registered](https://img.shields.io/badge/evaluation-pre--registered-7048e8)](atlas/m100/PREREG.md)
 
 **ParadoxAI Lab** · [paradoxailab.com](https://paradoxailab.com) · info@paradoxailab.com · Authors: [Aditya Kumar](https://www.linkedin.com/in/aditya-kumar16/), [Anupam Singh](https://www.linkedin.com/in/anupam16singh/)
 
-**Follow ParadoxAI Lab:** [Website](https://paradoxailab.com) · [AtlasWeb](https://atlaswebapp.paradoxailab.com) · [Substack](https://paradoxailab.substack.com) · [YouTube](https://www.youtube.com/@paradoxailab) · [Instagram](https://www.instagram.com/paradoxailab/) · [X](https://x.com/paradoxailab) · [LinkedIn](https://www.linkedin.com/company/paradoxai-lab/) · [Hugging Face](https://huggingface.co/PARADOXAIlabs) · [GitHub](https://github.com/paradoxailab) · [info@paradoxailab.com](mailto:info@paradoxailab.com) · [Discord: ParadoxAI Lab](https://discord.gg/t5wuqGX2me) · [Medium: ParadoxAI Lab](https://paradoxailab.medium.com)
+**Follow ParadoxAI Lab:** [Website](https://paradoxailab.com) · [AtlasWeb](https://atlaswebapp.paradoxailab.com) · [Substack](https://paradoxailab.substack.com) · [YouTube](https://www.youtube.com/@paradoxailab) · [Instagram](https://www.instagram.com/paradoxailab/) · [X](https://x.com/paradoxailab) · [LinkedIn](https://www.linkedin.com/company/paradoxai-lab/) · [Hugging Face](https://huggingface.co/PARADOXAIlabs) · [GitHub](https://github.com/paradoxailab) · [info@paradoxailab.com](mailto:info@paradoxailab.com) · [Discord: ParadoxAI Lab](https://discord.gg/t5wuqGX2me) · [Medium: ParadoxAI Lab](https://paradoxailab.medium.com) · [Reddit: u/paradoxailab](https://www.reddit.com/user/paradoxailab/)
 
 Compact physical world models for station weather, air quality, traffic and rainfall, trained from scratch on public
 data and scored against the strongest public forecasting models on identical windows with paired significance tests.
@@ -340,6 +341,7 @@ Earlier Atlas results (India air quality with real ECMWF forecasts, threshold fu
 | Substack | [paradoxailab.substack.com](https://paradoxailab.substack.com) |
 | Medium | [ParadoxAI Lab](https://paradoxailab.medium.com) |
 | Discord | [ParadoxAI Lab community](https://discord.gg/t5wuqGX2me) |
+| Reddit | [u/paradoxailab](https://www.reddit.com/user/paradoxailab/) |
 | Slack | [ParadoxAI Lab workspace](https://join.slack.com/t/paradoxai-lab/shared_invite/zt-4kth91hbk-PdMxwFvLgVUwtmYfKHtGzg) |
 | Instagram | [@paradoxailab](https://www.instagram.com/paradoxailab/) |
 | Email | info@paradoxailab.com |

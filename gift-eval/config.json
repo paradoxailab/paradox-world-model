@@ -1,0 +1,10 @@
+{
+    "model": "Atlas-TS",
+    "model_type": "deep-learning",
+    "model_dtype": "float32",
+    "model_link": "https://huggingface.co/PARADOXAIlabs/atlas-ts-gifteval",
+    "code_link": "https://github.com/SalesforceAIResearch/gift-eval/blob/main/notebooks/atlas_ts.ipynb",
+    "org": "ParadoxAI Lab",
+    "testdata_leakage": "No",
+    "replication_code_available": "Yes"
+}

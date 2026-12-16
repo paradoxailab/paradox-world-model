@@ -1,0 +1,62 @@
+{
+ "station": "42184",
+ "name": "New Delhi-Ridge",
+ "url": "https://city.imd.gov.in/citywx/citywxnew.php?id=42184",
+ "sha256": "04b222fc3c5e58b9d65e394c11f087f06ca7194408d1f90637fd78fd79ec8d70",
+ "dated": "Dec 16, 2026",
+ "forecast": [
+  {
+   "date": "16-Dec",
+   "tmin": 8.0,
+   "tmax": 20.0,
+   "weather": "Partly cloudy sky"
+  },
+  {
+   "date": "17-Dec",
+   "tmin": 8.0,
+   "tmax": 20.0,
+   "weather": "Moderate Fog"
+  },
+  {
+   "date": "18-Dec",
+   "tmin": 8.0,
+   "tmax": 19.0,
+   "weather": "Moderate Fog"
+  },
+  {
+   "date": "19-Dec",
+   "tmin": 9.0,
+   "tmax": 20.0,
+   "weather": "Moderate Fog"
+  },
+  {
+   "date": "20-Dec",
+   "tmin": 11.0,
+   "tmax": 20.0,
+   "weather": "Shallow Fog"
+  },
+  {
+   "date": "21-Dec",
+   "tmin": 11.0,
+   "tmax": 21.0,
+   "weather": "Shallow Fog"
+  },
+  {
+   "date": "22-Dec",
+   "tmin": 12.0,
+   "tmax": 21.0,
+   "weather": "Shallow Fog"
+  }
+ ],
+ "observed": {
+  "max_temp": "NA",
+  "max_recorded_on": "16/12/26",
+  "min_temp": "7.8",
+  "min_recorded_on": "16/12/26",
+  "rain_24h": "NIL",
+  "rh_0830": "82",
+  "rh_1730": "NA"
+ },
+ "parsed_ok": true,
+ "text": "Weather Report\nLocal Weather Report and Forecast For:\nNew Delhi-Ridge\nDated :Dec 16, 2026\nPast 24 Hours Weather Data |\nMaximum Temp( o C) (Recorded. on 16/12/26)\n|\nNA\n|\nDeparture from Normal( o C)\n|\nNA\n|\nMinimum Temp ( o C) (Recorded. on 16/12/26)\n|\n7.8\n|\nDeparture from Normal( o C)\n|\n-2.7\n|\n24 Hours Rainfall (mm) (Recorded from 0830 hrs IST\nof yesterday to 0830 hrs IST of today)\n|\nNIL\n|\nR.H. at 0830 hrs (%)\n|\n82\n|\nR.H. at 1730 hrs (%) (Recorded. on 16/12/26)\n|\nNA\n|\nTodays Sunset (IST)\n|\n17:26\n|\nTommorows Sunrise (IST)\n|\n07:06\n|\nMoonset (IST)\n|\n23:51\n|\nMoonrise (IST)\n|\n11:47\n|\n|\n7 Day's Forecast |\nDate |\nMin Temp |\nMax Temp |\nWeather |\n16-Dec |\n8.0 |\n20.0 |\n|\nPartly cloudy sky |\n17-Dec |\n8.0 |\n20.0 |\n|\nModerate Fog |\n18-Dec |\n8.0 |\n19.0 |\n|\nModerate Fog |\n19-Dec |\n9.0 |\n20.0 |\n|\nModerate Fog |\n20-Dec |\n11.0 |\n20.0 |\n|\nShallow Fog |\n21-Dec |\n11.0 |\n21.0 |\n|\nShallow Fog |\n22-Dec |\n12.0 |\n21.0 |\n|\nShallow Fog |\n|\nClimatological & Extreme Weather Information"
+}

@@ -1,0 +1,62 @@
+{
+ "station": "42182",
+ "name": "New Delhi-Safdarjung",
+ "url": "https://city.imd.gov.in/citywx/citywxnew.php?id=42182",
+ "sha256": "764c958c2cb5de7561d8988c9c83c562554d008de037385fe86928ec944351f2",
+ "dated": "Dec 16, 2026",
+ "forecast": [
+  {
+   "date": "16-Dec",
+   "tmin": 5.0,
+   "tmax": 21.0,
+   "weather": "Partly cloudy sky"
+  },
+  {
+   "date": "17-Dec",
+   "tmin": 6.0,
+   "tmax": 21.0,
+   "weather": "Moderate Fog"
+  },
+  {
+   "date": "18-Dec",
+   "tmin": 6.0,
+   "tmax": 20.0,
+   "weather": "Moderate Fog"
+  },
+  {
+   "date": "19-Dec",
+   "tmin": 7.0,
+   "tmax": 21.0,
+   "weather": "Moderate Fog"
+  },
+  {
+   "date": "20-Dec",
+   "tmin": 9.0,
+   "tmax": 21.0,
+   "weather": "Shallow Fog"
+  },
+  {
+   "date": "21-Dec",
+   "tmin": 9.0,
+   "tmax": 22.0,
+   "weather": "Shallow Fog"
+  },
+  {
+   "date": "22-Dec",
+   "tmin": 10.0,
+   "tmax": 22.0,
+   "weather": "Shallow Fog"
+  }
+ ],
+ "observed": {
+  "max_temp": "NA",
+  "max_recorded_on": "16/12/26",
+  "min_temp": "5.2",
+  "min_recorded_on": "16/12/26",
+  "rain_24h": "NIL",
+  "rh_0830": "97",
+  "rh_1730": "NA"
+ },
+ "parsed_ok": true,
+ "text": "Weather Report\nLocal Weather Report and Forecast For:\nNew Delhi-Safdarjung\nDated :Dec 16, 2026\nPast 24 Hours Weather Data |\nMaximum Temp( o C) (Recorded. on 16/12/26)\n|\nNA\n|\nDeparture from Normal( o C)\n|\nNA\n|\nMinimum Temp ( o C) (Recorded. on 16/12/26)\n|\n5.2\n|\nDeparture from Normal( o C)\n|\n-3.4\n|\n24 Hours Rainfall (mm) (Recorded from 0830 hrs IST\nof yesterday to 0830 hrs IST of today)\n|\nNIL\n|\nR.H. at 0830 hrs (%)\n|\n97\n|\nR.H. at 1730 hrs (%) (Recorded. on 16/12/26)\n|\nNA\n|\nTodays Sunset (IST)\n|\n17:27\n|\nTommorows Sunrise (IST)\n|\n07:07\n|\nMoonset (IST)\n|\n23:52\n|\nMoonrise (IST)\n|\n11:47\n|\n|\n7 Day's Forecast |\nDate |\nMin Temp |\nMax Temp |\nWeather |\n16-Dec |\n5.0 |\n21.0 |\n|\nPartly cloudy sky |\n17-Dec |\n6.0 |\n21.0 |\n|\nModerate Fog |\n18-Dec |\n6.0 |\n20.0 |\n|\nModerate Fog |\n19-Dec |\n7.0 |\n21.0 |\n|\nModerate Fog |\n20-Dec |\n9.0 |\n21.0 |\n|\nShallow Fog |\n21-Dec |\n9.0 |\n22.0 |\n|\nShallow Fog |\n22-Dec |\n10.0 |\n22.0 |\n|\nShallow Fog |\n|\nClimatological & Extreme Weather Information"
+}

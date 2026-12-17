@@ -66,4 +66,29 @@ from the registered test's. Where they differ, the registered test is the result
 
 ## Addenda
 
-(none yet)
+### Addendum 1 — 17 Dec 2026: Atlas PM2.5 joins the air-quality board
+
+Written before the first Atlas PM2.5 forecast is issued. §3's last bullet allows this; nothing already published changes.
+
+- **Model.** Atlas-Earth-10M (v1), `earth10m_best.pt` from Hugging Face `PARADOXAIlabs/atlas-earth-10m`, SHA-256
+  `4eab8ad2ea8d444fbe5ceb8ac34e03021c0de4ee6c4edb18d32145fb9161839b`, frozen since its registered 2025 test
+  (`PREREG_EARTH.md`). Only its air element is used. Its inputs are the last 72 hours of hourly PM2.5, NO2 and O3 at a
+  monitor and at its 7 nearest monitors of the training set; no weather, CAMS or other forecast goes in. The runner stops
+  if the checkpoint's SHA-256 differs.
+- **Runner.** `atlas/live_india/air_atlas.py`, workflow `.github/workflows/india-air.yml`, once a day at about 17:45 UTC
+  (23:15 IST), and on any manual run. The issue time of a forecast is the commit time of its file on the branch
+  `india-live` (`aq/atlas/`).
+- **Monitors.** The model's 481 Indian training monitors (`atlas/live_india/air_sites_v1.json`, from the release
+  `earth-data-v1`). A forecast is made at each of them within 20 km of a city centre (194 monitors, 34 cities at the time
+  of writing). Inputs come live from the OpenAQ API by the same location ids: hourly averages labelled by the start of
+  the hour, NO2 and O3 converted to µg/m³ with the training conversions, values outside −1…5,000 dropped, as in
+  training. The last input hour is the last complete UTC hour before the run; missing hours stay missing (masked).
+- **City forecast.** The mean, hour by hour, of the median forecasts of those monitors. The 9 cities with no training
+  monitor within 20 km get no Atlas forecast.
+- **Scoring.** §3's rules. The day-1 forecast for IST day D is the last Atlas issue before 00:00 IST on D (within 24 h),
+  averaged over D's hours, against the observed city daily mean. It is compared with CAMS and persistence on the same
+  city-days only. Scored from the first issued forecast, with no backfill.
+- **Predictions** (graded on the 30-day window at 11 Mar 2027): L-6, Atlas next-day PM2.5 MAE lower than CAMS (raw),
+  P = 0.70; L-7, Atlas lower than persistence, P = 0.45.
+- **Why v1 and not v3.** v3's registered test covers December 2026 to February 2027 and is scored once, in March;
+  scoring v3 here would be interim scoring. v1's test is finished.

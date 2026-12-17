@@ -462,7 +462,35 @@ def ist_day(hk):
     return str((np.datetime64(hk, "m") + IST).astype("datetime64[D]"))
 
 
+def atlas_issues(state):
+    """[(commit time UTC, file)] of Atlas PM2.5 forecasts, from aq/atlas/issued.json (commit times of their files on
+    india-live); a file with no recorded commit time is not counted as issued (PREREG_INDIA_LIVE addendum 1)."""
+    adir = os.path.join(state, "aq", "atlas")
+    idx = jload(os.path.join(adir, "issued.json"), {})
+    out = []
+    for f, t in idx.items():
+        if os.path.exists(os.path.join(adir, f)):
+            out.append((np.datetime64(t[:16], "m"), f))
+    return sorted(out)
+
+
+def atlas_day(state, A, city, D):
+    """Mean of the last Atlas issue before 00:00 IST on D (within 24 h) over D's hours, or NaN."""
+    midnight = np.datetime64(D + "T00:00", "m") - IST
+    cand = [(t, f) for t, f in A if midnight - np.timedelta64(24, "h") <= t < midnight]
+    if not cand:
+        return np.nan
+    cd = jload(os.path.join(state, "aq", "atlas", cand[-1][1]), {}).get("cities", {}).get(city)
+    if not cd:
+        return np.nan
+    t0 = np.datetime64(cd.get("t0") or jload(os.path.join(state, "aq", "atlas", cand[-1][1]), {})["t0"], "h")
+    x = arr(cd["pm25"])
+    v = [x[k] for k in range(len(x)) if ist_day(hkey(t0 + np.timedelta64(k, "h"))) == D and np.isfinite(x[k])]
+    return float(np.mean(v)) if len(v) >= 18 else np.nan
+
+
 def aq_scores(state, cities, aq):
+    A = atlas_issues(state)
     cdir = os.path.join(state, "aq", "cams")
     fetches = sorted(f for f in os.listdir(cdir)) if os.path.isdir(cdir) else []
     F = [(np.datetime64(f[:4] + "-" + f[4:6] + "-" + f[6:8] + "T" + f[9:11], "h"), f) for f in fetches]
@@ -488,7 +516,7 @@ def aq_scores(state, cities, aq):
                 continue
             past = sorted((h, v) for h, v in hourly.items() if np.datetime64(h, "h") < t)[-24:]
             pers = float(np.mean([v for _, v in past])) if len(past) >= 12 else np.nan
-            rows.append((D, c["city"], ov, float(np.mean(fc)), pers))
+            rows.append((D, c["city"], ov, float(np.mean(fc)), pers, atlas_day(state, A, c["city"], D)))
     return rows
 
 
@@ -508,6 +536,23 @@ def aq_summary(rows, since_day):
         out["lo"], out["hi"] = (None if lo is None else round(lo, 1)), (None if hi is None else round(hi, 1))
         out["verdict"] = ("too few days" if lo is None else "CAMS lower" if hi < 0 else "persistence lower" if lo > 0
                           else "too close to call")
+    at = np.array([r[5] if len(r) > 5 else np.nan for r in R])
+    ka = np.isfinite(at)
+    out["atlas_n"] = int(ka.sum())
+    if ka.any():                                                     # Atlas on its own city-days, paired (addendum 1)
+        out["atlas_days"] = int(len(np.unique(d[ka])))
+        out["atlas_mae"] = round(float(np.abs(at[ka] - o[ka]).mean()), 1)
+        for name, other in (("cams", c), ("persistence", p)):
+            kk = ka & np.isfinite(other)
+            if not kk.any():
+                continue
+            ea, eo = np.abs(at[kk] - o[kk]), np.abs(other[kk] - o[kk])
+            lo2, hi2 = boot(d[kk], ea, eo)
+            out[f"atlas_vs_{name}"] = dict(n=int(kk.sum()), atlas=round(float(ea.mean()), 1), other=round(float(eo.mean()), 1),
+                                           diff=round(float(ea.mean() - eo.mean()), 1),
+                                           lo=None if lo2 is None else round(lo2, 1), hi=None if hi2 is None else round(hi2, 1),
+                                           verdict="too few days" if lo2 is None else "Atlas lower" if hi2 < 0 else
+                                           f"{'CAMS' if name == 'cams' else 'persistence'} lower" if lo2 > 0 else "too close to call")
     return out
 
 
@@ -543,9 +588,14 @@ def build_site(state, cities, obs, aq, rows, nfc, aqrows, cams_latest):
     fdir = os.path.join(state, "forecasts")
     if os.path.isdir(fdir) and os.listdir(fdir):
         W["first_issue"] = jload(os.path.join(fdir, sorted(os.listdir(fdir))[0]), {}).get("issue")
+    AI = atlas_issues(state)
+    atlas_latest = jload(os.path.join(state, "aq", "atlas", AI[-1][1]), None) if AI else None
     A = dict(cities=[], board_30d=aq_summary(aqrows, last30), board_all=aq_summary(aqrows, "0000"),
-             atlas="not running yet: Atlas PM2.5 joins this board only from a frozen model with its own daily runner "
-                   "(PREREG_INDIA_LIVE.md §3)")
+             atlas=(dict(model="Atlas-Earth-10M (v1)", sha256=atlas_latest.get("model_sha256"), issued=atlas_latest.get("issued_utc"),
+                         committed=str(AI[-1][0]) + "Z", first_committed=str(AI[0][0]) + "Z", forecasts=len(AI),
+                         monitors=atlas_latest.get("monitors"), inputs_present=atlas_latest.get("inputs_present"))
+                    if atlas_latest else "not running yet: Atlas PM2.5 joins this board from its first forecast "
+                                         "(PREREG_INDIA_LIVE.md addendum 1)"))
     mon = jload(os.path.join(state, "aq", "monitors.json"), {})
     for c in cities:
         hourly = city_hourly(aq.get(c["city"], {}))
@@ -555,8 +605,13 @@ def build_site(state, cities, obs, aq, rows, nfc, aqrows, cams_latest):
         if cams_latest and c["city"] in cams_latest["cities"]:
             cc = cams_latest["cities"][c["city"]]
             e["cams"] = dict(fetched=cams_latest["fetched"], t0=cc["t0"], pm25=cc["pm25"])
+        if atlas_latest and c["city"] in atlas_latest["cities"]:
+            ac = atlas_latest["cities"][c["city"]]
+            e["atlas"] = dict(issued=atlas_latest.get("issued_utc"), t0=ac.get("t0") or atlas_latest.get("t0"), pm25=ac["pm25"],
+                              p10=ac.get("p10"), p90=ac.get("p90"), monitors=len(ac.get("sites", [])))
         days = [r for r in aqrows if r[1] == c["city"]][-14:]
-        e["daily"] = [dict(day=r[0], obs=round(r[2], 1), cams=round(r[3], 1), persistence=None if not np.isfinite(r[4]) else round(r[4], 1)) for r in days]
+        e["daily"] = [dict(day=r[0], obs=round(r[2], 1), cams=round(r[3], 1), persistence=None if not np.isfinite(r[4]) else round(r[4], 1),
+                           atlas=None if len(r) < 6 or not np.isfinite(r[5]) else round(r[5], 1)) for r in days]
         A["cities"].append(e)
     feed = dict(generated_utc=str(now) + "Z", prereg=f"https://github.com/{REPO}/blob/main/atlas/PREREG_INDIA_LIVE.md",
                 data=f"https://github.com/{REPO}/tree/india-live", status=STATUS, weather=W, air=A,

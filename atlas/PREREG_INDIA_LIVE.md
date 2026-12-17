@@ -90,5 +90,8 @@ Written before the first Atlas PM2.5 forecast is issued. §3's last bullet allow
   city-days only. Scored from the first issued forecast, with no backfill.
 - **Predictions** (graded on the 30-day window at 11 Mar 2027): L-6, Atlas next-day PM2.5 MAE lower than CAMS (raw),
   P = 0.70; L-7, Atlas lower than persistence, P = 0.45.
+- **Schedule note (same day, before the first forecast).** The daily run is set to 15:41 UTC (21:11 IST), not 17:45 UTC,
+  so that a GitHub start delay of up to about 2.5 hours still commits before 00:00 IST. A push of the runner's code also
+  issues a forecast. Neither changes which forecast is scored: the last one committed before 00:00 IST on D.
 - **Why v1 and not v3.** v3's registered test covers December 2026 to February 2027 and is scored once, in March;
   scoring v3 here would be interim scoring. v1's test is finished.

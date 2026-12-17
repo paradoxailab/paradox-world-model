@@ -156,13 +156,21 @@ def evaluate(model, kind, bt, N, year, stride=1, stations=None, bs=2048):
     sae = torch.zeros(5, device=DEV, dtype=torch.float64); sse = torch.zeros_like(sae); cnt = torch.zeros_like(sae)
     if model is not None:
         model.eval()
+    net = model                                           # scoring only: spread each batch over every GPU (Kaggle has 2 x T4)
+    if model is not None and kind == "atlas" and DEV == "cuda" and torch.cuda.device_count() > 1:
+        net = nn.DataParallel(model); bs = bs * torch.cuda.device_count()
     with torch.no_grad():
         for s in S.tolist():
             for i in range(0, len(t0s), bs):
                 t0 = t0s[i:i + bs]; ss = torch.full_like(t0, s)
                 b = bt(ss, t0)
                 with torch.autocast(DEV, dtype=torch.float16, enabled=(DEV == "cuda" and kind == "atlas")):
-                    p = predict_center(model, kind, b).float()
+                    try:
+                        p = predict_center(net, kind, b).float()
+                    except Exception as ex:                   # multi-GPU scoring failed: fall back to one GPU
+                        if net is model: raise
+                        log(f"  DataParallel scoring failed ({ex}); using one GPU"); net = model
+                        p = predict_center(net, kind, b).float()
                 err = (p - b["y"][:, 0]) * sd                                   # own units
                 m = b["my"][:, 0]
                 sae += (err.abs() * m).sum((0, 1)).double(); sse += (err ** 2 * m).sum((0, 1)).double(); cnt += m.sum((0, 1)).double()

@@ -50,20 +50,21 @@ def load(data, quick=False):
     st = ds[2023].station.values
     if quick:
         st = st[::300]
-    meta = ds[2023].sel(station=st)
-    lat, lon, elev = (meta[c].values.astype(np.float32) for c in ("lat", "lon", "elev"))
+    p23 = {s: i for i, s in enumerate(ds[2023].station.values)}; i23 = np.array([p23[s] for s in st])
+    lat, lon, elev = (ds[2023][c].values[i23].astype(np.float32) for c in ("lat", "lon", "elev"))
     N, T = len(st), 3 * 8760
     raw = np.full((N, T, len(VARS)), np.nan, np.float32)
     for k, y in enumerate((2021, 2022, 2023)):
         d = ds[y]
-        have = np.isin(st, d.station.values)
-        sub = d.sel(station=st[have])
-        for j, v in enumerate(VARS):
-            raw[have, k * 8760:(k + 1) * 8760, j] = sub[v].values.astype(np.float32)
+        pos = {s: i for i, s in enumerate(d.station.values)}
+        have = np.array([s in pos for s in st]); src = np.array([pos[s] for s in st[have]], dtype=np.int64)
+        for j, v in enumerate(VARS):                       # whole variable in one read, then numpy indexing
+            raw[have, k * 8760:(k + 1) * 8760, j] = d[v].values[src].astype(np.float32)   # (netCDF fancy indexing is very slow)
         log(f"  {y}: {have.sum()} of {N} stations present")
     a, e = SPLIT["train"]
     mean = np.nanmean(raw[:, a:e], (0, 1)); std = np.nanstd(raw[:, a:e], (0, 1))
-    Z = torch.from_numpy(((raw - mean) / std).astype(np.float16)).to(DEV)
+    raw -= mean; raw /= std                                  # in place: the full array is about 8 GB in float32
+    Z = torch.from_numpy(raw.astype(np.float16)).to(DEV)
     del raw
     return Z, st, lat, lon, elev, mean.astype(np.float32), std.astype(np.float32)
 

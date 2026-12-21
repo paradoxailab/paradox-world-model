@@ -116,8 +116,9 @@ def predict(model, D, split, bs):
     preds, labels = [], []
     model.eval()
     with torch.no_grad():
-        for i in range(0, n, bs):
-            b = D.batch(ix[i:i + bs])
+        sub = bs if D.N < 1000 else 8                        # same samples and order; smaller pieces fit GPU memory
+        for i in range(0, n, sub):
+            b = D.batch(ix[i:i + sub])
             with torch.autocast(DEV, dtype=torch.float16, enabled=(DEV == "cuda")):
                 q, _ = forward(model, D, b)
             preds.append(q[..., 1].float().permute(0, 2, 1).cpu()); labels.append(b["y"].permute(0, 2, 1).cpu())

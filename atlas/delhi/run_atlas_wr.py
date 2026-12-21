@@ -62,7 +62,8 @@ def load(data, quick=False):
             raw[have, k * 8760:(k + 1) * 8760, j] = d[v].values[src].astype(np.float32)   # (netCDF fancy indexing is very slow)
         log(f"  {y}: {have.sum()} of {N} stations present")
     a, e = SPLIT["train"]
-    mean = np.nanmean(raw[:, a:e], (0, 1)); std = np.nanstd(raw[:, a:e], (0, 1))
+    mean = np.array([np.nanmean(raw[:, a:e, j], dtype=np.float64) for j in range(len(VARS))])     # float64 sums:
+    std = np.array([np.nanstd(raw[:, a:e, j], dtype=np.float64) for j in range(len(VARS))])       # float32 drifts at 1e8 values
     raw -= mean; raw /= std                                  # in place: the full array is about 8 GB in float32
     Z = torch.from_numpy(raw.astype(np.float16)).to(DEV)
     del raw

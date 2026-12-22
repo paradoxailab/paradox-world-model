@@ -9,10 +9,7 @@ description = "Atlas-TS: the Atlas world-model core for time-series forecasting 
 license = {text = "Apache-2.0"}
 authors = [{name = "Aditya Kumar"}, {name = "Anupam Singh"}]
 requires-python = ">=3.10"
-dependencies = ["numpy", "pandas", "torch"]
-
-[project.optional-dependencies]
-fev = ["statsforecast==2.0.1"]
+dependencies = ["numpy", "pandas", "torch", "statsforecast==2.0.1"]
 
 [project.urls]
 Homepage = "https://github.com/paradoxailab/paradox-world-model"

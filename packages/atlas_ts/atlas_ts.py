@@ -266,13 +266,7 @@ class AtlasEnsemble:
         mt = torch.from_numpy(M.astype(np.float32)).to(self.device); ut = torch.from_numpy(UF).to(self.device)
         q = torch.stack([mdl(xs, mt, ut) for mdl in self.models]).mean(0).cpu().numpy()   # [n, H, NQ]
         q = np.sort(q, -1)                                                                 # averaging keeps order; guard
-        q = q * scale[:, :, None] + loc[:, :, None]                                        # data units [n, H, NQ]
-        a = getattr(self, "alpha", 1.0)
-        if a < 1.0:                                   # shrink the median path toward the last observed value;
-            last = np.array([X[i][M[i]][-1] if M[i].any() else loc[i, 0] for i in range(len(X))], np.float32)
-            med = q[..., QL.index(0.5)]
-            q = q + ((a - 1.0) * (med - last[:, None]))[..., None]                         # spreads unchanged
-        return q.transpose(0, 2, 1)
+        return (q * scale[:, :, None] + loc[:, :, None]).transpose(0, 2, 1)
 
 
 def make_predictor(ensemble, batch_size=256):
@@ -302,45 +296,13 @@ def make_predictor(ensemble, batch_size=256):
 
 
 # --------------------------------------------------------------------------------------------- package API
-__version__ = "0.2.0"
+__version__ = "0.1.0"
 ARCH = dict(d=256, enc_depth=2, dyn_depth=2, lat_steps=8, mlp=2, drop=0.1)
 SEEDS = (1, 2, 3)
 
 
 def batch_for(L):
     return 256 if L <= 256 else (128 if L <= 512 else 64)
-
-
-ALPHAS = (0.0, 0.25, 0.5, 0.75, 1.0)
-
-
-def choose_shrinkage(ens, entries, H, batch=1024):
-    """One output setting per task, chosen on the training holdout (the last H steps of every training series):
-    alpha in ALPHAS scales the predicted median path's departure from the last observed value (1 = the model as
-    trained, 0 = the last value held, quantile spreads from the model either way). Guards against tasks with too
-    little history for a model trained from scratch; it never looks at the evaluation windows."""
-    ctx, truth = [], []
-    for e in entries:
-        y = np.asarray(e["target"], dtype=np.float32)
-        if len(y) > H + 1 and np.isfinite(y[:-H]).any() and np.isfinite(y[-H:]).any():
-            ctx.append({"target": y[:-H], "start": e["start"]}); truth.append(y[-H:])
-    if not ctx:
-        return 1.0, {}
-    ens.alpha = 1.0
-    Q = np.concatenate([ens.quantiles(ctx[s:s + batch]) for s in range(0, len(ctx), batch)], 0)   # [n, NQ, H]
-    Y = np.stack(truth); ok = np.isfinite(Y); Y = np.where(ok, Y, 0.0)
-    last = np.array([c["target"][np.isfinite(c["target"])][-1] for c in ctx], np.float32)
-    med = Q[:, QL.index(0.5), :]
-    tau = np.asarray(QL, np.float32)[None, :, None]
-    scale = np.abs(Y - last[:, None]).sum(1) / np.maximum(ok.sum(1), 1) + 1e-6   # per-series scale, so big series
-    scores = {}                                                                   # do not dominate the choice
-    for a in ALPHAS:
-        q = Q + ((a - 1.0) * (med - last[:, None]))[:, None, :]
-        e = Y[:, None, :] - q
-        l = (np.maximum(tau * e, (tau - 1) * e).mean(1) * ok).sum(1) / np.maximum(ok.sum(1), 1)
-        scores[a] = float(np.mean(l / scale))
-    best = min(scores, key=lambda a: (round(scores[a], 6), -a))                   # ties go to the trained model
-    return best, {str(k): round(v, 5) for k, v in scores.items()}
 
 
 def fit(entries, H, freq, season, steps=3000, device="cpu", patience=8, eval_every=100, lr=1e-3, log=print):
@@ -362,10 +324,6 @@ def fit(entries, H, freq, season, steps=3000, device="cpu", patience=8, eval_eve
         m, info = train_one(tried[L][2], L, H, tried[L][2].U, steps, batch_for(L), device, s, lr=lr, patience=patience,
                             eval_every=eval_every, log=log, **ARCH)
         models.append(m); infos.append(info)
-    ens = AtlasEnsemble(models, freq, device)
-    alpha, scores = choose_shrinkage(ens, entries, H)
-    ens.alpha = alpha
-    log(f"  median shrinkage toward the last value: alpha={alpha} (holdout pinball {scores})")
-    return ens, dict(shrinkage_alpha=alpha, shrinkage_holdout=scores, context_candidates=cands, context_chosen=L,
+    return AtlasEnsemble(models, freq, device), dict(context_candidates=cands, context_chosen=L,
                                                      holdout={str(k): v[1]["best_holdout"] for k, v in tried.items()},
                                                      seeds=[dict(seed=s, **i) for s, i in zip(SEEDS, infos)])

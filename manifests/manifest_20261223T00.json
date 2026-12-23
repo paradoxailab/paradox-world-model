@@ -1,0 +1,44 @@
+{
+ "start": "2026-12-23T00",
+ "run": "2026-12-22T12",
+ "made_from_obs_until": "2026-12-23T00",
+ "t_coverage": 0.9139,
+ "observations": "real-time METAR, Iowa Environmental Mesonet (live/iem_match.json)",
+ "obs_info": {
+  "networks": 246,
+  "iem_stations": 4199,
+  "requests": 14,
+  "reports": 738357,
+  "failed_requests": 0,
+  "failed_stations": 0,
+  "matched_stations": 4299,
+  "matched_with_T_in_48h": 4129
+ },
+ "systems": [
+  "ifs",
+  "gfs",
+  "aifs"
+ ],
+ "nwp_t_present": {
+  "ifs": 1.0,
+  "gfs": 1.0,
+  "aifs": 0.5472
+ },
+ "model": "wx_s2_s700.pt",
+ "model_sha256": "b248be4605553da7bd57e5d08149364f33a5fde7ae8a2897106d3214c96a7c51",
+ "stations": 8791,
+ "run_started_utc": "2026-12-23T11",
+ "runner": "51324896598",
+ "file": "forecast_20261223T00.npz",
+ "sha256": "3a0d2cc15b7c40c03bc2c2bd325a14394cf2b79ac4456e126f8f4045ad945cbd",
+ "bytes": 21580075,
+ "variables": [
+  "T",
+  "Td",
+  "WD",
+  "WS",
+  "SLP",
+  "P6"
+ ],
+ "scored_leads": "only leads valid after the commit time"
+}

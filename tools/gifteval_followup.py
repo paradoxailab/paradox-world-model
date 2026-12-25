@@ -201,6 +201,20 @@ def collect(a):
     print(json.dumps(dict(env=env, configs=out)), flush=True)
 
 
+def card_upload(a):
+    """Publish gift-eval/HF_CARD.md (all 97 results) as the model card, with the parameter range from the training log."""
+    from huggingface_hub import HfApi
+    s = sub_dir()
+    ps = [x["params"] for l in open(f"{s}/train_log.jsonl") for x in json.loads(l)["seeds"]]
+    rng = f"{min(ps) / 1e6:.2f}M–{max(ps) / 1e6:.2f}M"
+    here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    text = open(os.path.join(here, "gift-eval", "HF_CARD.md")).read().replace("__PARAMS__", rng)
+    st = tempfile.mkdtemp(); open(f"{st}/README.md", "w").write(text)
+    HfApi(token=os.environ["HF_TOKEN"]).upload_file(path_or_fileobj=f"{st}/README.md", path_in_repo="README.md", repo_id=RID,
+                                                     commit_message="Model card: results on all 97 GIFT-Eval configurations")
+    print(json.dumps(dict(params=rng, card=f"https://huggingface.co/{RID}")), flush=True)
+
+
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=["fetch", "publish", "push", "status", "collect"])
+    ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=["fetch", "publish", "push", "status", "collect", "card_upload"])
     a = ap.parse_args(); globals()[a.cmd](a)

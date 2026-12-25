@@ -15,7 +15,7 @@ only measure how much an identical rerun moves.
 import argparse, csv, glob, hashlib, json, os, shutil, subprocess, sys, tempfile, time
 
 SRC = "anupam16singh/gifteval-kaggle"
-DRIVE = "/content/drive/MyDrive/atlas_ts_gifteval/followup"
+DRIVE = os.environ.get("FOLLOWUP_DIR", "/content/drive/MyDrive/atlas_ts_gifteval/followup")
 RID = "PARADOXAIlabs/atlas-ts-gifteval"
 SLUG = "atlas-ts-gifteval-rerun"
 CONFIGS = ["bizitobs_application/10S/medium", "bizitobs_application/10S/long",
@@ -35,7 +35,13 @@ def kaggle(*args, check=True):
 def user():
     if not (os.environ.get("KAGGLE_API_TOKEN") or (os.environ.get("KAGGLE_USERNAME") and os.environ.get("KAGGLE_KEY"))):
         sys.exit("set the Colab secret KAGGLE_API_TOKEN (Secrets panel, notebook access on)")
-    return os.environ.get("KAGGLE_USERNAME") or "aditya16kumar"
+    u = os.environ.get("KAGGLE_USERNAME")
+    if not u:
+        r = subprocess.run(["kaggle", "kernels", "list", "--mine", "--csv", "--page-size", "5"], capture_output=True, text=True)
+        refs = [l.split(",")[0] for l in r.stdout.splitlines()[1:] if "/" in l.split(",")[0]]
+        u = refs[0].split("/")[0] if refs else "aditya16kumar"
+        os.environ["KAGGLE_USERNAME"] = u
+    return u
 
 
 def sha(p):

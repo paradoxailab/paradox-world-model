@@ -144,7 +144,7 @@ CRPS here is GIFT-Eval's `mean_weighted_sum_quantile_loss`. Seasonal Naive value
 ## Reproducibility
 
 * **From these weights (exact):** `eval_from_weights.py` reproduces the reported scores without retraining. Checked for bizitobs_application and bizitobs_service, medium and long: identical to 6 decimals.
-* **By retraining (not bit-for-bit):** training is from scratch on GPU without deterministic mode, with early stopping and a context-length choice on a holdout, so a retrained model can score differently, most on small datasets. The GIFT-Eval maintainers saw this on bizitobs_application; the measured rerun spread will be added to the pull request.
+* **By retraining (exact in the same environment):** three from-scratch reruns on Kaggle T4 (PyTorch 2.11.0+cu130, gluonts 0.17.0, gift-eval installed with `--no-deps`) gave exactly the submitted MASE, with the same context length and stopping step for every seed. The GIFT-Eval maintainers saw different numbers on bizitobs_application in their own environment; training on this small dataset is sensitive to hardware and library versions (early stopping). Details: [the pull request](https://github.com/SalesforceAIResearch/gift-eval/pull/293).
 
 ```bash
 git clone https://github.com/paradoxailab/paradox-world-model && cd paradox-world-model/gift-eval

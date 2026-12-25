@@ -70,9 +70,8 @@ run it governs. Where we lose, it is written down in the same table as where we 
 Atlas-TS, trained from scratch on each configuration's own training split (no pretraining, no external data), scores
 **MASE 0.810 and CRPS 0.559 relative to Seasonal Naive** (geometric mean over 97 configurations): short 0.771 / 0.579,
 medium 0.827 / 0.520, long 0.900 / 0.547. It is below Seasonal Naive on MASE in 77 of 97 configurations; its weakest
-domain is Energy (MASE 0.971). The saved weights reproduce the submitted scores exactly; retraining from scratch is not
-bit-for-bit reproducible, and the leaderboard maintainers measured higher MASE on bizitobs_application when they
-retrained ([pull request](https://github.com/SalesforceAIResearch/gift-eval/pull/293)). Weights, training log and every
+domain is Energy (MASE 0.971). The saved weights, and three from-scratch reruns in the same environment, reproduce the submitted
+scores exactly; the leaderboard maintainers measured higher MASE on bizitobs_application in their own environment ([pull request](https://github.com/SalesforceAIResearch/gift-eval/pull/293)). Weights, training log and every
 configuration: [PARADOXAIlabs/atlas-ts-gifteval](https://huggingface.co/PARADOXAIlabs/atlas-ts-gifteval) · details:
 [`BENCHMARKS.md`](BENCHMARKS.md#gift-eval) · code and rules: [`gift-eval/`](gift-eval).
 

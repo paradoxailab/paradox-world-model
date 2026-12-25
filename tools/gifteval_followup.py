@@ -139,10 +139,13 @@ RUN = r'''
 import glob, json, os, subprocess, sys
 sh = lambda c: (print("$", c, flush=True), subprocess.run(c, shell=True, check=True))
 sh("nvidia-smi --query-gpu=name,driver_version --format=csv")
-sh("cd /tmp && git clone -q https://github.com/SalesforceAIResearch/gift-eval.git && pip install -q -e /tmp/gift-eval")
+sh("cd /tmp && git clone -q https://github.com/SalesforceAIResearch/gift-eval.git")
+sh("pip install -q --no-deps -e /tmp/gift-eval && pip install -q gluonts==0.17.0 python-dotenv toolz orjson")   # as in the submitted run
 sh("cd /tmp && git clone -q https://github.com/paradoxailab/paradox-world-model.git")
-sh("pip install -q -U huggingface_hub python-dotenv")
-sh("huggingface-cli download Salesforce/GiftEval --repo-type=dataset --local-dir /tmp/gift_data --include 'bizitobs_application/*' 'bizitobs_service/*'")
+from huggingface_hub import snapshot_download
+snapshot_download("Salesforce/GiftEval", repo_type="dataset", local_dir="/tmp/gift_data",
+                  allow_patterns=["bizitobs_application/*", "bizitobs_service/*"])
+print(sorted(os.listdir("/tmp/gift_data")), flush=True)
 os.environ["GIFT_EVAL"] = "/tmp/gift_data"
 import torch; print("torch", torch.__version__, "cuda", torch.version.cuda, flush=True)
 G = "/tmp/paradox-world-model/gift-eval"; W = "/kaggle/working"

@@ -37,6 +37,7 @@ result file in this repository.
 | **Air quality** | WIN against 7 of 9 foundation models on trained stations; mostly ties on never-trained ones |
 | **Traffic** | A clear loss at 100M (22 of 24 against trained specialists). The TXL2 follow-up closes it against foundation models, not against specialists |
 | **Known weaknesses** | Sea-level pressure; transfer to Maharashtra and Karnataka; one seed per model; GraphCast pending |
+| **All benchmarks** | Every benchmark with wins and losses side by side: **[`BENCHMARKS.md`](BENCHMARKS.md)** (GIFT-Eval, WEATHER-5K, Atlas-WX, Atlas-Earth, India Live, ParadoxBench) |
 | **Everything open** | [59 Hugging Face repositories](https://huggingface.co/PARADOXAIlabs) · [papers](https://zenodo.org/records/24370660) · [benchmark](PWM-Dyn_ParadoxBench.md) · [live app](https://atlaswebapp.paradoxailab.com) |
 
 Every claim here is copied from a result file in this repository, and every pre-registration was committed before the
@@ -63,6 +64,17 @@ run it governs. Where we lose, it is written down in the same table as where we 
 **Atlas-Earth-10M-A (v3, trained, awaiting its test; rules: [`atlas/PREREG_EARTH_V3.md`](atlas/PREREG_EARTH_V3.md), committed 2026-12-09 before any v3 code):** the fix the diagnostic suggests. Each forecast is corrected by its own trailing 30-day bias before the model reads it, and each system is dropped at random in training. Tested once on 2026-12-01 → 2027-02-28 (weather) against v1, v2, a control trained the v2 way on the same data, and IFS, GFS, AIFS. Ten predictions with probabilities are fixed in the file. Training finished on 12 Dec 2026, and the weights are on Hugging Face **before** the test, frozen with their SHA-256: [PARADOXAIlabs/atlas-earth-10m-a](https://huggingface.co/PARADOXAIlabs/atlas-earth-10m-a). Pooled over all stations and elements, v3 and its control are equal on validation, within 0.2% ([training record](atlas/earth/results_v3/TRAINING.md)). An exploratory India check on the same validation window ([VAL_INDIA.md](atlas/earth/results_v3/val_india/VAL_INDIA.md)) finds India day-1 temperature error of **0.869 °C for v3**, against 0.888 for the control, 1.166 for v2 and 1.055 for v1. v2's +0.64 °C warm bias is gone. Most of that gain comes from the newer training data; the bias fix adds about 2%. Outside India, v3 is slightly worse than the control on dew point and pressure. Only the test decides.
 
 ![India validation: v1, v2, Control C, v3](atlas/earth/results_v3/val_india/india_validation.png)
+
+## GIFT-Eval: Atlas-TS on all 97 configurations (submitted Dec 2026, under review)
+
+Atlas-TS, trained from scratch on each configuration's own training split (no pretraining, no external data), scores
+**MASE 0.810 and CRPS 0.559 relative to Seasonal Naive** (geometric mean over 97 configurations): short 0.771 / 0.579,
+medium 0.827 / 0.520, long 0.900 / 0.547. It is below Seasonal Naive on MASE in 77 of 97 configurations; its weakest
+domain is Energy (MASE 0.971). The saved weights reproduce the submitted scores exactly; retraining from scratch is not
+bit-for-bit reproducible, and the leaderboard maintainers measured higher MASE on bizitobs_application when they
+retrained ([pull request](https://github.com/SalesforceAIResearch/gift-eval/pull/293)). Weights, training log and every
+configuration: [PARADOXAIlabs/atlas-ts-gifteval](https://huggingface.co/PARADOXAIlabs/atlas-ts-gifteval) · details:
+[`BENCHMARKS.md`](BENCHMARKS.md#gift-eval) · code and rules: [`gift-eval/`](gift-eval).
 
 ## All models
 
@@ -321,6 +333,8 @@ WEATHER-5K and NOAA data are downloaded by the scripts and are not redistributed
 | `delhi-v0.3` … `delhi-v2.0`, `india-v2.0` | PWM-W / PWM-X weather and Delhi air-quality versions |
 | [`paper/`](paper), [`paper-conference/`](paper-conference), [`paper-weather/`](paper-weather) | Papers for PWM-Dyn / ParadoxBench and PWM-W |
 | [`results/`](results) | ParadoxBench leaderboards and scored rows |
+| [`BENCHMARKS.md`](BENCHMARKS.md) | Every benchmark, wins and losses side by side, with links to the result files |
+| [`gift-eval/`](gift-eval) | Atlas-TS on GIFT-Eval: code, pre-registration, notebook, evaluation from saved weights |
 | [`RESULTS.md`](RESULTS.md) | PWM-Dyn and ParadoxBench results with provenance |
 | [`DATA_SOURCES.md`](DATA_SOURCES.md) | Every dataset, its terms and how it is downloaded |
 

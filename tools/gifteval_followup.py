@@ -15,6 +15,7 @@ only measure how much an identical rerun moves.
 import argparse, csv, glob, hashlib, json, os, shutil, subprocess, sys, tempfile, time
 
 SRC = "anupam16singh/gifteval-kaggle"
+SRC_VERSION = 2          # the notebook version whose all_results.csv is identical to the PR (tools/gifteval_versions.py)
 DRIVE = os.environ.get("FOLLOWUP_DIR", "/content/drive/MyDrive/atlas_ts_gifteval/followup")
 RID = "PARADOXAIlabs/atlas-ts-gifteval"
 SLUG = "atlas-ts-gifteval-rerun"
@@ -61,9 +62,11 @@ def sub_dir():
 
 def fetch(a):
     user(); d = f"{DRIVE}/submitted"; os.makedirs(d, exist_ok=True)
-    out = kaggle("kernels", "output", SRC, "-p", d, "--file-pattern", r".*Atlas-TS.*|.*\.log$", check=False)
-    if "unrecognized" in out.lower() or "error: argument" in out.lower():
-        kaggle("kernels", "output", SRC, "-p", d)
+    for attempt in range(8):
+        out = kaggle("kernels", "output", f"{SRC}/{SRC_VERSION}", "-p", d, "-o", "--file-pattern", r".*Atlas-TS.*", check=False)
+        if "rate limit" not in out.lower():
+            break
+        time.sleep(60)
     s = sub_dir()
     w = sorted(glob.glob(f"{s}/weights/*.pt"))
     print(json.dumps(dict(dir=s, weights=len(w), files=sorted(os.listdir(s)),

@@ -35,6 +35,7 @@ def main():
     ap.add_argument("--weights", required=True)
     ap.add_argument("--wrapper", required=True)
     ap.add_argument("--out", default="dev_v2.csv")
+    ap.add_argument("--method", default="v2", choices=["v2", "x1"])
     ap.add_argument("--props", default=str(Path(__file__).resolve().parent / "dataset_properties.json"))
     a = ap.parse_args()
     from dotenv import load_dotenv
@@ -44,7 +45,7 @@ def main():
 
     spec = importlib.util.spec_from_file_location("atlas_ts_2", a.wrapper)
     W = importlib.util.module_from_spec(spec); spec.loader.exec_module(W)
-    rule = W.AtlasTS2Model(device="cpu")
+    rule = (W.AtlasTSX1Model if a.method == "x1" else W.AtlasTS2Model)(device="cpu")
     props = json.load(open(a.props))
     done = set()
     if os.path.exists(a.out):
@@ -70,7 +71,11 @@ def main():
         season = season if 1 <= season <= W.STAT_CONTEXT else 1
         fit_entries = [{"target": np.asarray(e["target"], np.float32), "start": e["start"]} for e in ds.validation_dataset]
         with torch.no_grad():
-            choice, info = rule._choose(ens, fit_entries, H, season, q)
+            if a.method == "x1":
+                names, Wq, info = rule._weights(ens, fit_entries, H, season, q)
+                choice = "x1"
+            else:
+                choice, info = rule._choose(ens, fit_entries, H, season, q)
         inst = list(ds.test_data)
         idx = np.random.default_rng(0).permutation(len(inst))[:MAX_TEST]
         X = [{"target": np.asarray(inst[i][0]["target"], np.float32), "start": inst[i][0]["start"]} for i in idx]
@@ -78,7 +83,17 @@ def main():
         with torch.no_grad():
             Q1, _ = rule._atlas_quantiles(ens, X, q)
         c1 = wql(Q1, Y)
-        c2 = c1 if choice == "atlas" else wql(rule._stat_forecast([x["target"] for x in X], H, choice, season, q)[0], Y)
+        if a.method == "x1":
+            F = {"atlas": Q1}
+            for n in names:
+                if n != "atlas" and Wq[:, names.index(n)].max() > 0:
+                    try:
+                        F[n] = rule._stat_forecast([x["target"] for x in X], H, n, season, q)[0]
+                    except Exception:
+                        pass
+            c2 = wql(rule._combine(F, names, Wq), Y)
+        else:
+            c2 = c1 if choice == "atlas" else wql(rule._stat_forecast([x["target"] for x in X], H, choice, season, q)[0], Y)
         with open(a.out, "a", newline="") as f:
             csv.writer(f).writerow([row, choice, json.dumps(info), len(idx), c1, c2, round(time.time() - t0)])
         print(f"{row}: {choice} v1 {c1:.4f} v2 {c2:.4f} ({time.time() - t0:.0f}s)", flush=True)
@@ -88,7 +103,7 @@ def main():
     d = d[np.isfinite(d.crps_v1) & np.isfinite(d.crps_v2) & (d.crps_v1 > 0)]
     r = d.crps_v2 / d.crps_v1
     geo = float(np.exp(np.log(r).mean()))
-    print(json.dumps(dict(configs=len(d), switched=int((d.choice != "atlas").sum()), geo_v2_over_v1=round(geo, 4),
+    print(json.dumps(dict(configs=len(d), switched=int((d.choice != "atlas").sum()), method=a.method, geo_v2_over_v1=round(geo, 4),
                           better=int((r < 1).sum()), worse=int((r > 1).sum()),
                           verdict="GO: v2 not worse than v1" if geo <= 1 else "STOP: v2 worse than v1")), flush=True)
 

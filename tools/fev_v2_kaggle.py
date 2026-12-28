@@ -28,6 +28,8 @@ os.environ["GIFT_EVAL"] = "/tmp/gift_data"
 sh("cd /tmp/pwm/gift-eval && python3 dev_check_v2.py --weights /tmp/w/weights --wrapper ../fev-bench/atlas-ts-2/model.py --out /kaggle/working/dev_v2.csv 2>&1 | grep -v -i warn")
 '''
 
+DEVX1 = DEV.replace("--out /kaggle/working/dev_v2.csv", "--method x1 --out /kaggle/working/dev_x1.csv")
+
 FEV = COMMON + r'''
 SHARD = int("__SHARD__")
 sh("cd /tmp && git clone -q https://github.com/autogluon/fev.git fevrepo && git -C /tmp/fevrepo checkout -q __FEV__")
@@ -67,6 +69,18 @@ def main(cmd):
         print(json.dumps(dict(configs=len(df), switched=int((df.choice != "atlas").sum()), geo_v2_over_v1=round(float(np.exp(np.log(r).mean())), 4),
                               better=int((r < 0.999).sum()), worse=int((r > 1.001).sum()),
                               switched_rows=df[df.choice != "atlas"][["config", "choice", "crps_v1", "crps_v2"]].round(4).values.tolist())))
+    elif cmd == "push-devx1":
+        push("atlas-ts-x1-dev-gifteval", DEVX1)
+    elif cmd == "status-devx1":
+        kaggle("kernels", "status", f"{USER}/atlas-ts-x1-dev-gifteval", check=False)
+    elif cmd == "collect-devx1":
+        d = f"{OUT}/x1dev"; os.makedirs(d, exist_ok=True)
+        kaggle("kernels", "output", f"{USER}/atlas-ts-x1-dev-gifteval", "-p", d, "--file-pattern", r".*dev_x1\.csv$", check=False)
+        import pandas as pd, numpy as np
+        df = pd.read_csv(f"{d}/dev_x1.csv"); df = df[np.isfinite(df.crps_v1) & np.isfinite(df.crps_v2) & (df.crps_v1 > 0)]
+        r = df.crps_v2 / df.crps_v1
+        print(json.dumps(dict(configs=len(df), geo_x1_over_v1=round(float(np.exp(np.log(r).mean())), 4),
+                              better=int((r < 0.999).sum()), worse=int((r > 1.001).sum()))))
     elif cmd == "push-fev":
         for k in range(4):
             push(f"atlas-ts-v2-fev-shard{k}", FEV.replace("__SHARD__", str(k)))

@@ -73,9 +73,11 @@ class AtlasTS2Model(fev.ForecastingModel):
 
     @staticmethod
     def _stat_model(name: str, season: int):
-        from statsforecast.models import AutoETS, AutoTheta
+        from statsforecast.models import AutoARIMA, AutoETS, AutoTheta, RandomWalkWithDrift, SeasonalNaive
 
-        return {"AutoETS": AutoETS(season_length=season), "AutoTheta": AutoTheta(season_length=season)}[name]
+        return {"AutoETS": lambda: AutoETS(season_length=season), "AutoTheta": lambda: AutoTheta(season_length=season),
+                "AutoARIMA": lambda: AutoARIMA(season_length=season), "Drift": lambda: RandomWalkWithDrift(),
+                "SeasonalNaive": lambda: SeasonalNaive(season_length=season)}[name]()
 
     @staticmethod
     def _levels(q_levels) -> list[int]:
@@ -83,6 +85,7 @@ class AtlasTS2Model(fev.ForecastingModel):
 
     @staticmethod
     def _q_from_sf(fc: pd.DataFrame, name: str, q_levels) -> np.ndarray:
+        name = {"Drift": "RWD"}.get(name, name)
         """statsforecast output columns -> [rows, len(q_levels)] quantiles."""
         cols = []
         for q in q_levels:
@@ -97,6 +100,8 @@ class AtlasTS2Model(fev.ForecastingModel):
 
     def _stat_forecast(self, contexts: list[np.ndarray], H: int, name: str, season: int, q_levels) -> np.ndarray:
         """Forecast each context with one statsforecast model; returns [n, len(q_levels), H] (+ median [n, H])."""
+        if name in NP_MODELS:
+            return np_quantiles(contexts, H, name, season, q_levels)
         from statsforecast import StatsForecast
         from statsforecast.models import SeasonalNaive
 
@@ -116,7 +121,7 @@ class AtlasTS2Model(fev.ForecastingModel):
             fc = fc.reset_index()
         fc = fc.sort_values(["unique_id", "ds"])
         Q = self._q_from_sf(fc, name, q_levels).reshape(len(contexts), H, len(q_levels)).transpose(0, 2, 1)
-        med = fc[name].to_numpy().reshape(len(contexts), H)
+        med = fc[{"Drift": "RWD"}.get(name, name)].to_numpy().reshape(len(contexts), H)
         Q = np.where(np.isfinite(Q), Q, med[:, None, :])
         return np.nan_to_num(Q), np.nan_to_num(med)
 
@@ -209,6 +214,210 @@ class AtlasTS2Model(fev.ForecastingModel):
                 else:
                     Qt, med = self._stat_forecast([e["target"] for e in entries], window.horizon, choice, season, q_levels)
             df = {"predictions": med.reshape(-1)}
+            for j, q in enumerate(task.quantile_levels):
+                df[str(q)] = Qt[:, j, :].reshape(-1)
+            out.append(fev.utils.convert_forecast_df_to_predictions(
+                pd.DataFrame(df), horizon=window.horizon, quantile_levels=task.quantile_levels,
+                target_columns=window.target_columns))
+        return out
+
+
+
+# ---- two non-transformer forecasters for the pool (experiments) ------------------------------------------------
+def _norm(y):
+    y = pd.Series(np.asarray(y, dtype=np.float64)).ffill().bfill().fillna(0.0).to_numpy()
+    mu, sd = y.mean(), y.std()
+    return y, mu, (sd if sd > 1e-8 else 1.0)
+
+
+def hankel_dmd(y, H, season=1, max_len=1024, max_rank=20):
+    """Koopman / Hankel-DMD: linear dynamics on a delay embedding, rolled forward H steps."""
+    y, mu, sd = _norm(y)
+    z = ((y - mu) / sd)[-max_len:]
+    n = len(z)
+    if n < 8:
+        return np.full(H, y[-1])
+    d = int(min(max(2 * season, 8), 64, n // 3))
+    X = np.stack([z[i:n - d + i] for i in range(d)])               # [d, n-d]
+    X0, X1 = X[:, :-1], X[:, 1:]
+    U, S, Vt = np.linalg.svd(X0, full_matrices=False)
+    e = np.cumsum(S ** 2) / max((S ** 2).sum(), 1e-12)
+    r = int(min(max_rank, max(1, np.searchsorted(e, 0.999) + 1)))
+    U, S, Vt = U[:, :r], S[:r], Vt[:r]
+    A = U.T @ X1 @ Vt.T @ np.diag(1 / S)                             # reduced operator [r, r]
+    ev = np.abs(np.linalg.eigvals(A)).max()
+    if ev > 1.0:                                                     # keep the rollout stable
+        A = A / ev
+    x = U.T @ X[:, -1]
+    out = []
+    for _ in range(H):
+        x = A @ x
+        out.append((U @ x)[-1])
+    f = np.asarray(out) * sd + mu
+    lo, hi = y.min() - 2 * (y.max() - y.min()), y.max() + 2 * (y.max() - y.min())
+    return np.clip(f, lo, hi)
+
+
+def echo_state(y, H, n_res=200, rho=0.9, leak=0.3, ridge=1e-4, max_len=1024, seed=0):
+    """Reservoir computing: fixed random recurrent network, linear readout by ridge regression, recursive rollout."""
+    y, mu, sd = _norm(y)
+    z = ((y - mu) / sd)[-max_len:]
+    if len(z) < 20:
+        return np.full(H, y[-1])
+    rng = np.random.default_rng(seed)
+    Wr = rng.normal(size=(n_res, n_res)) * (rng.random((n_res, n_res)) < 0.05)
+    Wr *= rho / max(np.abs(np.linalg.eigvals(Wr)).max(), 1e-8)
+    Win = rng.uniform(-0.5, 0.5, size=(n_res, 2))
+    x = np.zeros(n_res); states = []
+    for t in range(len(z) - 1):
+        x = (1 - leak) * x + leak * np.tanh(Wr @ x + Win @ np.array([1.0, z[t]]))
+        states.append(np.concatenate([[1.0, z[t]], x]))
+    S = np.asarray(states)[10:]; T = z[11:]
+    w = np.linalg.solve(S.T @ S + ridge * np.eye(S.shape[1]), S.T @ T)
+    u = z[-1]; out = []
+    for _ in range(H):
+        x = (1 - leak) * x + leak * np.tanh(Wr @ x + Win @ np.array([1.0, u]))
+        u = float(np.clip(np.concatenate([[1.0, u], x]) @ w, -10, 10))
+        out.append(u)
+    return np.asarray(out) * sd + mu
+
+
+NP_MODELS = {"HankelDMD": hankel_dmd, "ESN": echo_state}
+
+
+def np_quantiles(contexts, H, name, season, q_levels):
+    """Point forecast from a numpy model; quantiles from the task's pooled, scaled backtest errors per horizon step."""
+    f = NP_MODELS[name]
+    kw = {"season": season} if name == "HankelDMD" else {}
+    pts = np.stack([f(c, H, **kw) for c in contexts])
+    errs = []
+    for c in contexts[:300]:
+        c = np.asarray(c, dtype=np.float64)
+        if len(c) <= 2 * H + 8:
+            continue
+        b = f(c[:-H], H, **kw); t = c[-H:]
+        sc = np.nanmean(np.abs(np.diff(c[np.isfinite(c)]))) or 1.0
+        errs.append((t - b) / sc)
+    E = np.asarray(errs) if errs else np.zeros((1, H))
+    qe = np.nanquantile(E, q_levels, axis=0) if np.isfinite(E).any() else np.zeros((len(q_levels), H))  # [Q, H]
+    qe = np.nan_to_num(qe)
+    sc = np.array([np.nanmean(np.abs(np.diff(np.asarray(c, float)[np.isfinite(np.asarray(c, float))]))) or 1.0
+                   for c in contexts])
+    sc = np.nan_to_num(sc, nan=1.0)
+    Q = pts[:, None, :] + sc[:, None, None] * qe[None]
+    return np.sort(Q, axis=1), pts
+
+
+class AtlasTSX1Model(AtlasTS2Model):
+    """Atlas-TS-X1: per-task, per-quantile combination weights over a pool of forecasters, fitted on the task's own
+    training holdout by linear programming (minimum scaled pinball loss, weights >= 0 summing to 1).
+    Pre-registered in fev-bench/PREREG_X1.md."""
+
+    model_name = "atlas-ts-x1"
+    POOL = ("AutoETS", "AutoTheta", "AutoARIMA", "Drift", "SeasonalNaive", "HankelDMD", "ESN")
+    MAX_POINTS = 20000
+
+    @staticmethod
+    def _scales(contexts, season):
+        out = []
+        for c in contexts:
+            c = np.asarray(c, dtype=np.float64)
+            m = season if len(c) > season else 1
+            d = np.abs(c[m:] - c[:-m]) if len(c) > m else np.array([])
+            d = d[np.isfinite(d)]
+            out.append(d.mean() if len(d) and d.mean() > 0 else np.nan)
+        return np.array(out)
+
+    def _pool_forecasts(self, ensemble, entries_or_ctx, H, season, q_levels, is_entries=True):
+        ctx = [e["target"] for e in entries_or_ctx] if is_entries else entries_or_ctx
+        ents = entries_or_ctx if is_entries else [{"target": c, "start": pd.Timestamp("2000-01-01")} for c in ctx]
+        F = {"atlas": self._atlas_quantiles(ensemble, ents, q_levels)[0]}
+        for name in self.POOL:
+            try:
+                F[name] = self._stat_forecast(ctx, H, name, season, q_levels)[0]
+            except Exception:
+                pass
+        return F
+
+    @classmethod
+    def _fit_weights(cls, F, y, scale, q_levels):
+        """F: {name: [n, Q, H]}, y: [n, H], scale: [n]. Returns names, W [Q, K]."""
+        from scipy.optimize import linprog
+        from scipy.sparse import csr_matrix, hstack, identity
+
+        names = list(F)
+        ok = np.isfinite(y) & np.isfinite(scale)[:, None]
+        for n in names:
+            ok &= np.isfinite(F[n]).all(1)
+        idx = np.argwhere(ok)
+        if len(idx) == 0:
+            W = np.zeros((len(q_levels), len(names))); W[:, names.index("atlas")] = 1.0
+            return names, W
+        if len(idx) > cls.MAX_POINTS:
+            idx = idx[np.random.default_rng(0).choice(len(idx), cls.MAX_POINTS, replace=False)]
+        i, h = idx[:, 0], idx[:, 1]
+        s = scale[i]; yv = y[i, h] / s
+        W = np.zeros((len(q_levels), len(names)))
+        for qi, q in enumerate(q_levels):
+            X = np.stack([F[n][i, qi, h] / s for n in names], 1)            # [m, K]
+            m, K = X.shape
+            c = np.concatenate([np.zeros(K), np.full(m, q), np.full(m, 1 - q)]) / m
+            A_eq = hstack([csr_matrix(X), identity(m, format="csr"), -identity(m, format="csr")]).tocsr()
+            A_eq = __import__("scipy.sparse", fromlist=["vstack"]).vstack(
+                [A_eq, csr_matrix(np.concatenate([np.ones(K), np.zeros(2 * m)])[None, :])]).tocsr()
+            b_eq = np.concatenate([yv, [1.0]])
+            r = linprog(c, A_eq=A_eq, b_eq=b_eq, bounds=[(0, None)] * (K + 2 * m), method="highs")
+            if r.success:
+                W[qi] = np.clip(r.x[:K], 0, None); W[qi] /= W[qi].sum() or 1.0
+            else:
+                W[qi, names.index("atlas")] = 1.0
+        return names, W
+
+    @staticmethod
+    def _combine(F, names, W):
+        ks = [k for k, n in enumerate(names) if n in F]
+        tot = W[:, ks].sum(1)
+        tot = np.where(tot > 0, tot, 1.0)
+        Q = sum(W[None, :, k, None] * F[names[k]] for k in ks) / tot[None, :, None]
+        return np.sort(Q, axis=1)                                            # no quantile crossing
+
+    def _weights(self, ensemble, entries, H, season, q_levels):
+        ok = [i for i, e in enumerate(entries) if len(e["target"]) > H + 1 and np.isfinite(e["target"][-H:]).any()]
+        if not ok:
+            return ["atlas"], np.ones((len(q_levels), 1)), {"reason": "no holdout"}
+        if len(ok) > MAX_SERIES:
+            ok = sorted(np.random.default_rng(0).choice(ok, MAX_SERIES, replace=False).tolist())
+        hold = [{"target": entries[i]["target"][:-H], "start": entries[i]["start"]} for i in ok]
+        y = np.stack([entries[i]["target"][-H:].astype(np.float64) for i in ok])
+        F = self._pool_forecasts(ensemble, hold, H, season, q_levels)
+        names, W = self._fit_weights(F, y, self._scales([h["target"] for h in hold], season), q_levels)
+        return names, W, {"pool": names, "weights": np.round(W, 3).tolist()}
+
+    def _fit_predict(self, task):
+        import atlas_ts
+
+        task.load_full_dataset()
+        freq, H = task.freq, task.horizon
+        season = self._season(task)
+        q_levels = [float(q) for q in task.quantile_levels]
+        train_entries, _ = self._entries(task.get_window(0))
+        train_entries = [e for e in train_entries if np.isfinite(e["target"]).any()] or train_entries
+        with self._record_training_time():
+            ensemble, _ = atlas_ts.fit(train_entries, H, freq, task.seasonality, steps=self._steps(H),
+                                       device=self._device(), log=lambda *a: None)
+            names, W, info = self._weights(ensemble, train_entries, H, season, q_levels)
+        self.choices[task.task_name] = info
+        out = []
+        for window in task.iter_windows():
+            entries, _ = self._entries(window)
+            with self._record_inference_time():
+                F = {"atlas": self._atlas_quantiles(ensemble, entries, q_levels)[0]}
+                for n in names:
+                    if n != "atlas" and W[:, names.index(n)].max() > 0:
+                        F[n] = self._stat_forecast([e["target"] for e in entries], window.horizon, n, season, q_levels)[0]
+                Qt = self._combine(F, names, W)
+            mid = q_levels.index(0.5) if 0.5 in q_levels else len(q_levels) // 2
+            df = {"predictions": Qt[:, mid, :].reshape(-1)}
             for j, q in enumerate(task.quantile_levels):
                 df[str(q)] = Qt[:, j, :].reshape(-1)
             out.append(fev.utils.convert_forecast_df_to_predictions(

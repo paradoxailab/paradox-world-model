@@ -37,7 +37,7 @@ result file in this repository.
 | **Air quality** | WIN against 7 of 9 foundation models on trained stations; mostly ties on never-trained ones |
 | **Traffic** | A clear loss at 100M (22 of 24 against trained specialists). The TXL2 follow-up closes it against foundation models, not against specialists |
 | **Known weaknesses** | Sea-level pressure; transfer to Maharashtra and Karnataka; one seed per model; GraphCast pending |
-| **All benchmarks** | Every benchmark with wins and losses side by side: **[`BENCHMARKS.md`](BENCHMARKS.md)** (GIFT-Eval, WEATHER-5K, Atlas-WX, Atlas-Earth, India Live, ParadoxBench) |
+| **All benchmarks** | Every benchmark with wins and losses side by side: **[`BENCHMARKS.md`](BENCHMARKS.md)** (GIFT-Eval, fev-bench, WEATHER-5K, Atlas-WX, Atlas-Earth, India Live, ParadoxBench) |
 | **Everything open** | [59 Hugging Face repositories](https://huggingface.co/PARADOXAIlabs) · [papers](https://zenodo.org/records/24370660) · [benchmark](PWM-Dyn_ParadoxBench.md) · [live app](https://atlaswebapp.paradoxailab.com) |
 
 Every claim here is copied from a result file in this repository, and every pre-registration was committed before the
@@ -64,6 +64,13 @@ run it governs. Where we lose, it is written down in the same table as where we 
 **Atlas-Earth-10M-A (v3, trained, awaiting its test; rules: [`atlas/PREREG_EARTH_V3.md`](atlas/PREREG_EARTH_V3.md), committed 2026-12-09 before any v3 code):** the fix the diagnostic suggests. Each forecast is corrected by its own trailing 30-day bias before the model reads it, and each system is dropped at random in training. Tested once on 2026-12-01 → 2027-02-28 (weather) against v1, v2, a control trained the v2 way on the same data, and IFS, GFS, AIFS. Ten predictions with probabilities are fixed in the file. Training finished on 12 Dec 2026, and the weights are on Hugging Face **before** the test, frozen with their SHA-256: [PARADOXAIlabs/atlas-earth-10m-a](https://huggingface.co/PARADOXAIlabs/atlas-earth-10m-a). Pooled over all stations and elements, v3 and its control are equal on validation, within 0.2% ([training record](atlas/earth/results_v3/TRAINING.md)). An exploratory India check on the same validation window ([VAL_INDIA.md](atlas/earth/results_v3/val_india/VAL_INDIA.md)) finds India day-1 temperature error of **0.869 °C for v3**, against 0.888 for the control, 1.166 for v2 and 1.055 for v1. v2's +0.64 °C warm bias is gone. Most of that gain comes from the newer training data; the bias fix adds about 2%. Outside India, v3 is slightly worse than the control on dew point and pressure. Only the test decides.
 
 ![India validation: v1, v2, Control C, v3](atlas/earth/results_v3/val_india/india_validation.png)
+
+## fev-bench: Atlas-TS merged (Dec 2026), near the bottom
+
+Atlas-TS is in [fev-bench](https://github.com/autogluon/fev/pull/271) (merged 27 Dec 2026, all 100 tasks). On fev's own
+leaderboard computation it is **61st of 73 on probabilistic forecasts and 65th of 73 on point forecasts** (win rate
+about 20%). Pretrained foundation models lead by a wide margin; Atlas-TS beats the statistical baselines and most other
+from-scratch models on probabilistic forecasts. Details: [`BENCHMARKS.md`](BENCHMARKS.md#fev-bench).
 
 ## GIFT-Eval: Atlas-TS on all 97 configurations (submitted Dec 2026, under review)
 

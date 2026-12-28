@@ -40,3 +40,19 @@ which the leaders use. **Top 10 is a stretch goal; top 30 is the realistic first
 * Atlas-TS-P, if G1 and G2 pass: plausibly 20s–30s; top 10 needs covariates and multivariate support as well, and is
   not promised.
 * Timeline: weeks, limited by free GPU hours.
+
+## Revised approach (28 Dec 2026): use what zero-shot models cannot
+
+Zero-shot foundation models see each task only through its recent context. Atlas can also (a) learn from each task's
+full training history and (b) use the task's covariates. The plan becomes three stages, each pre-registered and each
+required to beat the previous stage on GIFT-Eval (the development benchmark) before fev-bench is touched:
+
+1. **Atlas-TS-X1, learned per-task combination (CPU).** A pool of diverse forecasters (Atlas-TS, AutoETS, AutoTheta,
+   AutoARIMA, a drift model, and a gradient-boosted quantile model that uses known covariates), with per-quantile
+   combination weights fitted on each task's own training holdout. Generalises v2, which picks one model per task.
+2. **Atlas-TS-X2, retrieval-augmented Atlas.** A searchable library of windows from public data (no fev-bench
+   dataset); for each forecast, Atlas conditions on the nearest past patterns and what followed them.
+3. **Atlas-TS-X3, small pretrained Atlas adapted per task.** 10–30M parameters pretrained on the same library, briefly
+   fine-tuned on each task's history before forecasting.
+
+Expectations: X1 into the 30s–40s on SQL; X2/X3 plausibly the 20s if they work; top 10 is not promised.

@@ -36,3 +36,22 @@ No covariates yet (stage 1b adds a covariate-aware gradient-boosted model).
 The first X1 check finished only 5 of 97 GIFT-Eval configurations in Kaggle's 12-hour limit (the eight-model pool on
 up to 1,000 holdout series is slow on CPU). The method is unchanged; the configurations are split over five Kaggle
 kernels (`--shard k --shards 5`) so the check can finish. The 5 finished rows (all M4) are reported with the rest.
+
+## Amendment X1.1, 29 Dec 2026 (runtime only; written before any further X1 result was read)
+
+The five sharded kernels each finished one configuration and then ran for more than six hours on their second
+(m4_hourly, seasonal period 24; electricity/15T, period 96). The cause is the holdout stage: AutoARIMA (and on some
+data AutoETS/AutoTheta) with a long seasonal period on up to 1,000 series. Results seen so far: the 5 M4 rows of the
+first kernel and the same two M4 rows again (m4_yearly 0.1066 -> 0.1068, m4_quarterly 0.0779 -> 0.0742).
+
+X1.1 changes only what the pool is allowed to cost; the combination rule (per-quantile LP weights, non-negative,
+summing to 1, minimum scaled pinball loss on the holdout) and the gates are unchanged:
+
+* holdout series for the weights: at most 500 (was 1,000), fixed seed 0;
+* AutoARIMA joins the pool only when the seasonal period is at most 12;
+* each pool model is first timed on 20 holdout series; if its projected holdout time exceeds 240 s it is left out of
+  the pool for that task (logged under `skipped`);
+* the echo state network's fixed random reservoir is built once instead of once per series (identical numbers).
+
+The X1.1 check replaces the stopped X1 kernels on the same five shards. Its result is reported against v1 and v2 with
+the same gate as X1; the 7 X1 rows above are reported alongside.

@@ -258,16 +258,27 @@ def hankel_dmd(y, H, season=1, max_len=1024, max_rank=20):
     return np.clip(f, lo, hi)
 
 
+_RES = {}
+
+
+def _reservoir(n_res, rho, seed):
+    """The fixed random reservoir, built once per (size, radius, seed); identical to building it per series."""
+    k = (n_res, rho, seed)
+    if k not in _RES:
+        rng = np.random.default_rng(seed)
+        Wr = rng.normal(size=(n_res, n_res)) * (rng.random((n_res, n_res)) < 0.05)
+        Wr *= rho / max(np.abs(np.linalg.eigvals(Wr)).max(), 1e-8)
+        _RES[k] = (Wr, rng.uniform(-0.5, 0.5, size=(n_res, 2)))
+    return _RES[k]
+
+
 def echo_state(y, H, n_res=200, rho=0.9, leak=0.3, ridge=1e-4, max_len=1024, seed=0):
     """Reservoir computing: fixed random recurrent network, linear readout by ridge regression, recursive rollout."""
     y, mu, sd = _norm(y)
     z = ((y - mu) / sd)[-max_len:]
     if len(z) < 20:
         return np.full(H, y[-1])
-    rng = np.random.default_rng(seed)
-    Wr = rng.normal(size=(n_res, n_res)) * (rng.random((n_res, n_res)) < 0.05)
-    Wr *= rho / max(np.abs(np.linalg.eigvals(Wr)).max(), 1e-8)
-    Win = rng.uniform(-0.5, 0.5, size=(n_res, 2))
+    Wr, Win = _reservoir(n_res, rho, seed)
     x = np.zeros(n_res); states = []
     for t in range(len(z) - 1):
         x = (1 - leak) * x + leak * np.tanh(Wr @ x + Win @ np.array([1.0, z[t]]))
@@ -316,6 +327,12 @@ class AtlasTSX1Model(AtlasTS2Model):
     model_name = "atlas-ts-x1"
     POOL = ("AutoETS", "AutoTheta", "AutoARIMA", "Drift", "SeasonalNaive", "HankelDMD", "ESN")
     MAX_POINTS = 20000
+    # X1.1 (PREREG_X1.md, amendment of 29 Dec 2026): runtime limits only, the combination rule is unchanged.
+    MAX_SERIES_X1 = 500          # holdout series used to fit the weights (was MAX_SERIES = 1,000)
+    ARIMA_MAX_SEASON = 12        # AutoARIMA joins the pool only when the seasonal period is at most 12
+    PROBE = 20                   # series timed first, to project each model's holdout runtime
+    BUDGET_S = 240.0             # a model projected to take longer than this on the holdout is left out of the pool
+    skipped: dict = {}
 
     @staticmethod
     def _scales(contexts, season):
@@ -331,12 +348,26 @@ class AtlasTSX1Model(AtlasTS2Model):
     def _pool_forecasts(self, ensemble, entries_or_ctx, H, season, q_levels, is_entries=True):
         ctx = [e["target"] for e in entries_or_ctx] if is_entries else entries_or_ctx
         ents = entries_or_ctx if is_entries else [{"target": c, "start": pd.Timestamp("2000-01-01")} for c in ctx]
+        import time
+
         F = {"atlas": self._atlas_quantiles(ensemble, ents, q_levels)[0]}
+        self.skipped = {}
         for name in self.POOL:
+            if name == "AutoARIMA" and season > self.ARIMA_MAX_SEASON:
+                self.skipped[name] = f"season {season} > {self.ARIMA_MAX_SEASON}"
+                continue
             try:
-                F[name] = self._stat_forecast(ctx, H, name, season, q_levels)[0]
-            except Exception:
-                pass
+                p = min(self.PROBE, len(ctx))
+                t0 = time.time()
+                first = self._stat_forecast(ctx[:p], H, name, season, q_levels)[0]
+                proj = (time.time() - t0) * len(ctx) / max(p, 1)
+                if proj > self.BUDGET_S:
+                    self.skipped[name] = f"projected {proj:.0f}s > {self.BUDGET_S:.0f}s"
+                    continue
+                rest = self._stat_forecast(ctx[p:], H, name, season, q_levels)[0] if len(ctx) > p else first[:0]
+                F[name] = np.concatenate([first, rest], 0)
+            except Exception as err:
+                self.skipped[name] = repr(err)[:120]
         return F
 
     @classmethod
@@ -385,13 +416,13 @@ class AtlasTSX1Model(AtlasTS2Model):
         ok = [i for i, e in enumerate(entries) if len(e["target"]) > H + 1 and np.isfinite(e["target"][-H:]).any()]
         if not ok:
             return ["atlas"], np.ones((len(q_levels), 1)), {"reason": "no holdout"}
-        if len(ok) > MAX_SERIES:
-            ok = sorted(np.random.default_rng(0).choice(ok, MAX_SERIES, replace=False).tolist())
+        if len(ok) > self.MAX_SERIES_X1:
+            ok = sorted(np.random.default_rng(0).choice(ok, self.MAX_SERIES_X1, replace=False).tolist())
         hold = [{"target": entries[i]["target"][:-H], "start": entries[i]["start"]} for i in ok]
         y = np.stack([entries[i]["target"][-H:].astype(np.float64) for i in ok])
         F = self._pool_forecasts(ensemble, hold, H, season, q_levels)
         names, W = self._fit_weights(F, y, self._scales([h["target"] for h in hold], season), q_levels)
-        return names, W, {"pool": names, "weights": np.round(W, 3).tolist()}
+        return names, W, {"pool": names, "weights": np.round(W, 3).tolist(), "skipped": dict(self.skipped)}
 
     def _fit_predict(self, task):
         import atlas_ts

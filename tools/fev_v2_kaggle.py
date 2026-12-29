@@ -90,6 +90,10 @@ def main(cmd):
         for k in range(5):
             push(f"atlas-ts-x1-dev-s{k}", DEVX1.replace("--method x1", f"--method x1 --shard {k} --shards 5")
                  .replace("dev_x1.csv", f"dev_x1_s{k}.csv"))
+    elif cmd == "push-devx12-shards":                     # X1.2 (PREREG_X12.md), 5 kernels
+        for k in range(5):
+            push(f"atlas-ts-x12-dev-s{k}", DEVX1.replace("--method x1", f"--method x12 --shard {k} --shards 5")
+                 .replace("dev_x1.csv", f"dev_x12_s{k}.csv"))
     elif cmd == "status-devx1":
         kaggle("kernels", "status", f"{USER}/atlas-ts-x1-dev-gifteval", check=False)
     elif cmd == "collect-devx1":

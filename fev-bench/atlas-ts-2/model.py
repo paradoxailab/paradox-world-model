@@ -455,3 +455,98 @@ class AtlasTSX1Model(AtlasTS2Model):
                 pd.DataFrame(df), horizon=window.horizon, quantile_levels=task.quantile_levels,
                 target_columns=window.target_columns))
         return out
+
+
+class AtlasTSX12Model(AtlasTSX1Model):
+    """Atlas-TS-X1.2 (PREREG_X12.md): X1.1 made robust.
+
+    * three rolling holdout windows instead of one (the last H steps, the H before them, the H before those),
+      at most 300 series per window;
+    * the weights are first fitted on the two older windows and checked on the newest: unless the combination's scaled
+      pinball loss there is at least 3% below Atlas-TS's, the task uses Atlas-TS alone; if it passes, the weights are
+      refitted on all three windows;
+    * the fitted weights are shrunk half-way to Atlas-TS (w = 0.5 * w_LP + 0.5 * atlas);
+    * every pool member's quantiles are clipped to [min - 2 * range, max + 2 * range] of the series' own context, and
+      non-finite values fall back to Atlas-TS's.
+    """
+
+    model_name = "atlas-ts-x12"
+    N_WINDOWS = 3
+    SERIES_PER_WINDOW = 300
+    GUARD = 0.03
+    SHRINK = 0.5
+
+    def _stat_forecast(self, contexts, H, name, season, q_levels):
+        Q, med = super()._stat_forecast(contexts, H, name, season, q_levels)
+        lo = np.empty(len(contexts)); hi = np.empty(len(contexts))
+        for i, c in enumerate(contexts):
+            c = np.asarray(c, dtype=np.float64); c = c[np.isfinite(c)]
+            if len(c) == 0:
+                lo[i], hi[i] = -1.0, 1.0
+            else:
+                r = c.max() - c.min() or max(abs(c.max()), 1.0)
+                lo[i], hi[i] = c.min() - 2 * r, c.max() + 2 * r
+        Q = np.clip(np.where(np.isfinite(Q), Q, np.nan), lo[:, None, None], hi[:, None, None])
+        med = np.clip(np.where(np.isfinite(med), med, np.nan), lo[:, None], hi[:, None])
+        return Q, med
+
+    @staticmethod
+    def _combine(F, names, W):
+        atlas = F["atlas"]
+        G = {k: np.where(np.isfinite(v), v, atlas) for k, v in F.items()}
+        return AtlasTSX1Model._combine(G, names, W)
+
+    def _windows(self, entries, H):
+        """Holdout window j (0 = newest): context = series[:-(j+1)H], target = the next H steps."""
+        rng = np.random.default_rng(0)
+        out = []
+        for j in range(self.N_WINDOWS):
+            cut = (j + 1) * H
+            ok = [i for i, e in enumerate(entries)
+                  if len(e["target"]) > cut + max(H, 8) and np.isfinite(e["target"][len(e["target"]) - cut:][:H]).any()]
+            if len(ok) > self.SERIES_PER_WINDOW:
+                ok = sorted(rng.choice(ok, self.SERIES_PER_WINDOW, replace=False).tolist())
+            if not ok:
+                break
+            ctx = [entries[i]["target"][:len(entries[i]["target"]) - cut] for i in ok]
+            y = np.stack([entries[i]["target"][len(entries[i]["target"]) - cut:][:H].astype(np.float64) for i in ok])
+            out.append((ctx, y, [entries[i]["start"] for i in ok]))
+        return out
+
+    @staticmethod
+    def _loss(Q, y, scale, q_levels):
+        qs = np.asarray(q_levels, dtype=np.float64)[None, :, None]
+        ok = np.isfinite(y) & np.isfinite(scale)[:, None]
+        e = np.where(ok[:, None, :], y[:, None, :] - Q, 0.0) / np.where(np.isfinite(scale), scale, 1.0)[:, None, None]
+        pin = np.maximum(qs * e, (qs - 1) * e)
+        return float(2 * pin.sum() / max(ok.sum() * len(q_levels), 1))
+
+    def _weights(self, ensemble, entries, H, season, q_levels):
+        wins = self._windows(entries, H)
+        if len(wins) < 2:
+            return ["atlas"], np.ones((len(q_levels), 1)), {"reason": f"{len(wins)} holdout window(s); Atlas-TS alone"}
+        n_total = sum(len(w[0]) for w in wins)
+        Fs, ys, ss = [], [], []
+        budget, self.BUDGET_S = self.BUDGET_S, self.BUDGET_S * len(wins[0][0]) / max(n_total, 1)   # budget over all windows
+        try:
+            for ctx, y, starts in wins:
+                hold = [{"target": c, "start": s} for c, s in zip(ctx, starts)]
+                Fs.append(self._pool_forecasts(ensemble, hold, H, season, q_levels))
+                ys.append(y); ss.append(self._scales(ctx, season))
+        finally:
+            self.BUDGET_S = budget
+        common = [n for n in Fs[0] if all(n in F for F in Fs)]
+        cat = lambda parts: {n: np.concatenate([F[n] for F in parts], 0) for n in common}
+        # 1. fit on the older windows, check on the newest
+        names, W_old = self._fit_weights(cat(Fs[1:]), np.concatenate(ys[1:]), np.concatenate(ss[1:]), q_levels)
+        W_old = self.SHRINK * W_old + (1 - self.SHRINK) * np.eye(len(names))[names.index("atlas")][None, :]
+        F0 = {n: Fs[0][n] for n in common}
+        l_atlas = self._loss(F0["atlas"], ys[0], ss[0], q_levels)
+        l_comb = self._loss(self._combine(F0, names, W_old), ys[0], ss[0], q_levels)
+        info = {"windows": len(wins), "series": [len(w[0]) for w in wins], "guard_atlas": l_atlas, "guard_comb": l_comb}
+        if not (np.isfinite(l_comb) and np.isfinite(l_atlas) and l_comb <= (1 - self.GUARD) * l_atlas):
+            return ["atlas"], np.ones((len(q_levels), 1)), {**info, "reason": "guard: combination not 3% better"}
+        # 2. refit on all windows, shrink
+        names, W = self._fit_weights(cat(Fs), np.concatenate(ys), np.concatenate(ss), q_levels)
+        W = self.SHRINK * W + (1 - self.SHRINK) * np.eye(len(names))[names.index("atlas")][None, :]
+        return names, W, {**info, "pool": names, "weights": np.round(W, 3).tolist(), "skipped": dict(self.skipped)}

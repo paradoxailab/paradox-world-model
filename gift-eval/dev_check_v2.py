@@ -35,7 +35,7 @@ def main():
     ap.add_argument("--weights", required=True)
     ap.add_argument("--wrapper", required=True)
     ap.add_argument("--out", default="dev_v2.csv")
-    ap.add_argument("--method", default="v2", choices=["v2", "x1"])
+    ap.add_argument("--method", default="v2", choices=["v2", "x1", "x12"])
     ap.add_argument("--shard", type=int, default=0)
     ap.add_argument("--shards", type=int, default=1)
     ap.add_argument("--props", default=str(Path(__file__).resolve().parent / "dataset_properties.json"))
@@ -47,7 +47,7 @@ def main():
 
     spec = importlib.util.spec_from_file_location("atlas_ts_2", a.wrapper)
     W = importlib.util.module_from_spec(spec); spec.loader.exec_module(W)
-    rule = (W.AtlasTSX1Model if a.method == "x1" else W.AtlasTS2Model)(device="cpu")
+    rule = {"x1": W.AtlasTSX1Model, "x12": W.AtlasTSX12Model}.get(a.method, W.AtlasTS2Model)(device="cpu")
     props = json.load(open(a.props))
     done = set()
     if os.path.exists(a.out):
@@ -75,9 +75,9 @@ def main():
         season = season if 1 <= season <= W.STAT_CONTEXT else 1
         fit_entries = [{"target": np.asarray(e["target"], np.float32), "start": e["start"]} for e in ds.validation_dataset]
         with torch.no_grad():
-            if a.method == "x1":
+            if a.method in ("x1", "x12"):
                 names, Wq, info = rule._weights(ens, fit_entries, H, season, q)
-                choice = "x1"
+                choice = a.method if len(names) > 1 else "atlas"
             else:
                 choice, info = rule._choose(ens, fit_entries, H, season, q)
         inst = list(ds.test_data)
@@ -87,7 +87,7 @@ def main():
         with torch.no_grad():
             Q1, _ = rule._atlas_quantiles(ens, X, q)
         c1 = wql(Q1, Y)
-        if a.method == "x1":
+        if a.method in ("x1", "x12"):
             F = {"atlas": Q1}
             for n in names:
                 if n != "atlas" and Wq[:, names.index(n)].max() > 0:

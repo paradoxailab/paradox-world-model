@@ -71,6 +71,10 @@ def main(cmd):
                               switched_rows=df[df.choice != "atlas"][["config", "choice", "crps_v1", "crps_v2"]].round(4).values.tolist())))
     elif cmd == "push-devx1":
         push("atlas-ts-x1-dev-gifteval", DEVX1)
+    elif cmd == "push-devx1-shards":                      # same method, configurations split over 5 kernels
+        for k in range(5):
+            push(f"atlas-ts-x1-dev-s{k}", DEVX1.replace("--method x1", f"--method x1 --shard {k} --shards 5")
+                 .replace("dev_x1.csv", f"dev_x1_s{k}.csv"))
     elif cmd == "status-devx1":
         kaggle("kernels", "status", f"{USER}/atlas-ts-x1-dev-gifteval", check=False)
     elif cmd == "collect-devx1":

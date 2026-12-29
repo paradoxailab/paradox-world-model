@@ -30,3 +30,9 @@ No covariates yet (stage 1b adds a covariate-aware gradient-boosted model).
 * X-1: on GIFT-Eval, X1 is better than v1 overall (P = 0.85) and better than v2 (P = 0.7).
 * X-2: Hankel-DMD or the echo state network receives at least 10% weight at the median on at least 15% of tasks (P = 0.4).
 * X-3: on fev-bench, X1's SQL skill exceeds 33% (P = 0.5); top 40 on SQL (P = 0.45).
+
+## Note added 29 Dec 2026 (before any X1 result was read beyond the first 5 configurations)
+
+The first X1 check finished only 5 of 97 GIFT-Eval configurations in Kaggle's 12-hour limit (the eight-model pool on
+up to 1,000 holdout series is slow on CPU). The method is unchanged; the configurations are split over five Kaggle
+kernels (`--shard k --shards 5`) so the check can finish. The 5 finished rows (all M4) are reported with the rest.

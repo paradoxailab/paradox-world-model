@@ -36,6 +36,8 @@ def main():
     ap.add_argument("--wrapper", required=True)
     ap.add_argument("--out", default="dev_v2.csv")
     ap.add_argument("--method", default="v2", choices=["v2", "x1"])
+    ap.add_argument("--shard", type=int, default=0)
+    ap.add_argument("--shards", type=int, default=1)
     ap.add_argument("--props", default=str(Path(__file__).resolve().parent / "dataset_properties.json"))
     a = ap.parse_args()
     from dotenv import load_dotenv
@@ -54,7 +56,9 @@ def main():
         with open(a.out, "w", newline="") as f:
             csv.writer(f).writerow(["config", "choice", "holdout", "n_test", "crps_v1", "crps_v2", "seconds"])
     q = [float(x) for x in QL]
-    for name, term in all_configs():
+    for ci, (name, term) in enumerate(all_configs()):
+        if ci % a.shards != a.shard:
+            continue
         row, key = row_name(name, term, props)
         wf = Path(a.weights) / (row.replace("/", "__") + ".pt")
         if row in done or not wf.is_file():

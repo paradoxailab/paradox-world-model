@@ -38,6 +38,20 @@ sh(f"cd /tmp/pwm/fev-bench && python3 run_fev_shard.py --fev /tmp/fevrepo --mode
 '''
 
 
+BOOMLET = r'''
+import json, os, subprocess
+sh = lambda c: (print("$", c, flush=True), subprocess.run(c, shell=True, check=True))
+sh("nvidia-smi -L; python3 --version")
+sh("cd /tmp && git clone -q https://github.com/paradoxailab/paradox-world-model.git pwm && git -C /tmp/pwm log -1 --format='code commit %H'")
+sh("cd /tmp && git clone -q https://github.com/SalesforceAIResearch/gift-eval.git && pip install -q --no-deps -e /tmp/gift-eval && pip install -q gluonts==0.17.0 python-dotenv toolz orjson")
+from huggingface_hub import snapshot_download
+names = list(json.load(open("/tmp/pwm/gift-eval/boomlet_properties.json")))
+snapshot_download("Datadog/BOOM", repo_type="dataset", local_dir="/tmp/boom", allow_patterns=[f"{n}/*" for n in names])
+os.environ["BOOM"] = "/tmp/boom"
+sh("cd /tmp/pwm/gift-eval && python3 run_gifteval.py --mode test --suite boomlet --props boomlet_properties.json --out /kaggle/working/results/Atlas-TS 2>&1 | grep -v '^    seed' | grep -v -i warn")
+'''
+
+
 def kaggle(*a, check=True):
     r = subprocess.run(["kaggle", *a], capture_output=True, text=True)
     out = (r.stdout + r.stderr).strip(); print(out[-1500:], flush=True)
@@ -47,11 +61,12 @@ def kaggle(*a, check=True):
 
 
 def push(slug, code, gpu=False):
+    shape = {"machine_shape": "NvidiaTeslaT4"} if gpu else {}
     d = tempfile.mkdtemp()
     open(f"{d}/run.py", "w").write(code.replace("__FEV__", FEV_COMMIT))
     json.dump({"id": f"{USER}/{slug}", "title": slug, "code_file": "run.py", "language": "python", "kernel_type": "script",
                "is_private": False, "enable_gpu": gpu, "enable_internet": True, "dataset_sources": [], "kernel_sources": [],
-               "competition_sources": []}, open(f"{d}/kernel-metadata.json", "w"))
+               "competition_sources": [], **shape}, open(f"{d}/kernel-metadata.json", "w"))
     kaggle("kernels", "push", "-p", d)
 
 
@@ -85,6 +100,10 @@ def main(cmd):
         r = df.crps_v2 / df.crps_v1
         print(json.dumps(dict(configs=len(df), geo_x1_over_v1=round(float(np.exp(np.log(r).mean())), 4),
                               better=int((r < 0.999).sum()), worse=int((r > 1.001).sum()))))
+    elif cmd == "push-boomlet":
+        push("atlas-ts-boomlet", BOOMLET, gpu=True)
+    elif cmd == "status-boomlet":
+        kaggle("kernels", "status", f"{USER}/atlas-ts-boomlet", check=False)
     elif cmd == "push-fev":
         for k in range(4):
             push(f"atlas-ts-v2-fev-shard{k}", FEV.replace("__SHARD__", str(k)))

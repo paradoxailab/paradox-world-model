@@ -101,6 +101,8 @@ def main():
     ap.add_argument("--configs", nargs="*", default=None, help="row names such as ett1/H/short (default: all 97)")
     ap.add_argument("--out", default=None)
     ap.add_argument("--props", default=str(Path(__file__).resolve().parent / "dataset_properties.json"))
+    ap.add_argument("--suite", choices=["gifteval", "boomlet"], default="gifteval",
+                    help="boomlet: Datadog BOOMLET (32 datasets x short/medium/long), data from env BOOM, --props boomlet_properties.json")
     a = ap.parse_args()
 
     from dotenv import load_dotenv
@@ -126,15 +128,24 @@ def main():
     log = lambda m: print(m, flush=True)
     log(f"Atlas-TS on GIFT-Eval, mode={a.mode}, device={device}, code commit {sha}")
 
-    for name, term in all_configs():
-        row, key = row_name(name, term, props)
+    if a.suite == "boomlet":                                   # same method; BOOM's own config list and naming
+        configs = [(n, t) for n in props for t in ("short", "medium", "long")
+                   if not (t != "short" and props[n]["term"] == "short")]
+    else:
+        configs = all_configs()
+    for name, term in configs:
+        if a.suite == "boomlet":
+            row, key = f"{name}/{props[name]['frequency']}/{term}", name
+        else:
+            row, key = row_name(name, term, props)
         if a.configs and row not in a.configs:
             continue
         if row in done:
             log(f"skip (done): {row}"); continue
         t0 = time.time()
-        probe = Dataset(name=name, term=term, to_univariate=False)
-        ds = Dataset(name=name, term=term, to_univariate=(probe.target_dim > 1))
+        kw = {"storage_env_var": "BOOM"} if a.suite == "boomlet" else {}
+        probe = Dataset(name=name, term=term, to_univariate=False, **kw)
+        ds = Dataset(name=name, term=term, to_univariate=(probe.target_dim > 1), **kw)
         H, freq, season = ds.prediction_length, ds.freq, get_seasonality(ds.freq)
         if a.mode == "test":
             fit_entries = list(ds.validation_dataset)          # train split + one validation horizon (as other entries do)
@@ -148,7 +159,8 @@ def main():
         pred = make_predictor(ens, batch_size=256 if ens.L <= 256 else 64)
         res = evaluate_model(pred, test_data=test_data, metrics=metrics(), batch_size=512, axis=None, mask_invalid_label=True,
                              allow_nan_forecast=False, seasonality=season)
-        row_out = [row, MODEL_NAME] + [float(res[k][0]) for k in RES_KEYS] + [props[key]["domain"], props[key]["num_variates"]]
+        row_out = [row, MODEL_NAME] + [float(res[k][0]) for k in RES_KEYS] + [(props[key]["domain"][-1] if isinstance(props[key]["domain"], list) else props[key]["domain"]),
+                                                                   props[key]["num_variates"]]
         with csv_path.open("a", newline="") as f:
             csv.writer(f).writerow(row_out)
         info.update(config=row, mode=a.mode, code_commit=sha, nonfinite_replaced=pred.n_nonfinite, seconds=time.time() - t0,

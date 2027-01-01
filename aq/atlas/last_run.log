@@ -1,1 +1,1 @@
-{"issued": "2026-12-31T21:32Z", "last_input": "2026-12-31T20", "monitors": 194, "inputs_present": 0.483, "cities": 34, "status": {"warnings": ["location 11600: HTTP Error 404: Not Found", "location 11605: HTTP Error 404: Not Found", "location 6977: HTTP Error 404: Not Found"], "sensor_calls": 955}}
+{"issued": "2027-01-01T21:50Z", "last_input": "2027-01-01T20", "monitors": 194, "inputs_present": 0.209, "cities": 34, "status": {"sensor_calls": 955}}
